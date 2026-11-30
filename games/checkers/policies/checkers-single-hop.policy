@@ -1,0 +1,21 @@
+// Single-hop (step or 1-capture jump) diagonal geometry on the 32 dark squares.
+// Encodes each square as rank * 10 + file (11..88), preventing row wrap-around (|df| <= 7 < 9).
+function checkersSingleHop(from, to, captures) {
+  let sq = {
+    'b8': 82, 'd8': 84, 'f8': 86, 'h8': 88,
+    'a7': 71, 'c7': 73, 'e7': 75, 'g7': 77,
+    'b6': 62, 'd6': 64, 'f6': 66, 'h6': 68,
+    'a5': 51, 'c5': 53, 'e5': 55, 'g5': 57,
+    'b4': 42, 'd4': 44, 'f4': 46, 'h4': 48,
+    'a3': 31, 'c3': 33, 'e3': 35, 'g3': 37,
+    'b2': 22, 'd2': 24, 'f2': 26, 'h2': 28,
+    'a1': 11, 'c1': 13, 'e1': 15, 'g1': 17
+  };
+  return from in sq && to in sq
+    && (captures.size() == 0
+      ? (sq[to] - sq[from]) in [-11, -9, 9, 11]
+      : ((sq[to] - sq[from]) in [-22, -18, 18, 22]
+        && captures.size() == 1
+        && captures[0] in sq
+        && sq[captures[0]] * 2 == sq[from] + sq[to]));
+}

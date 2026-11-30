@@ -1,0 +1,389 @@
+use extension bounded;
+
+// Deterministic 8-ball pool physics (ported 1-to-1 from games/pool/src/physics.ts).
+// Uses chunked stepping (initSim + stepChunk + finalizeSim) so arbitrary shots up
+// to MAX_STEPS = 3000 stay strictly below the 1,000,000 expressionLimit, the 16,384
+// exportVal() output-node cap, and the range(256) cap, while keeping 100% of physics
+// arithmetic inside this module.
+
+function isIntOrNegZero(v) {
+  return v is int || (v is float && v == 0.0);
+}
+
+function normBall(b) {
+  return { on: b.on, x: float(b.x), y: float(b.y), vx: float(b.vx), vy: float(b.vy) };
+}
+
+function roundCoord(v) {
+  return math.isNaN(v) ? v : math.round(v);
+}
+
+function pocketAndCushion(x1, y1, vx0, vy0) {
+  let dx0 = x1;
+  let dx1 = x1 - 56.0;
+  let dx2 = x1 - 112.0;
+  let dy0 = y1;
+  let dy1 = y1 - (-2.0);
+  let dy2 = y1 - 60.0;
+  let dy3 = y1 - 62.0;
+  let s0 = dx0 * dx0;
+  let s1 = dx1 * dx1;
+  let s2 = dx2 * dx2;
+  let t0 = dy0 * dy0;
+  let t1 = dy1 * dy1;
+  let t2 = dy2 * dy2;
+  let t3 = dy3 * dy3;
+  let sunk = s0 + t0 < 30.25
+    || s1 + t1 < 30.25
+    || s2 + t0 < 30.25
+    || s0 + t2 < 30.25
+    || s1 + t3 < 30.25
+    || s2 + t2 < 30.25;
+  let x2 = x1 < 3.0 ? 6.0 - x1 : (x1 > 109.0 ? 218.0 - x1 : x1);
+  let vx2 = (x1 < 3.0 || x1 > 109.0) ? (-vx0) * 0.8 : vx0;
+  let y2 = y1 < 3.0 ? 6.0 - y1 : (y1 > 57.0 ? 114.0 - y1 : y1);
+  let vy2 = (y1 < 3.0 || y1 > 57.0) ? (-vy0) * 0.8 : vy0;
+  return sunk
+    ? { on: false, x: x1, y: y1, vx: 0.0, vy: 0.0 }
+    : { on: true, x: x2, y: y2, vx: vx2, vy: vy2 };
+}
+
+function moveBall(b) {
+  let x1 = b.x + b.vx / 4.0;
+  let y1 = b.y + b.vy / 4.0;
+  return (x1 < 5.5 || x1 > 106.5 || y1 < 5.5 || y1 > 54.5)
+    ? pocketAndCushion(x1, y1, b.vx, b.vy)
+    : { on: true, x: x1, y: y1, vx: b.vx, vy: b.vy };
+}
+
+function dragBall(b) {
+  let s = math.sqrt(b.vx * b.vx + b.vy * b.vy);
+  let next = s * 0.992 - 0.002;
+  return s <= 0.0
+    ? b
+    : (next <= 0.005
+      ? { on: true, x: b.x, y: b.y, vx: 0.0, vy: 0.0 }
+      : { on: true, x: b.x, y: b.y, vx: (b.vx * next) / s, vy: (b.vy * next) / s });
+}
+
+function snapshotBalls(bs) {
+  let b0 = bs[0];
+  let b1 = bs[1];
+  let b2 = bs[2];
+  let b3 = bs[3];
+  let b4 = bs[4];
+  let b5 = bs[5];
+  let b6 = bs[6];
+  let b7 = bs[7];
+  let b8 = bs[8];
+  let b9 = bs[9];
+  let b10 = bs[10];
+  let b11 = bs[11];
+  let b12 = bs[12];
+  let b13 = bs[13];
+  let b14 = bs[14];
+  let b15 = bs[15];
+  return [
+    b0.on ? b0.x : -1.0, b0.on ? b0.y : -1.0,
+    b1.on ? b1.x : -1.0, b1.on ? b1.y : -1.0,
+    b2.on ? b2.x : -1.0, b2.on ? b2.y : -1.0,
+    b3.on ? b3.x : -1.0, b3.on ? b3.y : -1.0,
+    b4.on ? b4.x : -1.0, b4.on ? b4.y : -1.0,
+    b5.on ? b5.x : -1.0, b5.on ? b5.y : -1.0,
+    b6.on ? b6.x : -1.0, b6.on ? b6.y : -1.0,
+    b7.on ? b7.x : -1.0, b7.on ? b7.y : -1.0,
+    b8.on ? b8.x : -1.0, b8.on ? b8.y : -1.0,
+    b9.on ? b9.x : -1.0, b9.on ? b9.y : -1.0,
+    b10.on ? b10.x : -1.0, b10.on ? b10.y : -1.0,
+    b11.on ? b11.x : -1.0, b11.on ? b11.y : -1.0,
+    b12.on ? b12.x : -1.0, b12.on ? b12.y : -1.0,
+    b13.on ? b13.x : -1.0, b13.on ? b13.y : -1.0,
+    b14.on ? b14.x : -1.0, b14.on ? b14.y : -1.0,
+    b15.on ? b15.x : -1.0, b15.on ? b15.y : -1.0
+  ];
+}
+
+function roundBalls(bs) {
+  let r0 = bs[0];
+  let r1 = bs[1];
+  let r2 = bs[2];
+  let r3 = bs[3];
+  let r4 = bs[4];
+  let r5 = bs[5];
+  let r6 = bs[6];
+  let r7 = bs[7];
+  let r8 = bs[8];
+  let r9 = bs[9];
+  let r10 = bs[10];
+  let r11 = bs[11];
+  let r12 = bs[12];
+  let r13 = bs[13];
+  let r14 = bs[14];
+  let r15 = bs[15];
+  return [
+    r0.on ? roundCoord(r0.x * 100.0) : -1, r0.on ? roundCoord(r0.y * 100.0) : -1,
+    r1.on ? roundCoord(r1.x * 100.0) : -1, r1.on ? roundCoord(r1.y * 100.0) : -1,
+    r2.on ? roundCoord(r2.x * 100.0) : -1, r2.on ? roundCoord(r2.y * 100.0) : -1,
+    r3.on ? roundCoord(r3.x * 100.0) : -1, r3.on ? roundCoord(r3.y * 100.0) : -1,
+    r4.on ? roundCoord(r4.x * 100.0) : -1, r4.on ? roundCoord(r4.y * 100.0) : -1,
+    r5.on ? roundCoord(r5.x * 100.0) : -1, r5.on ? roundCoord(r5.y * 100.0) : -1,
+    r6.on ? roundCoord(r6.x * 100.0) : -1, r6.on ? roundCoord(r6.y * 100.0) : -1,
+    r7.on ? roundCoord(r7.x * 100.0) : -1, r7.on ? roundCoord(r7.y * 100.0) : -1,
+    r8.on ? roundCoord(r8.x * 100.0) : -1, r8.on ? roundCoord(r8.y * 100.0) : -1,
+    r9.on ? roundCoord(r9.x * 100.0) : -1, r9.on ? roundCoord(r9.y * 100.0) : -1,
+    r10.on ? roundCoord(r10.x * 100.0) : -1, r10.on ? roundCoord(r10.y * 100.0) : -1,
+    r11.on ? roundCoord(r11.x * 100.0) : -1, r11.on ? roundCoord(r11.y * 100.0) : -1,
+    r12.on ? roundCoord(r12.x * 100.0) : -1, r12.on ? roundCoord(r12.y * 100.0) : -1,
+    r13.on ? roundCoord(r13.x * 100.0) : -1, r13.on ? roundCoord(r13.y * 100.0) : -1,
+    r14.on ? roundCoord(r14.x * 100.0) : -1, r14.on ? roundCoord(r14.y * 100.0) : -1,
+    r15.on ? roundCoord(r15.x * 100.0) : -1, r15.on ? roundCoord(r15.y * 100.0) : -1
+  ];
+}
+
+function ballClear(bx, by, px, py) {
+  let sdx = bx - px;
+  let sdy = by - py;
+  return bx == -1 || !(sdx * sdx + sdy * sdy < 490000);
+}
+
+function spotClear(out, px, py) {
+  return bounded.all(
+    [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+    sn => ballClear(out[sn * 2], out[sn * 2 + 1], px, py),
+    15
+  );
+}
+
+function freeSpot(out) {
+  let res = bounded.fold(
+    range(40),
+    { found: false, px: 2800, py: 3000 },
+    (fs, fk) => {
+      let lx = 2800 - fk * 100;
+      let rx = 2800 + fk * 100;
+      let lOk = !fs.found && lx >= 300 && lx <= 10900 && spotClear(out, lx, 3000);
+      let rOk = !fs.found && !lOk && rx >= 300 && rx <= 10900 && spotClear(out, rx, 3000);
+      return fs.found
+        ? fs
+        : (lOk
+          ? { found: true, px: lx, py: 3000 }
+          : (rOk ? { found: true, px: rx, py: 3000 } : fs));
+    },
+    40
+  );
+  return [res.px, res.py];
+}
+
+export function pocketCenters() {
+  return [
+    [0, 0],
+    [56, -2],
+    [112, 0],
+    [0, 60],
+    [56, 62],
+    [112, 60]
+  ];
+}
+
+export function headSpot() {
+  return { x: 28, y: 30 };
+}
+
+export function buildRack() {
+  let rows = [
+    [1],
+    [9, 2],
+    [10, 8, 3],
+    [11, 7, 14, 4],
+    [5, 13, 15, 6, 12]
+  ];
+  let base = [
+    2800, 3000, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0
+  ];
+  return bounded.fold(
+    range(5),
+    base,
+    (rb, rr) => {
+      let row = rows[rr];
+      return bounded.fold(
+        range(size(row)),
+        rb,
+        (rb2, rk) => {
+          let bn = row[rk];
+          let bx = 8000 + rr * 520;
+          let by = 3000 + math.round((float(rk) - float(rr) / 2.0) * 605.0);
+          return replaceAt(replaceAt(rb2, bn * 2, bx), bn * 2 + 1, by);
+        },
+        5
+      );
+    },
+    5
+  );
+}
+
+export function validShot(dx, dy, power) {
+  let ints = isIntOrNegZero(dx) && isIntOrNegZero(dy) && isIntOrNegZero(power);
+  return ints
+    && power >= 1 && power <= 100
+    && dx >= -1000 && dx <= 1000
+    && dy >= -1000 && dy <= 1000
+    && (dx != 0 || dy != 0);
+}
+
+export function initSim(balls, potted, shot) {
+  let initOn = bounded.map(range(16), onIdx => onIdx == 0 || !(onIdx in potted), 16);
+  let sdx = float(shot.dx);
+  let sdy = float(shot.dy);
+  let spow = float(shot.power);
+  let len = math.sqrt(sdx * sdx + sdy * sdy);
+  let spd = (spow / 100.0) * 4.0;
+  let vx0 = (sdx / len) * spd;
+  let vy0 = (sdy / len) * spd;
+  let simBalls = bounded.map(
+    range(16),
+    biIdx => ({
+      on: initOn[biIdx],
+      x: float(balls[biIdx * 2]) / 100.0,
+      y: float(balls[biIdx * 2 + 1]) / 100.0,
+      vx: biIdx == 0 ? vx0 : 0.0,
+      vy: biIdx == 0 ? vy0 : 0.0
+    }),
+    16
+  );
+  return { balls: simBalls, initOn: initOn };
+}
+
+export function stepChunk(rawBalls, steps) {
+  let startBalls = bounded.map(rawBalls, sb => normBall(sb), 16);
+  let subs = [0, 1, 2, 3];
+  let iList = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14];
+  let tails = [
+    [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+    [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+    [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+    [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+    [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+    [6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+    [7, 8, 9, 10, 11, 12, 13, 14, 15],
+    [8, 9, 10, 11, 12, 13, 14, 15],
+    [9, 10, 11, 12, 13, 14, 15],
+    [10, 11, 12, 13, 14, 15],
+    [11, 12, 13, 14, 15],
+    [12, 13, 14, 15],
+    [13, 14, 15],
+    [14, 15],
+    [15]
+  ];
+  return bounded.fold(
+    range(steps),
+    { balls: startBalls, frames: [], moving: true },
+    (st, stepIdx) => {
+      let stillMoving = st.moving && bounded.any(st.balls, mb => mb.on && (mb.vx != 0.0 || mb.vy != 0.0), 16);
+      return !st.moving
+        ? st
+        : (!stillMoving
+          ? { balls: st.balls, frames: st.frames, moving: false }
+          : runOneStep(st, subs, iList, tails));
+    },
+    64
+  );
+}
+
+function runOneStep(st, subs, iList, tails) {
+  let bsSub = bounded.fold(
+    subs,
+    st.balls,
+    (bs0, subIdx) => {
+      let bs1 = bounded.map(
+        bs0,
+        b1 => !b1.on || (b1.vx == 0.0 && b1.vy == 0.0 && b1.x >= 5.5 && b1.x <= 106.5 && b1.y >= 5.5 && b1.y <= 54.5)
+          ? b1
+          : moveBall(b1),
+        16
+      );
+      return bounded.fold(
+        iList,
+        bs1,
+        (cur, ci) => !cur[ci].on
+          ? cur
+          : bounded.fold(
+            tails[ci],
+            cur,
+            (c2, cj) => {
+              let bi = c2[ci];
+              let bj = c2[cj];
+              let pdx = bj.x - bi.x;
+              let pdy = bj.y - bi.y;
+              let pd2 = pdx * pdx + pdy * pdy;
+              return (!bj.on || pd2 >= 36.0 || pd2 <= 0.0)
+                ? c2
+                : bounded.fold(
+                  [0],
+                  c2,
+                  (rc, ru) => {
+                    let pd = math.sqrt(pd2);
+                    let pnx = pdx / pd;
+                    let pny = pdy / pd;
+                    let push = (6.0 - pd) / 2.0;
+                    let xi = bi.x - pnx * push;
+                    let yi = bi.y - pny * push;
+                    let xj = bj.x + pnx * push;
+                    let yj = bj.y + pny * push;
+                    let approach = (bi.vx - bj.vx) * pnx + (bi.vy - bj.vy) * pny;
+                    let imp = (approach * (1.0 + 0.95)) / 2.0;
+                    let skipImp = approach <= 0.0;
+                    let ni = skipImp
+                      ? { on: true, x: xi, y: yi, vx: bi.vx, vy: bi.vy }
+                      : { on: true, x: xi, y: yi, vx: bi.vx - imp * pnx, vy: bi.vy - imp * pny };
+                    let nj = skipImp
+                      ? { on: true, x: xj, y: yj, vx: bj.vx, vy: bj.vy }
+                      : { on: true, x: xj, y: yj, vx: bj.vx + imp * pnx, vy: bj.vy + imp * pny };
+                    return replaceAt(replaceAt(rc, ci, ni), cj, nj);
+                  },
+                  1
+                );
+            },
+            15
+          ),
+        15
+      );
+    },
+    4
+  );
+  let bsDrag = bounded.map(
+    bsSub,
+    b2 => !b2.on || (b2.vx == 0.0 && b2.vy == 0.0) ? b2 : dragBall(b2),
+    16
+  );
+  let frame = snapshotBalls(bsDrag);
+  return {
+    balls: bsDrag,
+    frames: bounded.append(st.frames, [frame], 64),
+    moving: true
+  };
+}
+
+export function finalizeSim(rawBalls, initOn) {
+  let bs = bounded.map(rawBalls, fb => normBall(fb), 16);
+  let rawOut = roundBalls(bs);
+  let scratch = !bs[0].on;
+  let spot = scratch ? freeSpot(rawOut) : [0, 0];
+  let out = scratch ? replaceAt(replaceAt(rawOut, 0, spot[0]), 1, spot[1]) : rawOut;
+  let scratchFrame = scratch
+    ? replaceAt(replaceAt(snapshotBalls(bs), 0, float(spot[0]) / 100.0), 1, float(spot[1]) / 100.0)
+    : null;
+  let newlyPotted = bounded.select(
+    [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+    pn => initOn[pn] && !bs[pn].on,
+    15
+  );
+  return {
+    balls: out,
+    newlyPotted: newlyPotted,
+    scratch: scratch,
+    scratchFrame: scratchFrame
+  };
+}

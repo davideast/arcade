@@ -1,0 +1,11 @@
+transition yachtCancelCore {
+  require auth_present {
+    return input.auth != null;
+  }
+  require caller_is_host {
+    return input.uid == before.host;
+  }
+  require is_waiting {
+    return before.status == 'waiting';
+  }
+}

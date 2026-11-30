@@ -1,0 +1,23 @@
+use extension methods;
+
+// Player joining a waiting Uno table (`status_waiting` first for static factsOf pruning).
+transition unoJoinCore {
+  require status_waiting {
+    return before.status == 'waiting';
+  }
+  require not_already_seated {
+    return !(input.uid in before.players);
+  }
+  require room_for_player {
+    return before.players.size() < 4;
+  }
+  require player_appended {
+    return after.players == before.players.concat([input.uid]);
+  }
+  require count_appended {
+    return after.counts == before.counts.concat([0]);
+  }
+  require join_fields_only {
+    return after.diff(before).affectedKeys().hasOnly(['players', 'counts', 'lastAction']);
+  }
+}

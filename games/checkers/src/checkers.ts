@@ -9,6 +9,17 @@
  * on the bottom three rows and moves first; light ('l') starts on the top.
  * Pieces: 'd' or 'l' for men, 'D' or 'L' for kings.
  */
+import {
+  applyMove as policyApplyMove,
+  hasLost as policyHasLost,
+  initialPosition as policyInitialPosition,
+  isLegal as policyIsLegal,
+  isPlayable as policyIsPlayable,
+  legalMoves as policyLegalMoves,
+  sideOf as policySideOf,
+  squareName as policySquareName,
+  squareOf as policySquareOf,
+} from './checkers-logic.generated.mjs';
 
 export type Side = 'd' | 'l';
 export type Piece = 'd' | 'l' | 'D' | 'L';
@@ -25,105 +36,132 @@ export interface Move {
   captures: number[];
 }
 
+const MAX_POLICY_STR = 4096;
+const LONG_STR_SENTINEL = '?';
+const LONG_TURN_SENTINEL = '?!';
+
+function sanitizeBoard(board: Board): Board {
+  const oversize = board.length > MAX_POLICY_STR;
+  const limit = oversize ? 64 : board.length;
+  let copy: Board | null = null;
+  for (let i = 0; i < limit; i++) {
+    const cell = board[i] as unknown;
+    if (typeof cell === 'string' && cell.length > MAX_POLICY_STR) {
+      if (copy === null) copy = board.slice(0, limit);
+      copy[i] = LONG_STR_SENTINEL as Piece;
+    }
+  }
+  return copy ?? (oversize ? board.slice(0, 64) : board);
+}
+
+function sanitizeTurn(turn: Side): Side {
+  return typeof turn === 'string' && turn.length > MAX_POLICY_STR
+    ? (LONG_TURN_SENTINEL as Side)
+    : turn;
+}
+
 export function squareName(sq: number): string {
-  return `${'abcdefgh'[sq % 8]}${8 - Math.floor(sq / 8)}`;
+  if (!Number.isSafeInteger(sq) || sq < 0) return `${'abcdefgh'[sq % 8]}${8 - Math.floor(sq / 8)}`;
+  return policySquareName(sq) as string;
 }
 
 export function squareOf(name: string): number {
-  return (8 - Number(name[1])) * 8 + 'abcdefgh'.indexOf(name[0]);
+  if (typeof name !== 'string') {
+    const raw = name as unknown as Record<number, string>;
+    return (8 - Number(raw[1])) * 8 + 'abcdefgh'.indexOf(raw[0]);
+  }
+  if (name.length < 2 || name.length > MAX_POLICY_STR || name[1] < '0' || name[1] > '9') {
+    return (8 - Number(name[1])) * 8 + 'abcdefgh'.indexOf(name[0]);
+  }
+  return policySquareOf(name) as number;
 }
 
 /** Playing squares are the dark ones: a1, c1, ... where row + column is odd. */
-export const isPlayable = (sq: number) => (Math.floor(sq / 8) + (sq % 8)) % 2 === 1;
+export const isPlayable = (sq: number): boolean =>
+  Number.isSafeInteger(sq) ? (policyIsPlayable(sq) as boolean) : false;
 
 export function initialPosition(): Position {
-  const board: Board = Array(64).fill('');
-  for (let sq = 0; sq < 64; sq++) {
-    if (!isPlayable(sq)) continue;
-    const r = Math.floor(sq / 8);
-    if (r < 3) board[sq] = 'l';
-    if (r > 4) board[sq] = 'd';
-  }
-  return { board, turn: 'd' };
+  return policyInitialPosition() as Position;
 }
 
-export const sideOf = (p: Piece | ''): Side | '' => (p === '' ? '' : (p.toLowerCase() as Side));
-const isKing = (p: Piece | '') => p === 'D' || p === 'L';
-const other = (s: Side): Side => (s === 'd' ? 'l' : 'd');
-
-function directions(piece: Piece): number[][] {
-  if (isKing(piece)) return [[-1, -1], [-1, 1], [1, -1], [1, 1]];
-  return piece === 'd' ? [[-1, -1], [-1, 1]] : [[1, -1], [1, 1]];
-}
-
-const lastRow = (side: Side) => (side === 'd' ? 0 : 7);
-
-function jumpsFrom(board: Board, from: number, piece: Piece, path: number[], captures: number[], out: Move[]): void {
-  const r = Math.floor(from / 8);
-  const c = from % 8;
-  let extended = false;
-  // A man that reaches the far row is crowned and stops.
-  const crowned = !isKing(piece) && path.length > 1 && r === lastRow(sideOf(piece) as Side);
-  if (!crowned) {
-    for (const [dr, dc] of directions(piece)) {
-      const mr = r + dr;
-      const mc = c + dc;
-      const lr = r + 2 * dr;
-      const lc = c + 2 * dc;
-      if (lr < 0 || lr > 7 || lc < 0 || lc > 7) continue;
-      const mid = mr * 8 + mc;
-      const land = lr * 8 + lc;
-      if (sideOf(board[mid]) !== other(sideOf(piece) as Side) || captures.includes(mid) || board[land] !== '') continue;
-      extended = true;
-      const next = board.slice();
-      next[land] = piece;
-      next[from] = '';
-      jumpsFrom(next, land, piece, [...path, land], [...captures, mid], out);
-    }
-  }
-  if (!extended && captures.length > 0) out.push({ path, captures });
-}
+export const sideOf = (p: Piece | ''): Side | '' =>
+  typeof p === 'string' && p.length > MAX_POLICY_STR
+    ? (p.toLowerCase() as Side | '')
+    : (policySideOf(p) as Side | '');
 
 export function legalMoves(pos: Position): Move[] {
-  const jumps: Move[] = [];
-  const steps: Move[] = [];
-  for (let sq = 0; sq < 64; sq++) {
-    const piece = pos.board[sq];
-    if (piece === '' || sideOf(piece) !== pos.turn) continue;
-    jumpsFrom(pos.board, sq, piece, [sq], [], jumps);
-    const r = Math.floor(sq / 8);
-    const c = sq % 8;
-    for (const [dr, dc] of directions(piece)) {
-      const nr = r + dr;
-      const nc = c + dc;
-      if (nr < 0 || nr > 7 || nc < 0 || nc > 7) continue;
-      if (pos.board[nr * 8 + nc] === '') steps.push({ path: [sq, nr * 8 + nc], captures: [] });
-    }
-  }
-  return jumps.length > 0 ? jumps : steps;
+  return policyLegalMoves({
+    board: sanitizeBoard(pos.board),
+    turn: sanitizeTurn(pos.turn),
+  }) as Move[];
 }
 
 export function applyMove(pos: Position, move: Move): Position {
-  const board = pos.board.slice();
-  const from = move.path[0];
-  const to = move.path[move.path.length - 1];
-  let piece = board[from] as Piece;
-  board[from] = '';
-  for (const sq of move.captures) board[sq] = '';
-  if (!isKing(piece) && Math.floor(to / 8) === lastRow(pos.turn)) piece = piece.toUpperCase() as Piece;
-  board[to] = piece;
-  return { board, turn: other(pos.turn) };
+  const board = sanitizeBoard(pos.board);
+  const turn = sanitizeTurn(pos.turn);
+  const next = policyApplyMove(
+    { board, turn },
+    { path: move.path, captures: move.captures },
+  ) as Position;
+  if (board !== pos.board) {
+    const from = Math.floor(move.path[0]);
+    const to = Math.floor(move.path[move.path.length - 1]);
+    const captured = new Set(move.captures.map((sq) => Math.floor(sq)));
+    const restoreLen = next.board.length;
+    for (let i = 0; i < restoreLen; i++) {
+      if (i === from || i === to || captured.has(i)) continue;
+      const orig = pos.board[i] as unknown;
+      if (typeof orig === 'string' && orig.length > MAX_POLICY_STR) {
+        next.board[i] = orig as Piece;
+      }
+    }
+    const origFrom = pos.board[from] as unknown;
+    if (typeof origFrom === 'string' && origFrom.length > MAX_POLICY_STR) {
+      const farRow = pos.turn === 'd' ? 0 : 7;
+      next.board[to] = (Math.floor(to / 8) === farRow ? origFrom.toUpperCase() : origFrom) as Piece;
+    }
+    if (pos.board.length > restoreLen) {
+      for (let i = restoreLen; i < pos.board.length; i++) next.board.push(pos.board[i]);
+    }
+  }
+  return next;
 }
 
-const sameMove = (a: Move, b: Move) =>
-  a.path.length === b.path.length && a.path.every((sq, i) => sq === b.path[i])
-  && a.captures.length === b.captures.length && a.captures.every((sq, i) => sq === b.captures[i]);
+function copyFiniteNums(values: number[]): number[] | null {
+  const out = new Array<number>(values.length);
+  for (let i = 0; i < values.length; i++) {
+    const value = values[i];
+    if (!Number.isFinite(value)) return null;
+    out[i] = value;
+  }
+  return out;
+}
 
 export function isLegal(pos: Position, move: Move): boolean {
-  return legalMoves(pos).some((m) => sameMove(m, move));
+  const { path, captures } = move;
+  if (
+    !Array.isArray(path) ||
+    !Array.isArray(captures) ||
+    path.length < 2 ||
+    path.length > 10 ||
+    captures.length > 9
+  ) {
+    return false;
+  }
+  const cleanPath = copyFiniteNums(path);
+  if (cleanPath === null) return false;
+  const cleanCaptures = copyFiniteNums(captures);
+  if (cleanCaptures === null) return false;
+  return policyIsLegal(
+    { board: sanitizeBoard(pos.board), turn: sanitizeTurn(pos.turn) },
+    { path: cleanPath, captures: cleanCaptures },
+  ) as boolean;
 }
 
 /** The side to move has lost when it has no legal move. */
 export function hasLost(pos: Position): boolean {
-  return legalMoves(pos).length === 0;
+  return policyHasLost({
+    board: sanitizeBoard(pos.board),
+    turn: sanitizeTurn(pos.turn),
+  }) as boolean;
 }

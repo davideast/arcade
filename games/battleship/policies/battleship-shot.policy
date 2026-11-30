@@ -1,0 +1,37 @@
+use extension methods;
+
+// Pure single-document invariants for the match update on a shot.
+// Runs before `!exists(.../shots/$(lastShot))` and `battleshipShotRefCore(db, id)`.
+// Uses equivalent `afterHits == 17` (paired with `hits_updated` in `battleshipShotRefCore`)
+// to keep syntactic `getAfter()` calls below the 5-call `GET_COUNT` warning threshold.
+transition battleshipShotCore {
+  require auth_present {
+    return input.auth != null;
+  }
+  require status_playing {
+    return before.status == 'playing';
+  }
+  require is_my_turn {
+    return (before.currentTurn == 'host' && input.uid == before.host)
+      || (before.currentTurn == 'guest' && input.uid == before.guest);
+  }
+  require turn_flipped {
+    return after.currentTurn == (before.currentTurn == 'host' ? 'guest' : 'host');
+  }
+  require move_incremented {
+    return after.moveCount == before.moveCount + 1;
+  }
+  require status_matches_hits {
+    return after.status == ((before.currentTurn == 'host' ? after.hostHits : after.guestHits) == 17 ? 'won' : 'playing');
+  }
+  require winner_matches_hits {
+    return after.winner == ((before.currentTurn == 'host' ? after.hostHits : after.guestHits) == 17 ? before.currentTurn : '');
+  }
+  require only_shot_fields_changed {
+    return after.diff(before).affectedKeys().hasOnly(
+      before.currentTurn == 'host'
+        ? ['hostHits', 'currentTurn', 'moveCount', 'lastShot', 'status', 'winner']
+        : ['guestHits', 'currentTurn', 'moveCount', 'lastShot', 'status', 'winner']
+    );
+  }
+}

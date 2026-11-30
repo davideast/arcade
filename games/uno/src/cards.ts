@@ -2,47 +2,79 @@
  * Uno cards as two-character strings: a color (r, o, p, g, or x for wilds)
  * followed by a value: 0-9, s (skip), r (reverse), d (draw two), w (wild),
  * + (wild draw four). The Security Rules parse the same encoding.
+ *
+ * Thin typed wrapper over the compiled `@pyric/rules` browser policy module
+ * (`./uno.generated.mjs`). Pure card semantics, deck layout, sprite atlas, and
+ * the 107-step Fisher-Yates permutation execute inside the policy; only the
+ * impure `random()` roll sampling, unbounded rejection retry, and 4096-char
+ * string runtime boundary guards remain here.
  */
-export const COLORS = ['r', 'o', 'p', 'g'] as const;
+import {
+  canPlay as policyCanPlay,
+  cardFrames as policyCardFrames,
+  colorNames as policyColorNames,
+  colorOf as policyColorOf,
+  colors as policyColors,
+  deckSize as policyDeckSize,
+  frameFor as policyFrameFor,
+  fullDeck as policyFullDeck,
+  handSize as policyHandSize,
+  isWild as policyIsWild,
+  maxPlayers as policyMaxPlayers,
+  shuffleDeck as policyShuffleDeck,
+  valueOf as policyValueOf,
+} from './uno.generated.mjs';
+
+const MAX_STR = 4096;
+
+export const COLORS = policyColors() as unknown as readonly ['r', 'o', 'p', 'g'];
 export type Color = (typeof COLORS)[number];
 export type Card = string;
 
-export const COLOR_NAMES: Record<Color, string> = { r: 'Red', o: 'Orange', p: 'Purple', g: 'Green' };
+export const COLOR_NAMES: Record<Color, string> = policyColorNames() as Record<Color, string>;
 
-export const DECK_SIZE = 108;
-export const HAND_SIZE = 7;
-export const MAX_PLAYERS = 4;
+export const DECK_SIZE = policyDeckSize() as 108;
+export const HAND_SIZE = policyHandSize() as 7;
+export const MAX_PLAYERS = policyMaxPlayers() as 4;
 
 export function colorOf(card: Card): string {
-  return card.slice(0, 1);
+  return policyColorOf(card.length > MAX_STR ? card.slice(0, 1) : card) as string;
 }
 
 export function valueOf(card: Card): string {
-  return card.slice(1);
+  if (card.length > MAX_STR) return card.slice(1);
+  return policyValueOf(card) as string;
 }
 
 export function isWild(card: Card): boolean {
-  return colorOf(card) === 'x';
+  return policyIsWild(card.length > MAX_STR ? card.slice(0, 1) : card) as boolean;
 }
 
 /** The 108-card deck, unshuffled. */
 export function fullDeck(): Card[] {
-  const deck: Card[] = [];
-  for (const c of COLORS) {
-    deck.push(`${c}0`);
-    for (const v of ['1', '2', '3', '4', '5', '6', '7', '8', '9', 's', 'r', 'd']) deck.push(`${c}${v}`, `${c}${v}`);
-  }
-  for (let i = 0; i < 4; i++) deck.push('xw', 'x+');
-  return deck;
+  return policyFullDeck() as Card[];
 }
 
 /** Fisher-Yates with a supplied random source; the first card after the hands is never wild. */
 export function shuffledDeck(random: () => number, players: number): Card[] {
   for (;;) {
-    const deck = fullDeck();
-    for (let i = deck.length - 1; i > 0; i--) {
-      const j = Math.floor(random() * (i + 1));
-      [deck[i], deck[j]] = [deck[j], deck[i]];
+    const rolls = new Array<number>(DECK_SIZE - 1);
+    let plainRolls = true;
+    for (let k = 0; k < DECK_SIZE - 1; k++) {
+      const r = random();
+      rolls[k] = r;
+      if (typeof r !== 'number' || !(r >= 0 && r < 1)) plainRolls = false;
+    }
+    let deck: Card[];
+    if (plainRolls) {
+      deck = policyShuffleDeck(rolls) as Card[];
+    } else {
+      deck = fullDeck();
+      for (let k = 0; k < DECK_SIZE - 1; k++) {
+        const i = DECK_SIZE - 1 - k;
+        const j = Math.floor(rolls[k] * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
     }
     if (!isWild(deck[players * HAND_SIZE])) return deck;
   }
@@ -50,31 +82,24 @@ export function shuffledDeck(random: () => number, players: number): Card[] {
 
 /** A card may be played on a top of `color`/`value` when it matches either, or is wild. */
 export function canPlay(card: Card, color: string, value: string): boolean {
-  return isWild(card) || colorOf(card) === color || valueOf(card) === value;
+  if (card.length > MAX_STR || color.length > MAX_STR || value.length > MAX_STR) {
+    return isWild(card) || colorOf(card) === color || valueOf(card) === value;
+  }
+  return policyCanPlay(card, color, value) as boolean;
 }
 
 /** The sheet frame for a card face. */
 export function frameFor(card: Card, chosen?: string): string {
-  if (card === 'xw' && chosen) return `wild-${chosen}`;
-  if (card === 'x+' && chosen) return `wild4-${chosen}`;
-  return `card-${card}`;
+  const c = chosen ?? '';
+  if (typeof card !== 'string' || typeof c !== 'string' || card.length > MAX_STR - 5 || c.length > MAX_STR - 6) {
+    if (card === 'xw' && c) return `wild-${c}`;
+    if (card === 'x+' && c) return `wild4-${c}`;
+    return `card-${card}`;
+  }
+  return policyFrameFor(card, c) as string;
 }
 
 /** Frame rectangles on Uno.png: 16x24 cards on a grid starting at y=16. */
 export function cardFrames(): Record<string, readonly [number, number, number, number]> {
-  const at = (col: number, row: number) => [col * 16, 16 + row * 24, 16, 24] as const;
-  const frames: Record<string, readonly [number, number, number, number]> = {};
-  COLORS.forEach((c, i) => {
-    for (let v = 0; v <= 5; v++) frames[`card-${c}${v}`] = at(v, i);
-    for (let v = 6; v <= 9; v++) frames[`card-${c}${v}`] = at(v - 6, 4 + i);
-    frames[`card-${c}s`] = at(5, 4 + i);
-    frames[`card-${c}r`] = at(0, 8 + i);
-    frames[`card-${c}d`] = at(1, 8 + i);
-    frames[`wild4-${c}`] = at(3, 8 + i);
-    frames[`wild-${c}`] = at(5, 8 + i);
-  });
-  frames['card-back'] = at(4, 4);
-  frames['card-xw'] = at(4, 6);
-  frames['card-x+'] = at(4, 7);
-  return frames;
+  return policyCardFrames() as Record<string, readonly [number, number, number, number]>;
 }

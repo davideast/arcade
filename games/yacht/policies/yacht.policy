@@ -1,0 +1,463 @@
+use extension bounded;
+
+export function collection() {
+  return 'yacht';
+}
+
+export function maxPlayers() {
+  return 4;
+}
+
+export function diceCount() {
+  return 5;
+}
+
+export function rollsPerTurn() {
+  return 3;
+}
+
+export function noKeep() {
+  return [false, false, false, false, false];
+}
+
+export function categories() {
+  return [
+    'ones', 'twos', 'threes', 'fours', 'fives', 'sixes',
+    'fullHouse', 'fourKind', 'littleStraight', 'bigStraight', 'choice', 'yacht'
+  ];
+}
+
+export function categoryLabels() {
+  return {
+    ones: 'Ones',
+    twos: 'Twos',
+    threes: 'Threes',
+    fours: 'Fours',
+    fives: 'Fives',
+    sixes: 'Sixes',
+    fullHouse: 'Full House',
+    fourKind: '4 of a Kind',
+    littleStraight: 'L. Straight',
+    bigStraight: 'B. Straight',
+    choice: 'Choice',
+    yacht: 'Yacht'
+  };
+}
+
+function makeCard(c1, c2, c3, c4, c5, c6, fh, fk, ls, bs, ch, ya) {
+  return {
+    ones: c1,
+    twos: c2,
+    threes: c3,
+    fours: c4,
+    fives: c5,
+    sixes: c6,
+    fullHouse: fh,
+    fourKind: fk,
+    littleStraight: ls,
+    bigStraight: bs,
+    choice: ch,
+    yacht: ya
+  };
+}
+
+export function freshCard() {
+  return makeCard(-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1);
+}
+
+function setCardCategory(card, cat, val) {
+  return makeCard(
+    cat == 'ones' ? val : card.ones,
+    cat == 'twos' ? val : card.twos,
+    cat == 'threes' ? val : card.threes,
+    cat == 'fours' ? val : card.fours,
+    cat == 'fives' ? val : card.fives,
+    cat == 'sixes' ? val : card.sixes,
+    cat == 'fullHouse' ? val : card.fullHouse,
+    cat == 'fourKind' ? val : card.fourKind,
+    cat == 'littleStraight' ? val : card.littleStraight,
+    cat == 'bigStraight' ? val : card.bigStraight,
+    cat == 'choice' ? val : card.choice,
+    cat == 'yacht' ? val : card.yacht
+  );
+}
+
+function countFace(dice, face) {
+  return bounded.count(dice, d => d == face, 4096);
+}
+
+function sumDice(dice) {
+  return bounded.fold(dice, 0, (a, b) => a + b, 4096);
+}
+
+function fourKindScore(dice) {
+  return bounded.fold(
+    [1, 2, 3, 4, 5, 6],
+    0,
+    (acc, f) => acc > 0 ? acc : (countFace(dice, f) >= 4 ? f * 4 : 0),
+    6
+  );
+}
+
+function fullHouseScore(dice) {
+  let c = countFace(dice, dice[0]);
+  return c == 2 || c == 3 ? sumDice(dice) : 0;
+}
+
+export function points(category, dice) {
+  let idx = locate(categories(), category);
+  return idx >= 0 && idx < 6 ? (idx + 1) * countFace(dice, idx + 1)
+    : category == 'fullHouse' ? (dice.toSet().size() == 2 ? fullHouseScore(dice) : 0)
+    : category == 'fourKind' ? fourKindScore(dice)
+    : category == 'littleStraight' ? (dice.toSet() == [1, 2, 3, 4, 5].toSet() ? 30 : 0)
+    : category == 'bigStraight' ? (dice.toSet() == [2, 3, 4, 5, 6].toSet() ? 30 : 0)
+    : category == 'choice' ? sumDice(dice)
+    : category == 'yacht' ? (dice.toSet().size() == 1 ? 50 : 0)
+    : 0;
+}
+
+export function unused(card) {
+  return bounded.select(categories(), c => card.get(c, 0) == -1, 12);
+}
+
+function makeMatch(
+  host, players, status, turn, rolls, commit, keep, nonces, salt, dice,
+  scores, totals, lastAction, lastSeat, lastCategory, moveCount, winner
+) {
+  return {
+    host: host,
+    players: players,
+    status: status,
+    turn: turn,
+    rolls: rolls,
+    commit: commit,
+    keep: keep,
+    nonces: nonces,
+    salt: salt,
+    dice: dice,
+    scores: scores,
+    totals: totals,
+    lastAction: lastAction,
+    lastSeat: lastSeat,
+    lastCategory: lastCategory,
+    moveCount: moveCount,
+    winner: winner
+  };
+}
+
+function buildNonces(n, v0, v1, v2, v3) {
+  return n <= 0 ? {}
+    : n == 1 ? { '0': v0 }
+    : n == 2 ? { '0': v0, '1': v1 }
+    : n == 3 ? { '0': v0, '1': v1, '2': v2 }
+    : { '0': v0, '1': v1, '2': v2, '3': v3 };
+}
+
+function startScores(n) {
+  let c = freshCard();
+  return n <= 0 ? {}
+    : n == 1 ? { s0: c }
+    : n == 2 ? { s0: c, s1: c }
+    : n == 3 ? { s0: c, s1: c, s2: c }
+    : { s0: c, s1: c, s2: c, s3: c };
+}
+
+function setScoresCard(scores, n, seat, card) {
+  return n == 1 ? { s0: seat == 0 ? card : scores.s0 }
+    : n == 2 ? {
+        s0: seat == 0 ? card : scores.s0,
+        s1: seat == 1 ? card : scores.s1
+      }
+    : n == 3 ? {
+        s0: seat == 0 ? card : scores.s0,
+        s1: seat == 1 ? card : scores.s1,
+        s2: seat == 2 ? card : scores.s2
+      }
+    : {
+        s0: seat == 0 ? card : scores.s0,
+        s1: seat == 1 ? card : scores.s1,
+        s2: seat == 2 ? card : scores.s2,
+        s3: seat == 3 ? card : scores.s3
+      };
+}
+
+function setAt(xs, idx, val) {
+  return bounded.map(range(size(xs)), i => i == idx ? val : xs[i], 256);
+}
+
+export function matchPath(id) {
+  return 'yacht/' + id;
+}
+
+export function createdMatch(host) {
+  return makeMatch(
+    host, [host], 'waiting', 0, 0, '', noKeep(), {}, '',
+    [0, 0, 0, 0, 0], {}, [], 'create', 0, '', 0, -1
+  );
+}
+
+export function scoreKey(seat) {
+  return 's' + string(seat == 0 ? 0 : seat);
+}
+
+export function emptyNonces(players) {
+  return buildNonces(players, '', '', '', '');
+}
+
+export function missingNonces(commit, playerCount, turn, nonces) {
+  return commit == ''
+    ? []
+    : bounded.select(
+        range(playerCount),
+        i => i != turn && nonces.get(string(i), '!') == '',
+        256
+      );
+}
+
+export function totalTurns(playerCount) {
+  return size(categories()) * playerCount;
+}
+
+function optStr(nonces, key) {
+  let v = nonces.get(key, '');
+  return v == null ? '' : v;
+}
+
+export function rollInput(salt, nonces) {
+  return salt + optStr(nonces, '0') + optStr(nonces, '1') + optStr(nonces, '2') + optStr(nonces, '3');
+}
+
+function appendHexFace(acc, ch) {
+  let pos = locate('0123456789AB', ch);
+  return pos >= 0 ? bounded.append(acc, [(pos % 6) + 1], 5) : acc;
+}
+
+export function derivedFacesFromHash(hashHex) {
+  let faces = bounded.fold(
+    range(size(hashHex)),
+    [],
+    (acc, i) => size(acc) >= 5 ? acc : appendHexFace(acc, hashHex[i]),
+    256
+  );
+  return size(faces) < 5 ? fail('This roll cannot be derived; commit a new salt.') : faces;
+}
+
+export function rolledDiceFromHash(dice, keep, hashHex) {
+  let faces = derivedFacesFromHash(hashHex);
+  return bounded.map(
+    range(size(dice)),
+    i => (i < size(keep) && keep[i]) ? dice[i] : faces[i],
+    256
+  );
+}
+
+export function isHex(value, length) {
+  return length is int && length >= 0 && size(value) == length && value.matches('[0-9A-F]*');
+}
+
+export function afterJoin(m, uid) {
+  return m.status != 'waiting' || (uid in m.players) || size(m.players) >= 4
+    ? fail('That table is full or already started.')
+    : makeMatch(
+        m.host, bounded.append(m.players, [uid], 4), m.status, m.turn, m.rolls,
+        m.commit, m.keep, m.nonces, m.salt, m.dice, m.scores, m.totals,
+        'join', m.lastSeat, m.lastCategory, m.moveCount, m.winner
+      );
+}
+
+export function afterStart(m) {
+  let n = size(m.players);
+  return m.status != 'waiting' ? fail('This game already started.')
+    : n < 2 ? fail('Yacht needs at least two players.')
+    : makeMatch(
+        m.host, m.players, 'playing', m.turn, m.rolls, m.commit, m.keep,
+        emptyNonces(n), m.salt, m.dice, startScores(n),
+        bounded.map(range(n), i => 0, 4),
+        'start', m.lastSeat, m.lastCategory, m.moveCount, m.winner
+      );
+}
+
+export function afterCommit(m, commit, keep) {
+  return m.status != 'playing' ? fail('The game is not in play.')
+    : m.commit != '' ? fail('A roll is already under way.')
+    : m.rolls >= 3 ? fail('No rolls left: score a category.')
+    : m.rolls == 0 && bounded.any(keep, k => k == true, 4096) ? fail('The first roll takes all five dice.')
+    : makeMatch(
+        m.host, m.players, m.status, m.turn, m.rolls, commit, keep,
+        emptyNonces(size(m.players)), m.salt, m.dice, m.scores, m.totals,
+        'commit', m.lastSeat, m.lastCategory, m.moveCount, m.winner
+      );
+}
+
+export function afterNonce(m, seat, nonce) {
+  let seatKey = string(seat == 0 ? 0 : seat);
+  let n = size(m.players);
+  return m.commit == '' ? fail('No roll is waiting for a nonce.')
+    : seat == m.turn ? fail('The roller does not add a nonce.')
+    : m.nonces.get(seatKey, '!') != '' ? fail('This seat already added its nonce.')
+    : makeMatch(
+        m.host, m.players, m.status, m.turn, m.rolls, m.commit, m.keep,
+        buildNonces(
+          n,
+          seatKey == '0' ? nonce : m.nonces.get('0', ''),
+          seatKey == '1' ? nonce : m.nonces.get('1', ''),
+          seatKey == '2' ? nonce : m.nonces.get('2', ''),
+          seatKey == '3' ? nonce : m.nonces.get('3', '')
+        ),
+        m.salt, m.dice, m.scores, m.totals,
+        'nonce', seat, m.lastCategory, m.moveCount, m.winner
+      );
+}
+
+export function afterReveal(m, salt, saltCommit, rollHash) {
+  return m.commit == '' ? fail('No roll to reveal.')
+    : size(missingNonces(m.commit, size(m.players), m.turn, m.nonces)) > 0 ? fail('Waiting for the other players.')
+    : saltCommit != m.commit ? fail('That salt does not match the commitment.')
+    : makeMatch(
+        m.host, m.players, m.status, m.turn, m.rolls + 1, '', m.keep, m.nonces,
+        salt, rolledDiceFromHash(m.dice, m.keep, rollHash), m.scores, m.totals,
+        'reveal', m.lastSeat, m.lastCategory, m.moveCount, m.winner
+      );
+}
+
+function resultNonEmpty(totals) {
+  let acc = bounded.fold(
+    totals,
+    { top: totals[0], winner: 0, ties: 0, idx: 0 },
+    (s, t) => {
+      let nextIdx = s.idx + 1;
+      return s.idx == 0 ? { top: t, winner: 0, ties: 1, idx: nextIdx }
+        : t > s.top ? { top: t, winner: s.idx, ties: 1, idx: nextIdx }
+        : t == s.top ? { top: s.top, winner: s.winner, ties: s.ties + 1, idx: nextIdx }
+        : { top: s.top, winner: s.winner, ties: s.ties, idx: nextIdx };
+    },
+    4096
+  );
+  return { winner: acc.winner, status: acc.ties > 1 ? 'draw' : 'won' };
+}
+
+export function result(totals) {
+  return size(totals) == 0 || bounded.any(totals, x => x != x, 4096)
+    ? { winner: -1, status: 'won' }
+    : resultNonEmpty(totals);
+}
+
+function afterScoreApply(m, category, card) {
+  let n = size(m.players);
+  let earned = points(category, m.dice);
+  let totals = setAt(m.totals, m.turn, m.totals[m.turn] + earned);
+  let moveCount = m.moveCount + 1;
+  let last = moveCount == totalTurns(n);
+  let end = last ? result(totals) : { winner: -1, status: 'playing' };
+  let nextCard = setCardCategory(card, category, earned);
+  let nextScores = setScoresCard(m.scores, n, m.turn, nextCard);
+  let nextTurn = last ? m.turn : (m.turn + 1) % n;
+  return makeMatch(
+    m.host, m.players, end.status, nextTurn, 0, m.commit, m.keep, m.nonces,
+    m.salt, m.dice, nextScores, totals, 'score', m.lastSeat, category,
+    moveCount, end.winner
+  );
+}
+
+function afterScoreValid(m, category) {
+  let key = scoreKey(m.turn);
+  let card = m.scores[key];
+  return card.get(category, 0) != -1
+    ? fail('That category is already scored.')
+    : afterScoreApply(m, category, card);
+}
+
+export function afterScore(m, category) {
+  return m.status != 'playing' ? fail('The game is not in play.')
+    : m.commit != '' || m.rolls == 0 ? fail('Roll before scoring.')
+    : afterScoreValid(m, category);
+}
+
+export function updateOps(id, next) {
+  let a = next.lastAction;
+  let payload = a == 'join' ? {
+        players: next.players,
+        lastAction: next.lastAction
+      }
+    : a == 'start' ? {
+        status: next.status,
+        nonces: next.nonces,
+        scores: next.scores,
+        totals: next.totals,
+        lastAction: next.lastAction
+      }
+    : a == 'commit' ? {
+        commit: next.commit,
+        keep: next.keep,
+        nonces: next.nonces,
+        lastAction: next.lastAction
+      }
+    : a == 'nonce' ? {
+        nonces: next.nonces,
+        lastSeat: next.lastSeat,
+        lastAction: next.lastAction
+      }
+    : a == 'reveal' ? {
+        salt: next.salt,
+        dice: next.dice,
+        rolls: next.rolls,
+        commit: next.commit,
+        lastAction: next.lastAction
+      }
+    : a == 'score' ? {
+        scores: next.scores,
+        totals: next.totals,
+        turn: next.turn,
+        rolls: next.rolls,
+        moveCount: next.moveCount,
+        lastCategory: next.lastCategory,
+        lastAction: next.lastAction,
+        status: next.status,
+        winner: next.winner
+      }
+    : fail('Unsupported yacht action.');
+  return [{ type: 'update', path: matchPath(id), data: payload }];
+}
+
+export function joinOps(id, m, uid) {
+  return updateOps(id, afterJoin(m, uid));
+}
+
+export function startOps(id, m) {
+  return updateOps(id, afterStart(m));
+}
+
+export function commitOps(id, m, commit, keep) {
+  return updateOps(id, afterCommit(m, commit, keep));
+}
+
+export function nonceOps(id, m, seat, nonce) {
+  return updateOps(id, afterNonce(m, seat, nonce));
+}
+
+export function revealOps(id, m, salt, saltCommit, rollHash) {
+  return updateOps(id, afterReveal(m, salt, saltCommit, rollHash));
+}
+
+export function scoreOps(id, m, category) {
+  return updateOps(id, afterScore(m, category));
+}
+
+function bestOpenCategory(open, dice) {
+  let first = open[0];
+  let best = bounded.fold(
+    open,
+    { cat: first, pts: points(first, dice) },
+    (acc, c) => {
+      let p = points(c, dice);
+      return p > acc.pts ? { cat: c, pts: p } : acc;
+    },
+    12
+  );
+  return best.cat;
+}
+
+export function bestCategory(card, dice) {
+  let open = unused(card);
+  return size(open) == 0 ? null : bestOpenCategory(open, dice);
+}

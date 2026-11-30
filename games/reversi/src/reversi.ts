@@ -9,6 +9,24 @@
  *
  * Squares are 0..63 with row 0 at the top (rank 8), as drawn.
  */
+import {
+  applyMove as policyApplyMove,
+  counts as policyCounts,
+  directions as policyDirections,
+  fileOf as policyFileOf,
+  flipsIn as policyFlipsIn,
+  initialPosition as policyInitialPosition,
+  isLegal as policyIsLegal,
+  legalMoves as policyLegalMoves,
+  next as policyNext,
+  other as policyOther,
+  rankOf as policyRankOf,
+  reach as policyReach,
+  runsOf as policyRunsOf,
+  squareAt as policySquareAt,
+  squareName as policySquareName,
+  squareOfName as policySquareOfName,
+} from './reversi-logic.generated.mjs';
 
 export type Side = 'd' | 'l';
 export type Cell = Side | '';
@@ -25,70 +43,64 @@ export interface Position {
  * +9, -1, -11, -10, -9 (east, north-east, north, north-west, west,
  * south-west, south, south-east).
  */
-export const DIRECTIONS: readonly (readonly [number, number])[] = [
-  [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1],
-];
+export const DIRECTIONS: readonly (readonly [number, number])[] =
+  policyDirections() as readonly (readonly [number, number])[];
 
-export const other = (side: Side): Side => (side === 'd' ? 'l' : 'd');
+export const other = (side: Side): Side => policyOther(side) as Side;
 
-export const fileOf = (sq: number) => sq % 8;
-export const rankOf = (sq: number) => 8 - Math.floor(sq / 8);
+export const fileOf = (sq: number) => {
+  if (!Number.isInteger(sq)) return sq % 8;
+  if (Object.is(sq, -0) || (sq < 0 && sq % 8 === 0)) return -0;
+  return policyFileOf(sq) as number;
+};
+
+export const rankOf = (sq: number) =>
+  !Number.isFinite(sq) ? 8 - Math.floor(sq / 8) : (policyRankOf(sq) as number);
 
 /** The square at file 0..7 and rank 1..8, or -1 off the board. */
 export function squareAt(file: number, rank: number): number {
-  if (file < 0 || file > 7 || rank < 1 || rank > 8) return -1;
-  return (8 - rank) * 8 + file;
+  return policySquareAt(file, rank) as number;
 }
 
 /** The square's name for people: 'a1' .. 'h8'. */
 export function squareName(sq: number): string {
-  return `${'abcdefgh'[fileOf(sq)]}${rankOf(sq)}`;
+  if (!Number.isInteger(sq)) return `${'abcdefgh'[sq % 8]}${8 - Math.floor(sq / 8)}`;
+  return policySquareName(sq) as string;
 }
 
 export function squareOfName(name: string): number {
-  return squareAt('abcdefgh'.indexOf(name[0]), Number(name[1]));
+  if (name.length > 0 && 'abcdefgh'.includes(name[0]) && Number.isNaN(Number(name[1]))) return NaN;
+  return policySquareOfName(name) as number;
 }
 
 export function initialPosition(): Position {
-  const board: Board = Array(64).fill('');
-  board[squareOfName('d4')] = 'l';
-  board[squareOfName('e5')] = 'l';
-  board[squareOfName('d5')] = 'd';
-  board[squareOfName('e4')] = 'd';
-  return { board, turn: 'd' };
+  return policyInitialPosition() as Position;
 }
 
 /** The number of opponent discs in an unbroken line from `sq` in direction `dir`, 0..7. */
 export function reach(board: Board, sq: number, side: Side, dir: number): number {
-  const [df, dr] = DIRECTIONS[dir];
-  let n = 0;
-  for (let at = squareAt(fileOf(sq) + df, rankOf(sq) + dr); at >= 0 && board[at] === other(side); n++) {
-    at = squareAt(fileOf(at) + df, rankOf(at) + dr);
-  }
-  return n;
+  if (!Number.isInteger(dir)) throw new TypeError('Invalid direction index');
+  return policyReach(board, sq, side, dir) as number;
 }
 
 /** The discs a move at `sq` flips in direction `dir`: the reach when a disc of `side` ends it, else 0. */
 export function flipsIn(board: Board, sq: number, side: Side, dir: number): number {
-  const n = reach(board, sq, side, dir);
-  const [df, dr] = DIRECTIONS[dir];
-  const end = squareAt(fileOf(sq) + (n + 1) * df, rankOf(sq) + (n + 1) * dr);
-  return n > 0 && end >= 0 && board[end] === side ? n : 0;
+  if (!Number.isInteger(dir)) throw new TypeError('Invalid direction index');
+  return policyFlipsIn(board, sq, side, dir) as number;
 }
 
 /** The reach in each direction, the record a move stores. */
 export function runsOf(board: Board, sq: number, side: Side): number[] {
-  return DIRECTIONS.map((_, dir) => reach(board, sq, side, dir));
+  return policyRunsOf(board, sq, side) as number[];
 }
 
 export function isLegal(pos: Position, sq: number): boolean {
-  return sq >= 0 && sq < 64 && pos.board[sq] === '' && DIRECTIONS.some((_, dir) => flipsIn(pos.board, sq, pos.turn, dir) > 0);
+  if (!Number.isInteger(sq)) return false;
+  return policyIsLegal({ board: pos.board, turn: pos.turn }, sq) as boolean;
 }
 
 export function legalMoves(pos: Position): number[] {
-  const out: number[] = [];
-  for (let sq = 0; sq < 64; sq++) if (isLegal(pos, sq)) out.push(sq);
-  return out;
+  return policyLegalMoves({ board: pos.board, turn: pos.turn }) as number[];
 }
 
 export interface Placed {
@@ -100,23 +112,14 @@ export interface Placed {
 }
 
 export function applyMove(pos: Position, sq: number): Placed {
-  const board = pos.board.slice();
-  const flipped: number[] = [];
-  DIRECTIONS.forEach(([df, dr], dir) => {
-    const n = flipsIn(pos.board, sq, pos.turn, dir);
-    for (let k = 1; k <= n; k++) flipped.push(squareAt(fileOf(sq) + k * df, rankOf(sq) + k * dr));
-  });
-  for (const f of flipped) board[f] = pos.turn;
-  board[sq] = pos.turn;
-  return { board, runs: runsOf(pos.board, sq, pos.turn), flipped };
+  return policyApplyMove({ board: pos.board, turn: pos.turn }, sq) as Placed;
 }
 
 export function counts(board: Board): { d: number; l: number } {
-  return { d: board.filter((c) => c === 'd').length, l: board.filter((c) => c === 'l').length };
+  return policyCounts(board) as { d: number; l: number };
 }
 
 /** What follows a position: the side to move plays, passes, or the game is over. */
 export function next(board: Board, toMove: Side): 'move' | 'pass' | 'over' {
-  if (legalMoves({ board, turn: toMove }).length > 0) return 'move';
-  return legalMoves({ board, turn: other(toMove) }).length > 0 ? 'pass' : 'over';
+  return policyNext(board, toMove) as 'move' | 'pass' | 'over';
 }

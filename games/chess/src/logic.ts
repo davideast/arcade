@@ -1,6 +1,9 @@
 /**
  * Chess on the match document. The host plays white.
  *
+ * Thin typed wrapper over `policies/chess-logic.policy` compiled to
+ * `./chess-logic.generated.mjs` (shared runtime `@games/turn-net/policy-runtime`).
+ *
  * The Security Rules check what one move can change without searching the
  * board: the mover's turn, that the moving piece is theirs, that it arrives on
  * the target square (or promotes there), that the from-square empties, that no
@@ -11,18 +14,16 @@
  */
 import type { GameDefinition, Seat } from '@games/turn-net/types';
 import type { MatchDoc } from '@games/turn-net/transitions';
+import type { Board, Color, Move, Position } from './chess.ts';
 import {
-  applyMove,
-  initialPosition,
-  isLegal,
-  outcome,
-  squareName,
-  squareOf,
-  type Board,
-  type Color,
-  type Move,
-  type Position,
-} from './chess.ts';
+  colorOf as policyColorOf,
+  fromMap as policyFromMap,
+  initialFields as policyInitialFields,
+  moveUpdate as policyMoveUpdate,
+  positionOf as policyPositionOf,
+  toMap as policyToMap,
+  verifyMove as policyVerifyMove,
+} from './chess-logic.generated.mjs';
 
 export const COLLECTION = 'chess';
 
@@ -50,61 +51,62 @@ export interface ChessFields {
 
 export type ChessDoc = MatchDoc & ChessFields;
 
-export const colorOf = (seat: Seat): Color => (seat === 'host' ? 'w' : 'b');
+function stripUndefined(map: Record<string, string | null | undefined>): Record<string, string | null> {
+  const clean: Record<string, string | null> = {};
+  for (const [k, v] of Object.entries(map)) {
+    if (v !== undefined) clean[k] = v;
+  }
+  return clean;
+}
+
+const CANONICAL_SQUARES: readonly string[] = Object.keys((policyInitialFields() as ChessFields).board);
+
+export const colorOf = (seat: Seat): Color => policyColorOf(seat) as Color;
 
 export function toMap(board: Board): BoardMap {
-  return Object.fromEntries(board.map((p, sq) => [squareName(sq), p]));
+  return policyToMap(board) as BoardMap;
 }
 
 export function fromMap(map: BoardMap): Board {
-  return Array.from({ length: 64 }, (_, sq) => (map[squareName(sq)] ?? '') as Board[number]);
+  return policyFromMap(stripUndefined(map)) as Board;
 }
 
 export function positionOf(doc: Pick<ChessDoc, 'board' | 'castling' | 'enPassant' | 'currentTurn'>): Position {
-  return {
-    board: fromMap(doc.board),
-    turn: colorOf(doc.currentTurn),
-    castling: doc.castling,
-    enPassant: doc.enPassant === '' ? -1 : squareOf(doc.enPassant),
-  };
+  return policyPositionOf(stripUndefined(doc.board), doc.castling, doc.enPassant, doc.currentTurn) as Position;
 }
 
 export function initialFields(): ChessFields {
-  const board = toMap(initialPosition().board);
-  return {
-    board,
-    castling: 'KQkq',
-    enPassant: '',
-    prevBoard: board,
-    prevCastling: 'KQkq',
-    prevEnPassant: '',
-    lastMove: { from: '', to: '', promotion: '', extra: [] },
-  };
+  return policyInitialFields() as ChessFields;
 }
 
+type MoveUpdateResult = {
+  board: BoardMap;
+  castling: string;
+  enPassant: string;
+  prevBoard: BoardMap;
+  prevCastling: string;
+  prevEnPassant: string;
+  lastMove: StoredMove;
+  currentTurn: Seat;
+  moveCount: number;
+  status: 'won' | 'draw' | 'playing';
+  winner: '' | Seat;
+};
+
 /** The update for `move` from the stored position. */
-export function moveUpdate(doc: ChessDoc, move: Move) {
-  const before = positionOf(doc);
-  const after = applyMove(before, move);
-  const board = toMap(after.board);
-  const changed = Object.keys(board).filter((sq) => board[sq] !== doc.board[sq]);
-  const from = squareName(move.from);
-  const to = squareName(move.to);
-  const result = outcome(after);
-  const seat = doc.currentTurn;
-  return {
-    board,
-    castling: after.castling,
-    enPassant: after.enPassant < 0 ? '' : squareName(after.enPassant),
-    prevBoard: doc.board,
-    prevCastling: doc.castling,
-    prevEnPassant: doc.enPassant,
-    lastMove: { from, to, promotion: move.promotion ?? '', extra: changed.filter((sq) => sq !== from && sq !== to).sort() },
-    currentTurn: (seat === 'host' ? 'guest' : 'host') as Seat,
-    moveCount: doc.moveCount + 1,
-    status: result === 'checkmate' ? 'won' : result === 'stalemate' ? 'draw' : 'playing',
-    winner: result === 'checkmate' ? seat : '',
-  } satisfies Partial<ChessDoc>;
+export function moveUpdate(doc: ChessDoc, move: Move): MoveUpdateResult {
+  const cleanMove = move.promotion !== undefined
+    ? { from: move.from, to: move.to, promotion: move.promotion }
+    : { from: move.from, to: move.to };
+  const update = policyMoveUpdate(
+    stripUndefined(doc.board),
+    doc.castling,
+    doc.enPassant,
+    doc.currentTurn,
+    doc.moveCount,
+    cleanMove,
+  ) as MoveUpdateResult;
+  return update satisfies Partial<ChessDoc>;
 }
 
 /**
@@ -113,19 +115,27 @@ export function moveUpdate(doc: ChessDoc, move: Move) {
  */
 export function verifyMove(doc: ChessDoc): boolean {
   if (doc.moveCount === 0) return true;
-  const mover: Seat = doc.currentTurn === 'host' ? 'guest' : 'host';
-  const prev = positionOf({ board: doc.prevBoard, castling: doc.prevCastling, enPassant: doc.prevEnPassant, currentTurn: mover });
-  const move: Move = {
-    from: squareOf(doc.lastMove.from),
-    to: squareOf(doc.lastMove.to),
-    ...(doc.lastMove.promotion ? { promotion: doc.lastMove.promotion as Move['promotion'] } : {}),
-  };
-  if (!isLegal(prev, move)) return false;
-  const expected = moveUpdate({ ...doc, board: doc.prevBoard, castling: doc.prevCastling, enPassant: doc.prevEnPassant, currentTurn: mover, moveCount: doc.moveCount - 1 }, move);
-  if (JSON.stringify(expected.board) !== JSON.stringify(doc.board)) return false;
-  if (expected.castling !== doc.castling || expected.enPassant !== doc.enPassant) return false;
-  if (doc.status === 'resigned') return true;
-  return expected.status === doc.status && expected.winner === doc.winner;
+  const board = stripUndefined(doc.board);
+  const keys = Object.keys(board);
+  if (keys.length !== 64 || keys.some((k, i) => k !== CANONICAL_SQUARES[i])) return false;
+  return policyVerifyMove({
+    moveCount: doc.moveCount,
+    currentTurn: doc.currentTurn,
+    status: doc.status,
+    winner: doc.winner,
+    board,
+    castling: doc.castling,
+    enPassant: doc.enPassant,
+    prevBoard: stripUndefined(doc.prevBoard),
+    prevCastling: doc.prevCastling,
+    prevEnPassant: doc.prevEnPassant,
+    lastMove: {
+      from: doc.lastMove.from,
+      to: doc.lastMove.to,
+      promotion: doc.lastMove.promotion,
+      extra: doc.lastMove.extra,
+    },
+  }) as boolean;
 }
 
 /** Lobby definition for the shared turn-net create and join. */

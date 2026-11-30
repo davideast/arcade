@@ -1,0 +1,29 @@
+use extension methods;
+
+// A seated player marks their seat ready during placement; the second ready player starts the battle.
+// `existsAfter(.../boards/$(request.auth.uid))` stays in thin `battleship.rules` after this check.
+transition battleshipReadyCore {
+  require auth_present {
+    return input.auth != null;
+  }
+  require status_placing {
+    return before.status == 'placing';
+  }
+  require caller_is_player {
+    return input.uid == before.host || input.uid == before.guest;
+  }
+  require seat_was_not_ready {
+    return (input.uid == before.host ? before.hostReady : before.guestReady) == false;
+  }
+  require seat_now_ready {
+    return (input.uid == before.host ? after.hostReady : after.guestReady) == true;
+  }
+  require next_status_matches_other {
+    return after.status == ((input.uid == before.host ? before.guestReady : before.hostReady) ? 'playing' : 'placing');
+  }
+  require only_ready_and_status_changed {
+    return after.diff(before).affectedKeys().hasOnly(
+      input.uid == before.host ? ['hostReady', 'status'] : ['guestReady', 'status']
+    );
+  }
+}

@@ -1,0 +1,9 @@
+// Verifies status and winner agree with disc counts (preserving `let c = d.counts;`).
+function reversiResult(d) {
+  let c = d.counts;
+  return d.status == 'playing'
+    ? d.winner == '' && c.d + c.l < 64
+    : (d.status == 'draw'
+      ? d.winner == '' && c.d == c.l
+      : c.d != c.l && d.winner == (c.d > c.l ? 'host' : 'guest'));
+}

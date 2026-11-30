@@ -1,0 +1,31 @@
+use extension methods;
+
+transition yachtCommitCore {
+  require auth_present {
+    return input.auth != null;
+  }
+  require is_playing {
+    return before.status == 'playing';
+  }
+  require no_pending_commit {
+    return before.commit == '';
+  }
+  require rolls_remaining {
+    return before.rolls < 3;
+  }
+  require commit_hex_format {
+    return after.commit.matches('[0-9A-F]{64}');
+  }
+  require keep_five_flags {
+    return after.keep.size() == 5;
+  }
+  require keep_only_booleans {
+    return after.keep.hasOnly([true, false]);
+  }
+  require no_keep_on_first_roll {
+    return before.rolls > 0 || after.keep == [false, false, false, false, false];
+  }
+  require only_commit_fields_changed {
+    return after.diff(before).affectedKeys().hasOnly(['commit', 'keep', 'nonces', 'lastAction']);
+  }
+}

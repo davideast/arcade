@@ -1,0 +1,1898 @@
+{
+  "schemaVersion": 1,
+  "game": "yacht",
+  "sharedRuntimeImport": "@games/turn-net/policy-runtime",
+  "outputs": [
+    "games/yacht/src/yacht-cancel.generated.d.mts",
+    "games/yacht/src/yacht-cancel.generated.mjs",
+    "games/yacht/src/yacht-commit.generated.d.mts",
+    "games/yacht/src/yacht-commit.generated.mjs",
+    "games/yacht/src/yacht-create.generated.d.mts",
+    "games/yacht/src/yacht-create.generated.mjs",
+    "games/yacht/src/yacht-empty-nonces.generated.d.mts",
+    "games/yacht/src/yacht-empty-nonces.generated.mjs",
+    "games/yacht/src/yacht-final.generated.d.mts",
+    "games/yacht/src/yacht-final.generated.mjs",
+    "games/yacht/src/yacht-join.generated.d.mts",
+    "games/yacht/src/yacht-join.generated.mjs",
+    "games/yacht/src/yacht-nonce.generated.d.mts",
+    "games/yacht/src/yacht-nonce.generated.mjs",
+    "games/yacht/src/yacht-points.generated.d.mts",
+    "games/yacht/src/yacht-points.generated.mjs",
+    "games/yacht/src/yacht-reveal.generated.d.mts",
+    "games/yacht/src/yacht-reveal.generated.mjs",
+    "games/yacht/src/yacht-score-cell.generated.d.mts",
+    "games/yacht/src/yacht-score-cell.generated.mjs",
+    "games/yacht/src/yacht-score.generated.d.mts",
+    "games/yacht/src/yacht-score.generated.mjs",
+    "games/yacht/src/yacht-start-scores.generated.d.mts",
+    "games/yacht/src/yacht-start-scores.generated.mjs",
+    "games/yacht/src/yacht-start.generated.d.mts",
+    "games/yacht/src/yacht-start.generated.mjs",
+    "games/yacht/src/yacht-totals-moved.generated.d.mts",
+    "games/yacht/src/yacht-totals-moved.generated.mjs",
+    "games/yacht/src/yacht.generated.d.mts",
+    "games/yacht/src/yacht.generated.mjs",
+    "games/yacht/yacht-policy.generated.rules"
+  ],
+  "totals": {
+    "entries": 15,
+    "boundedModules": 1,
+    "functions": 6,
+    "policies": 8,
+    "jsModules": 15,
+    "jsRawBytes": 72646,
+    "jsGzipBytes": 19029,
+    "shapeConstructors": 0,
+    "staticShapeAllocs": 0,
+    "fastRecordAllocs": 39,
+    "dynamicRecordFallbacks": 7,
+    "fallibleRecordWraps": 25,
+    "rulesOutputs": 1,
+    "rtdbOutputs": 0,
+    "requirements": {
+      "firestore": {
+        "total": 66,
+        "lowered": 66,
+        "residual": 0,
+        "incompleteDerive": 0
+      },
+      "storage": {
+        "total": 0,
+        "lowered": 0,
+        "residual": 0,
+        "incompleteDerive": 0
+      },
+      "rtdb": {
+        "total": 0,
+        "lowered": 0,
+        "residual": 0,
+        "incompleteDerive": 0
+      }
+    },
+    "functionLowerings": {
+      "firestore": {
+        "total": 6,
+        "lowered": 6,
+        "residual": 0
+      },
+      "rtdb": {
+        "total": 0,
+        "lowered": 0,
+        "residual": 0
+      }
+    },
+    "maxTargetUnits": 173
+  },
+  "entries": [
+    {
+      "id": "yacht",
+      "source": "games/yacht/policies/yacht.policy",
+      "kind": "boundedModule",
+      "irKind": "module",
+      "expressionLimit": 1000000,
+      "sourceChars": {
+        "raw": 13270,
+        "significant": 11871,
+        "limit": 131072,
+        "rawLimit": 524288,
+        "utilizationPct": 9.06
+      },
+      "js": {
+        "output": "games/yacht/src/yacht.generated.mjs",
+        "declarationOutput": "games/yacht/src/yacht.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 21940,
+        "gzipBytes": 4406,
+        "exports": [
+          "collection",
+          "maxPlayers",
+          "diceCount",
+          "rollsPerTurn",
+          "noKeep",
+          "categories",
+          "categoryLabels",
+          "freshCard",
+          "points",
+          "unused",
+          "matchPath",
+          "createdMatch",
+          "scoreKey",
+          "emptyNonces",
+          "missingNonces",
+          "totalTurns",
+          "rollInput",
+          "derivedFacesFromHash",
+          "rolledDiceFromHash",
+          "isHex",
+          "afterJoin",
+          "afterStart",
+          "afterCommit",
+          "afterNonce",
+          "afterReveal",
+          "result",
+          "afterScore",
+          "updateOps",
+          "joinOps",
+          "startOps",
+          "commitOps",
+          "nonceOps",
+          "revealOps",
+          "scoreOps",
+          "bestCategory"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 32,
+          "dynamicRecordFallbacks": 4,
+          "fallibleRecordWraps": 25
+        }
+      },
+      "lowerings": []
+    },
+    {
+      "id": "yacht-start-scores",
+      "source": "games/yacht/policies/yacht-start-scores.policy",
+      "kind": "function",
+      "irKind": "function",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 359,
+        "significant": 336,
+        "limit": 16384,
+        "rawLimit": 65536,
+        "utilizationPct": 2.05
+      },
+      "js": {
+        "output": "games/yacht/src/yacht-start-scores.generated.mjs",
+        "declarationOutput": "games/yacht/src/yacht-start-scores.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 903,
+        "gzipBytes": 504,
+        "exports": [
+          "yachtStartScores"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 4,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "function",
+          "exportName": "yachtStartScores",
+          "outFile": "games/yacht/yacht-policy.generated.rules",
+          "emitted": true,
+          "lowerable": true,
+          "reason": "Lowerable to Firestore 2+modules function",
+          "diagnosticCodes": [
+            "LOWERED"
+          ],
+          "cost": {
+            "sourceUnits": 61,
+            "sourceLimit": 32768,
+            "targetUnits": 61,
+            "targetLimit": 1000,
+            "withinSourceBudget": true,
+            "withinTargetBudget": true,
+            "letUnits": 38,
+            "conditionUnits": 23
+          }
+        }
+      ]
+    },
+    {
+      "id": "yacht-empty-nonces",
+      "source": "games/yacht/policies/yacht-empty-nonces.policy",
+      "kind": "function",
+      "irKind": "function",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 157,
+        "significant": 146,
+        "limit": 16384,
+        "rawLimit": 65536,
+        "utilizationPct": 0.89
+      },
+      "js": {
+        "output": "games/yacht/src/yacht-empty-nonces.generated.mjs",
+        "declarationOutput": "games/yacht/src/yacht-empty-nonces.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 683,
+        "gzipBytes": 434,
+        "exports": [
+          "yachtEmptyNonces"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 3,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "function",
+          "exportName": "yachtEmptyNonces",
+          "outFile": "games/yacht/yacht-policy.generated.rules",
+          "emitted": true,
+          "lowerable": true,
+          "reason": "Lowerable to Firestore 2+modules function",
+          "diagnosticCodes": [
+            "LOWERED"
+          ],
+          "cost": {
+            "sourceUnits": 23,
+            "sourceLimit": 32768,
+            "targetUnits": 23,
+            "targetLimit": 1000,
+            "withinSourceBudget": true,
+            "withinTargetBudget": true,
+            "letUnits": 0,
+            "conditionUnits": 23
+          }
+        }
+      ]
+    },
+    {
+      "id": "yacht-points",
+      "source": "games/yacht/policies/yacht-points.policy",
+      "kind": "function",
+      "irKind": "function",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 726,
+        "significant": 695,
+        "limit": 16384,
+        "rawLimit": 65536,
+        "utilizationPct": 4.24
+      },
+      "js": {
+        "output": "games/yacht/src/yacht-points.generated.mjs",
+        "declarationOutput": "games/yacht/src/yacht-points.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 1653,
+        "gzipBytes": 755,
+        "exports": [
+          "yachtPoints"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 1,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "function",
+          "exportName": "yachtPoints",
+          "outFile": "games/yacht/yacht-policy.generated.rules",
+          "emitted": true,
+          "lowerable": true,
+          "reason": "Lowerable to Firestore 2+modules function",
+          "diagnosticCodes": [
+            "LOWERED"
+          ],
+          "cost": {
+            "sourceUnits": 91,
+            "sourceLimit": 32768,
+            "targetUnits": 91,
+            "targetLimit": 1000,
+            "withinSourceBudget": true,
+            "withinTargetBudget": true,
+            "letUnits": 34,
+            "conditionUnits": 57
+          }
+        }
+      ]
+    },
+    {
+      "id": "yacht-totals-moved",
+      "source": "games/yacht/policies/yacht-totals-moved.policy",
+      "kind": "function",
+      "irKind": "function",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 336,
+        "significant": 313,
+        "limit": 16384,
+        "rawLimit": 65536,
+        "utilizationPct": 1.91
+      },
+      "js": {
+        "output": "games/yacht/src/yacht-totals-moved.generated.mjs",
+        "declarationOutput": "games/yacht/src/yacht-totals-moved.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 1042,
+        "gzipBytes": 532,
+        "exports": [
+          "yachtTotalsMoved"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "function",
+          "exportName": "yachtTotalsMoved",
+          "outFile": "games/yacht/yacht-policy.generated.rules",
+          "emitted": true,
+          "lowerable": true,
+          "reason": "Lowerable to Firestore 2+modules function",
+          "diagnosticCodes": [
+            "LOWERED"
+          ],
+          "cost": {
+            "sourceUnits": 84,
+            "sourceLimit": 32768,
+            "targetUnits": 84,
+            "targetLimit": 1000,
+            "withinSourceBudget": true,
+            "withinTargetBudget": true,
+            "letUnits": 0,
+            "conditionUnits": 84
+          }
+        }
+      ]
+    },
+    {
+      "id": "yacht-final",
+      "source": "games/yacht/policies/yacht-final.policy",
+      "kind": "function",
+      "irKind": "function",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 444,
+        "significant": 411,
+        "limit": 16384,
+        "rawLimit": 65536,
+        "utilizationPct": 2.51
+      },
+      "js": {
+        "output": "games/yacht/src/yacht-final.generated.mjs",
+        "declarationOutput": "games/yacht/src/yacht-final.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 1567,
+        "gzipBytes": 603,
+        "exports": [
+          "yachtFinal"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "function",
+          "exportName": "yachtFinal",
+          "outFile": "games/yacht/yacht-policy.generated.rules",
+          "emitted": true,
+          "lowerable": true,
+          "reason": "Lowerable to Firestore 2+modules function",
+          "diagnosticCodes": [
+            "LOWERED"
+          ],
+          "cost": {
+            "sourceUnits": 173,
+            "sourceLimit": 32768,
+            "targetUnits": 173,
+            "targetLimit": 1000,
+            "withinSourceBudget": true,
+            "withinTargetBudget": true,
+            "letUnits": 56,
+            "conditionUnits": 117
+          }
+        }
+      ]
+    },
+    {
+      "id": "yacht-score-cell",
+      "source": "games/yacht/policies/yacht-score-cell.policy",
+      "kind": "function",
+      "irKind": "function",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 145,
+        "significant": 138,
+        "limit": 16384,
+        "rawLimit": 65536,
+        "utilizationPct": 0.84
+      },
+      "js": {
+        "output": "games/yacht/src/yacht-score-cell.generated.mjs",
+        "declarationOutput": "games/yacht/src/yacht-score-cell.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 595,
+        "gzipBytes": 422,
+        "exports": [
+          "yachtScoreCell"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "function",
+          "exportName": "yachtScoreCell",
+          "outFile": "games/yacht/yacht-policy.generated.rules",
+          "emitted": true,
+          "lowerable": true,
+          "reason": "Lowerable to Firestore 2+modules function",
+          "diagnosticCodes": [
+            "LOWERED"
+          ],
+          "cost": {
+            "sourceUnits": 17,
+            "sourceLimit": 32768,
+            "targetUnits": 17,
+            "targetLimit": 1000,
+            "withinSourceBudget": true,
+            "withinTargetBudget": true,
+            "letUnits": 0,
+            "conditionUnits": 17
+          }
+        }
+      ]
+    },
+    {
+      "id": "yacht-create",
+      "source": "games/yacht/policies/yacht-create.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 1526,
+        "significant": 1356,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 4.14
+      },
+      "js": {
+        "output": "games/yacht/src/yacht-create.generated.mjs",
+        "declarationOutput": "games/yacht/src/yacht-create.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 10490,
+        "gzipBytes": 1853,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 2,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "policy",
+          "transitionName": "yachtCreateCore",
+          "exportName": "yachtCreateCore",
+          "nodeKey": null,
+          "params": [],
+          "mode": "complete",
+          "outFile": "games/yacht/yacht-policy.generated.rules",
+          "emitted": true,
+          "total": 19,
+          "lowered": 19,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 22,
+          "rows": [
+            {
+              "requirement": "auth_present",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 20
+            },
+            {
+              "requirement": "allowed_keys",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 22,
+              "targetUnits": 22,
+              "withinTargetBudget": true,
+              "predicateChars": 226
+            },
+            {
+              "requirement": "host_is_caller",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 46
+            },
+            {
+              "requirement": "initial_players",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 6,
+              "targetUnits": 6,
+              "withinTargetBudget": true,
+              "predicateChars": 51
+            },
+            {
+              "requirement": "initial_status",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 41
+            },
+            {
+              "requirement": "initial_turn",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 31
+            },
+            {
+              "requirement": "initial_rolls",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 32
+            },
+            {
+              "requirement": "initial_commit",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 34
+            },
+            {
+              "requirement": "initial_keep",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 9,
+              "targetUnits": 9,
+              "withinTargetBudget": true,
+              "predicateChars": 65
+            },
+            {
+              "requirement": "initial_nonces",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 34
+            },
+            {
+              "requirement": "initial_salt",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 32
+            },
+            {
+              "requirement": "initial_dice",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 9,
+              "targetUnits": 9,
+              "withinTargetBudget": true,
+              "predicateChars": 45
+            },
+            {
+              "requirement": "initial_scores",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 34
+            },
+            {
+              "requirement": "initial_totals",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 34
+            },
+            {
+              "requirement": "initial_last_action",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 44
+            },
+            {
+              "requirement": "initial_last_seat",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 35
+            },
+            {
+              "requirement": "initial_last_category",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 40
+            },
+            {
+              "requirement": "initial_move_count",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 36
+            },
+            {
+              "requirement": "initial_winner",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 34
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yacht-join",
+      "source": "games/yacht/policies/yacht-join.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 544,
+        "significant": 494,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 1.51
+      },
+      "js": {
+        "output": "games/yacht/src/yacht-join.generated.mjs",
+        "declarationOutput": "games/yacht/src/yacht-join.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 4418,
+        "gzipBytes": 1321,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "policy",
+          "transitionName": "yachtJoinCore",
+          "exportName": "yachtJoinCore",
+          "nodeKey": null,
+          "params": [],
+          "mode": "complete",
+          "outFile": "games/yacht/yacht-policy.generated.rules",
+          "emitted": true,
+          "total": 6,
+          "lowered": 6,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 9,
+          "rows": [
+            {
+              "requirement": "auth_present",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 20
+            },
+            {
+              "requirement": "is_waiting",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 33
+            },
+            {
+              "requirement": "not_already_seated",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 6,
+              "targetUnits": 6,
+              "withinTargetBudget": true,
+              "predicateChars": 44
+            },
+            {
+              "requirement": "table_has_room",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 32
+            },
+            {
+              "requirement": "appended_caller",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 9,
+              "targetUnits": 9,
+              "withinTargetBudget": true,
+              "predicateChars": 81
+            },
+            {
+              "requirement": "only_join_fields_changed",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 8,
+              "targetUnits": 8,
+              "withinTargetBudget": true,
+              "predicateChars": 91
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yacht-cancel",
+      "source": "games/yacht/policies/yacht-cancel.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 225,
+        "significant": 200,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 0.61
+      },
+      "js": {
+        "output": "games/yacht/src/yacht-cancel.generated.mjs",
+        "declarationOutput": "games/yacht/src/yacht-cancel.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 2736,
+        "gzipBytes": 976,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "policy",
+          "transitionName": "yachtCancelCore",
+          "exportName": "yachtCancelCore",
+          "nodeKey": null,
+          "params": [],
+          "mode": "complete",
+          "outFile": "games/yacht/yacht-policy.generated.rules",
+          "emitted": true,
+          "total": 3,
+          "lowered": 3,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 5,
+          "rows": [
+            {
+              "requirement": "auth_present",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 20
+            },
+            {
+              "requirement": "caller_is_host",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 38
+            },
+            {
+              "requirement": "is_waiting",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 33
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yacht-start",
+      "source": "games/yacht/policies/yacht-start.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 700,
+        "significant": 642,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 1.96
+      },
+      "js": {
+        "output": "games/yacht/src/yacht-start.generated.mjs",
+        "declarationOutput": "games/yacht/src/yacht-start.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 5046,
+        "gzipBytes": 1406,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "policy",
+          "transitionName": "yachtStartCore",
+          "exportName": "yachtStartCore",
+          "nodeKey": null,
+          "params": [],
+          "mode": "complete",
+          "outFile": "games/yacht/yacht-policy.generated.rules",
+          "emitted": true,
+          "total": 7,
+          "lowered": 7,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 26,
+          "rows": [
+            {
+              "requirement": "auth_present",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 20
+            },
+            {
+              "requirement": "caller_is_host",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 38
+            },
+            {
+              "requirement": "is_waiting",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 33
+            },
+            {
+              "requirement": "at_least_two_players",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 33
+            },
+            {
+              "requirement": "status_playing",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 41
+            },
+            {
+              "requirement": "initial_totals",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 26,
+              "targetUnits": 26,
+              "withinTargetBudget": true,
+              "predicateChars": 139
+            },
+            {
+              "requirement": "only_start_fields_changed",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 11,
+              "targetUnits": 11,
+              "withinTargetBudget": true,
+              "predicateChars": 120
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yacht-commit",
+      "source": "games/yacht/policies/yacht-commit.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 800,
+        "significant": 726,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 2.22
+      },
+      "js": {
+        "output": "games/yacht/src/yacht-commit.generated.mjs",
+        "declarationOutput": "games/yacht/src/yacht-commit.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 5881,
+        "gzipBytes": 1502,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "policy",
+          "transitionName": "yachtCommitCore",
+          "exportName": "yachtCommitCore",
+          "nodeKey": null,
+          "params": [],
+          "mode": "complete",
+          "outFile": "games/yacht/yacht-policy.generated.rules",
+          "emitted": true,
+          "total": 9,
+          "lowered": 9,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 15,
+          "rows": [
+            {
+              "requirement": "auth_present",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 20
+            },
+            {
+              "requirement": "is_playing",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 33
+            },
+            {
+              "requirement": "no_pending_commit",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 26
+            },
+            {
+              "requirement": "rolls_remaining",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 23
+            },
+            {
+              "requirement": "commit_hex_format",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 52
+            },
+            {
+              "requirement": "keep_five_flags",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 38
+            },
+            {
+              "requirement": "keep_only_booleans",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 6,
+              "targetUnits": 6,
+              "withinTargetBudget": true,
+              "predicateChars": 49
+            },
+            {
+              "requirement": "no_keep_on_first_roll",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 15,
+              "targetUnits": 15,
+              "withinTargetBudget": true,
+              "predicateChars": 92
+            },
+            {
+              "requirement": "only_commit_fields_changed",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 10,
+              "targetUnits": 10,
+              "withinTargetBudget": true,
+              "predicateChars": 108
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yacht-nonce",
+      "source": "games/yacht/policies/yacht-nonce.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 452,
+        "significant": 410,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 1.25
+      },
+      "js": {
+        "output": "games/yacht/src/yacht-nonce.generated.mjs",
+        "declarationOutput": "games/yacht/src/yacht-nonce.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 3827,
+        "gzipBytes": 1193,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "policy",
+          "transitionName": "yachtNonceCore",
+          "exportName": "yachtNonceCore",
+          "nodeKey": null,
+          "params": [],
+          "mode": "complete",
+          "outFile": "games/yacht/yacht-policy.generated.rules",
+          "emitted": true,
+          "total": 5,
+          "lowered": 5,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 9,
+          "rows": [
+            {
+              "requirement": "auth_present",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 20
+            },
+            {
+              "requirement": "is_playing",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 33
+            },
+            {
+              "requirement": "commit_pending",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 26
+            },
+            {
+              "requirement": "seat_not_on_turn",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 52
+            },
+            {
+              "requirement": "only_nonce_fields_changed",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 9,
+              "targetUnits": 9,
+              "withinTargetBudget": true,
+              "predicateChars": 102
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yacht-reveal",
+      "source": "games/yacht/policies/yacht-reveal.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 733,
+        "significant": 667,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 2.04
+      },
+      "js": {
+        "output": "games/yacht/src/yacht-reveal.generated.mjs",
+        "declarationOutput": "games/yacht/src/yacht-reveal.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 5434,
+        "gzipBytes": 1469,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "policy",
+          "transitionName": "yachtRevealCore",
+          "exportName": "yachtRevealCore",
+          "nodeKey": null,
+          "params": [],
+          "mode": "complete",
+          "outFile": "games/yacht/yacht-policy.generated.rules",
+          "emitted": true,
+          "total": 8,
+          "lowered": 8,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 13,
+          "rows": [
+            {
+              "requirement": "auth_present",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 20
+            },
+            {
+              "requirement": "is_playing",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 33
+            },
+            {
+              "requirement": "commit_pending",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 26
+            },
+            {
+              "requirement": "all_nonces_present",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 13,
+              "targetUnits": 13,
+              "withinTargetBudget": true,
+              "predicateChars": 88
+            },
+            {
+              "requirement": "salt_hex_format",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 50
+            },
+            {
+              "requirement": "rolls_incremented",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 7,
+              "targetUnits": 7,
+              "withinTargetBudget": true,
+              "predicateChars": 54
+            },
+            {
+              "requirement": "commit_cleared",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 34
+            },
+            {
+              "requirement": "only_reveal_fields_changed",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 11,
+              "targetUnits": 11,
+              "withinTargetBudget": true,
+              "predicateChars": 115
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yacht-score",
+      "source": "games/yacht/policies/yacht-score.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 1025,
+        "significant": 917,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 2.8
+      },
+      "js": {
+        "output": "games/yacht/src/yacht-score.generated.mjs",
+        "declarationOutput": "games/yacht/src/yacht-score.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 6431,
+        "gzipBytes": 1653,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "policy",
+          "transitionName": "yachtScoreCore",
+          "exportName": "yachtScoreCore",
+          "nodeKey": null,
+          "params": [],
+          "mode": "complete",
+          "outFile": "games/yacht/yacht-policy.generated.rules",
+          "emitted": true,
+          "total": 9,
+          "lowered": 9,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 25,
+          "rows": [
+            {
+              "requirement": "auth_present",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 20
+            },
+            {
+              "requirement": "is_playing",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 33
+            },
+            {
+              "requirement": "no_pending_commit",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 26
+            },
+            {
+              "requirement": "rolled_at_least_once",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 23
+            },
+            {
+              "requirement": "move_incremented",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 7,
+              "targetUnits": 7,
+              "withinTargetBudget": true,
+              "predicateChars": 62
+            },
+            {
+              "requirement": "rolls_reset",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 32
+            },
+            {
+              "requirement": "turn_progressed",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 25,
+              "targetUnits": 25,
+              "withinTargetBudget": true,
+              "predicateChars": 203
+            },
+            {
+              "requirement": "non_final_stays_playing",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 23,
+              "targetUnits": 23,
+              "withinTargetBudget": true,
+              "predicateChars": 147
+            },
+            {
+              "requirement": "only_score_fields_changed",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 15,
+              "targetUnits": 15,
+              "withinTargetBudget": true,
+              "predicateChars": 166
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

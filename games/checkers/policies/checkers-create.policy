@@ -1,0 +1,44 @@
+use extension methods;
+
+function checkersStartBoard() {
+  return {
+    'b8': 'l', 'd8': 'l', 'f8': 'l', 'h8': 'l',
+    'a7': 'l', 'c7': 'l', 'e7': 'l', 'g7': 'l',
+    'b6': 'l', 'd6': 'l', 'f6': 'l', 'h6': 'l',
+    'a5': '', 'c5': '', 'e5': '', 'g5': '',
+    'b4': '', 'd4': '', 'f4': '', 'h4': '',
+    'a3': 'd', 'c3': 'd', 'e3': 'd', 'g3': 'd',
+    'b2': 'd', 'd2': 'd', 'f2': 'd', 'h2': 'd',
+    'a1': 'd', 'c1': 'd', 'e1': 'd', 'g1': 'd'
+  };
+}
+
+// Initial match document invariants on create. `validCreate()` (lobby stdlib) and
+// `createdAt == request.time` stay in the thin `checkers.rules` wrapper.
+// `rematchOf` remains optional via `hasOnly`.
+transition checkersCreateState {
+  require allowed_keys {
+    return after.keys().hasOnly([
+      'host', 'guest', 'currentTurn', 'status', 'winner', 'moveCount',
+      'board', 'prevBoard', 'lastMove', 'createdAt', 'rematchOf'
+    ]);
+  }
+  require initial_turn {
+    return after.currentTurn == 'host';
+  }
+  require initial_winner {
+    return after.winner == '';
+  }
+  require initial_move_count {
+    return after.moveCount == 0;
+  }
+  require initial_board {
+    return after.board == checkersStartBoard();
+  }
+  require initial_prev_board {
+    return after.prevBoard == after.board;
+  }
+  require initial_last_move {
+    return after.lastMove == {'path': [], 'captures': []};
+  }
+}

@@ -1,0 +1,30 @@
+use extension methods;
+
+// Cloud Storage upload invariants for `sokoban/{uid}/{level}/{file}` (`allow create`).
+// Root `app/storage.modules.rules` (wired in Wave 3) retains `matchesDocument(..., 'object')`
+// (`storage/objects` stdlib) plus `meta.moves == string(score.moves)` and
+// `meta.pushes == string(score.pushes)` (`string()` blocked in transition policies and
+// `pyric-local-7.tgz` `STORAGE_DIRECT_FUNCTIONS = []`).
+transition sokobanStoragePolicy {
+  require auth_present {
+    return input.auth != null;
+  }
+  require owner_auth {
+    return input.auth.uid == input.uid;
+  }
+  require content_type_plain {
+    return after.contentType == 'text/plain';
+  }
+  require size_within_limit {
+    return after.size <= 2000;
+  }
+  require metadata_keys {
+    return after.metadata.keys().hasOnly(['level', 'moves', 'pushes']);
+  }
+  require metadata_level {
+    return after.metadata.level == input.level;
+  }
+  require size_matches_score_moves {
+    return after.size == input.score.moves;
+  }
+}

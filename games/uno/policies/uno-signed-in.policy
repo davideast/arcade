@@ -1,0 +1,6 @@
+// Authentication gate used by nested `uno-shared.rules` (`signedIn()`).
+transition unoSignedInCore {
+  require authenticated {
+    return input.auth != null;
+  }
+}

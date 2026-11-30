@@ -1,0 +1,38 @@
+use extension methods;
+
+// Initial match document invariants on create. `validCreate()` (lobby stdlib) and
+// `createdAt == request.time` stay in the thin `tictactoe.rules` wrapper.
+// `rematchOf` remains optional via `hasOnly`.
+transition ticTacToeCreateState {
+  require allowed_keys {
+    return after.keys().hasOnly([
+      'host', 'guest', 'currentTurn', 'status',
+      'winner', 'moveCount', 'board', 'lastMove', 'createdAt', 'rematchOf'
+    ]);
+  }
+  require initial_turn {
+    return after.currentTurn == 'host';
+  }
+  require initial_winner {
+    return after.winner == '';
+  }
+  require initial_move_count {
+    return after.moveCount == 0;
+  }
+  require initial_last_move {
+    return after.lastMove == '';
+  }
+  require board_keys {
+    return after.board.keys().hasOnly([
+      'c0r0', 'c1r0', 'c2r0',
+      'c0r1', 'c1r1', 'c2r1',
+      'c0r2', 'c1r2', 'c2r2'
+    ]);
+  }
+  require board_size {
+    return after.board.size() == 9;
+  }
+  require board_empty {
+    return after.board.values().hasOnly(['']);
+  }
+}

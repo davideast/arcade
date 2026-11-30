@@ -1,0 +1,51 @@
+use extension methods;
+
+function poolRack() {
+  return [
+    2800, 3000, 8000, 3000, 8520, 3303, 9040, 3605, 9560, 3908, 10080, 1790, 10080, 3605, 9560, 2698,
+    9040, 3000, 8520, 2698, 9040, 2395, 9560, 2093, 10080, 4210, 10080, 2395, 9560, 3303, 10080, 3000
+  ];
+}
+
+// Initial match document invariants on create. `validCreate()` (lobby stdlib) and
+// `createdAt == request.time` stay in the thin `pool.rules` wrapper.
+// `rematchOf` remains optional via `hasOnly`.
+transition poolCreateState {
+  require allowed_keys {
+    return after.keys().hasOnly([
+      'host', 'guest', 'currentTurn', 'status', 'winner', 'moveCount',
+      'balls', 'potted', 'prevBalls', 'prevPotted', 'shot', 'scratch',
+      'hostGroup', 'createdAt', 'rematchOf'
+    ]);
+  }
+  require initial_turn {
+    return after.currentTurn == 'host';
+  }
+  require initial_winner {
+    return after.winner == '';
+  }
+  require initial_move_count {
+    return after.moveCount == 0;
+  }
+  require initial_balls {
+    return after.balls == poolRack();
+  }
+  require initial_prev_balls {
+    return after.prevBalls == poolRack();
+  }
+  require initial_potted {
+    return after.potted == [];
+  }
+  require initial_prev_potted {
+    return after.prevPotted == [];
+  }
+  require initial_shot {
+    return after.shot == {'dx': 0, 'dy': 0, 'power': 0};
+  }
+  require initial_scratch {
+    return after.scratch == false;
+  }
+  require initial_host_group {
+    return after.hostGroup == '';
+  }
+}

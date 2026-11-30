@@ -1,0 +1,9 @@
+// En passant moves a pawn onto the active enPassant target square and names
+// the captured pawn square (`to[0] + from[1]`) as the sole extra square.
+function chessEnPassantSquares(piece, color, from, to, extra, enPassant) {
+  return piece == color + 'p'
+    && to == enPassant
+    && to is string && to.size() >= 1
+    && from is string && from.size() >= 2
+    && extra == [to[0] + from[1]];
+}

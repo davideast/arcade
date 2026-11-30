@@ -1,0 +1,190 @@
+use extension bounded;
+
+// Duplicated from air-hockey-physics.policy because .policy has no cross-file imports.
+function winner(score) {
+  return score.host >= 7 ? "host" : (score.guest >= 7 ? "guest" : null);
+}
+
+function round2Finite(s) {
+  let r = math.round(s);
+  return r == 0 ? (s < 0.0 ? -0.0 : (s == 0.0 ? s : 0.0)) : float(r) / 100.0;
+}
+
+function round2(v) {
+  let s = float(v) * 100.0;
+  return (math.isNaN(s) || s >= 4503599627370496.0 || s <= -4503599627370496.0)
+    ? s / 100.0
+    : round2Finite(s);
+}
+
+function trunc2Finite(s) {
+  let t = int(s);
+  return t == 0 ? (s < 0.0 ? -0.0 : (s == 0.0 ? s : 0.0)) : float(t) / 100.0;
+}
+
+export function trunc2(v) {
+  let s = float(v) * 100.0;
+  return (math.isNaN(s) || s >= 4503599627370496.0 || s <= -4503599627370496.0)
+    ? s / 100.0
+    : trunc2Finite(s);
+}
+
+export function matchPath(id) {
+  return "airhockey/" + id;
+}
+
+export function initialFields() {
+  return { score: { host: 0, guest: 0 }, endedBy: "" };
+}
+
+export function legalMoves() {
+  return [];
+}
+
+export function outcome() {
+  return { status: "playing" };
+}
+
+export function finishOps(id, score) {
+  let won = winner(score);
+  return won == null
+    ? fail("No side has won yet.")
+    : [{
+        type: "update",
+        path: matchPath(id),
+        data: {
+          status: "won",
+          winner: won,
+          score: { host: score.host, guest: score.guest },
+          endedBy: "goals"
+        }
+      }];
+}
+
+export function forfeitOps(id, seat, score) {
+  return [{
+    type: "update",
+    path: matchPath(id),
+    data: {
+      status: "won",
+      winner: seat,
+      score: { host: score.host, guest: score.guest },
+      endedBy: "forfeit"
+    }
+  }];
+}
+
+export function livePath(id, hostUid) {
+  return "airhockey/" + id + "/" + hostUid;
+}
+
+function point(p) {
+  return { x: round2(p.x), y: round2(p.y) };
+}
+
+export function frameOf(world) {
+  let puck = world.puck;
+  return {
+    puck: {
+      x: round2(puck.x),
+      y: round2(puck.y),
+      vx: trunc2(puck.vx),
+      vy: trunc2(puck.vy),
+      t: world.tick
+    },
+    host: point(world.host),
+    guest: point(world.guest)
+  };
+}
+
+export function startMetaOp(id, hostUid, guestUid) {
+  return {
+    type: "set",
+    path: livePath(id, hostUid) + "/meta",
+    value: { guest: guestUid, status: "playing", winner: "" }
+  };
+}
+
+export function startLiveOp(id, hostUid, world) {
+  return {
+    type: "update",
+    path: livePath(id, hostUid),
+    value: { frame: frameOf(world), score: { host: 0, guest: 0 } }
+  };
+}
+
+function scoredFrameValue(world) {
+  let frame = frameOf(world);
+  let scoreCopy = { host: world.score.host, guest: world.score.guest };
+  let won = winner(world.score);
+  return won != null
+    ? { frame: frame, score: scoreCopy, "meta/status": "over", "meta/winner": won }
+    : { frame: frame, score: scoreCopy };
+}
+
+export function frameOp(id, hostUid, world, scored) {
+  return !scored
+    ? { type: "set", path: livePath(id, hostUid) + "/frame", value: frameOf(world) }
+    : { type: "update", path: livePath(id, hostUid), value: scoredFrameValue(world) };
+}
+
+export function malletOp(id, hostUid, p) {
+  return {
+    type: "set",
+    path: livePath(id, hostUid) + "/guestMallet",
+    value: point(p)
+  };
+}
+
+export function presencePath(id, hostUid, side) {
+  return livePath(id, hostUid) + "/presence/" + side;
+}
+
+export function presenceOp(id, hostUid, side, present) {
+  return {
+    type: "set",
+    path: presencePath(id, hostUid, side),
+    value: present
+  };
+}
+
+export function forfeitMetaOp(id, hostUid, side) {
+  return {
+    type: "update",
+    path: livePath(id, hostUid) + "/meta",
+    value: { status: "forfeit", winner: side }
+  };
+}
+
+export function resignMetaOp(id, hostUid, side) {
+  return {
+    type: "update",
+    path: livePath(id, hostUid) + "/meta",
+    value: { status: "resigned", winner: side == "host" ? "guest" : "host" }
+  };
+}
+
+export function resultMatchesLive(
+  endedBy,
+  docWinner,
+  docHostScore,
+  docGuestScore,
+  hasMeta,
+  metaStatus,
+  metaWinner,
+  hasLiveScore,
+  liveHostScore,
+  liveGuestScore
+) {
+  return endedBy == ""
+    ? true
+    : (!hasMeta
+        ? false
+        : (endedBy == "forfeit"
+            ? (metaStatus == "forfeit" && metaWinner == docWinner)
+            : (metaStatus == "over"
+                && metaWinner == docWinner
+                && hasLiveScore
+                && liveHostScore == docHostScore
+                && liveGuestScore == docGuestScore)));
+}

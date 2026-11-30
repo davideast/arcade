@@ -1,0 +1,593 @@
+{
+  "schemaVersion": 1,
+  "game": "tictactoe",
+  "sharedRuntimeImport": "@games/turn-net/policy-runtime",
+  "outputs": [
+    "games/tictactoe/src/tictactoe-create.generated.d.mts",
+    "games/tictactoe/src/tictactoe-create.generated.mjs",
+    "games/tictactoe/src/tictactoe-draw.generated.d.mts",
+    "games/tictactoe/src/tictactoe-draw.generated.mjs",
+    "games/tictactoe/src/tictactoe-has-line.generated.d.mts",
+    "games/tictactoe/src/tictactoe-has-line.generated.mjs",
+    "games/tictactoe/src/tictactoe-logic.generated.d.mts",
+    "games/tictactoe/src/tictactoe-logic.generated.mjs",
+    "games/tictactoe/src/tictactoe-move.generated.d.mts",
+    "games/tictactoe/src/tictactoe-move.generated.mjs",
+    "games/tictactoe/tictactoe-policy.generated.rules"
+  ],
+  "totals": {
+    "entries": 5,
+    "boundedModules": 1,
+    "functions": 1,
+    "policies": 3,
+    "jsModules": 5,
+    "jsRawBytes": 19975,
+    "jsGzipBytes": 5650,
+    "shapeConstructors": 0,
+    "staticShapeAllocs": 0,
+    "fastRecordAllocs": 5,
+    "dynamicRecordFallbacks": 0,
+    "fallibleRecordWraps": 3,
+    "rulesOutputs": 1,
+    "rtdbOutputs": 0,
+    "requirements": {
+      "firestore": {
+        "total": 18,
+        "lowered": 18,
+        "residual": 0,
+        "incompleteDerive": 0
+      },
+      "storage": {
+        "total": 0,
+        "lowered": 0,
+        "residual": 0,
+        "incompleteDerive": 0
+      },
+      "rtdb": {
+        "total": 0,
+        "lowered": 0,
+        "residual": 0,
+        "incompleteDerive": 0
+      }
+    },
+    "functionLowerings": {
+      "firestore": {
+        "total": 1,
+        "lowered": 1,
+        "residual": 0
+      },
+      "rtdb": {
+        "total": 0,
+        "lowered": 0,
+        "residual": 0
+      }
+    },
+    "maxTargetUnits": 166
+  },
+  "entries": [
+    {
+      "id": "tictactoe-logic",
+      "source": "games/tictactoe/policies/tictactoe-logic.policy",
+      "kind": "boundedModule",
+      "irKind": "module",
+      "expressionLimit": 1000000,
+      "sourceChars": {
+        "raw": 2336,
+        "significant": 2047,
+        "limit": 131072,
+        "rawLimit": 524288,
+        "utilizationPct": 1.56
+      },
+      "js": {
+        "output": "games/tictactoe/src/tictactoe-logic.generated.mjs",
+        "declarationOutput": "games/tictactoe/src/tictactoe-logic.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 4593,
+        "gzipBytes": 1345,
+        "exports": [
+          "cellName",
+          "cellNames",
+          "lines",
+          "initialBoard",
+          "legalMoves",
+          "applyMove",
+          "winner",
+          "outcome",
+          "toFields",
+          "fromBoardMap"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 5,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 3
+        }
+      },
+      "lowerings": []
+    },
+    {
+      "id": "tictactoe-has-line",
+      "source": "games/tictactoe/policies/tictactoe-has-line.policy",
+      "kind": "function",
+      "irKind": "function",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 693,
+        "significant": 563,
+        "limit": 16384,
+        "rawLimit": 65536,
+        "utilizationPct": 3.44
+      },
+      "js": {
+        "output": "games/tictactoe/src/tictactoe-has-line.generated.mjs",
+        "declarationOutput": "games/tictactoe/src/tictactoe-has-line.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 1597,
+        "gzipBytes": 516,
+        "exports": [
+          "ticTacToeHasLine"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "function",
+          "exportName": "ticTacToeHasLine",
+          "outFile": "games/tictactoe/tictactoe-policy.generated.rules",
+          "emitted": true,
+          "lowerable": true,
+          "reason": "Lowerable to Firestore 2+modules function",
+          "diagnosticCodes": [
+            "LOWERED"
+          ],
+          "cost": {
+            "sourceUnits": 166,
+            "sourceLimit": 32768,
+            "targetUnits": 166,
+            "targetLimit": 1000,
+            "withinSourceBudget": true,
+            "withinTargetBudget": true,
+            "letUnits": 0,
+            "conditionUnits": 166
+          }
+        }
+      ]
+    },
+    {
+      "id": "tictactoe-create",
+      "source": "games/tictactoe/policies/tictactoe-create.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 1027,
+        "significant": 718,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 2.19
+      },
+      "js": {
+        "output": "games/tictactoe/src/tictactoe-create.generated.mjs",
+        "declarationOutput": "games/tictactoe/src/tictactoe-create.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 5498,
+        "gzipBytes": 1383,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "policy",
+          "transitionName": "ticTacToeCreateState",
+          "exportName": "ticTacToeCreateState",
+          "nodeKey": null,
+          "params": [],
+          "mode": "complete",
+          "outFile": "games/tictactoe/tictactoe-policy.generated.rules",
+          "emitted": true,
+          "total": 8,
+          "lowered": 8,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 14,
+          "rows": [
+            {
+              "requirement": "allowed_keys",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 14,
+              "targetUnits": 14,
+              "withinTargetBudget": true,
+              "predicateChars": 150
+            },
+            {
+              "requirement": "initial_turn",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 43
+            },
+            {
+              "requirement": "initial_winner",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 34
+            },
+            {
+              "requirement": "initial_move_count",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 36
+            },
+            {
+              "requirement": "initial_last_move",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 36
+            },
+            {
+              "requirement": "board_keys",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 14,
+              "targetUnits": 14,
+              "withinTargetBudget": true,
+              "predicateChars": 116
+            },
+            {
+              "requirement": "board_size",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 39
+            },
+            {
+              "requirement": "board_empty",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 6,
+              "targetUnits": 6,
+              "withinTargetBudget": true,
+              "predicateChars": 50
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tictactoe-move",
+      "source": "games/tictactoe/policies/tictactoe-move.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 1181,
+        "significant": 845,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 2.58
+      },
+      "js": {
+        "output": "games/tictactoe/src/tictactoe-move.generated.mjs",
+        "declarationOutput": "games/tictactoe/src/tictactoe-move.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 6025,
+        "gzipBytes": 1507,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "policy",
+          "transitionName": "ticTacToeMoveCore",
+          "exportName": "ticTacToeMoveCore",
+          "nodeKey": null,
+          "params": [],
+          "mode": "complete",
+          "outFile": "games/tictactoe/tictactoe-policy.generated.rules",
+          "emitted": true,
+          "total": 8,
+          "lowered": 8,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 24,
+          "rows": [
+            {
+              "requirement": "auth_present",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 20
+            },
+            {
+              "requirement": "is_playing",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 33
+            },
+            {
+              "requirement": "is_my_turn",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 24,
+              "targetUnits": 24,
+              "withinTargetBudget": true,
+              "predicateChars": 160
+            },
+            {
+              "requirement": "turn_flipped",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 22,
+              "targetUnits": 22,
+              "withinTargetBudget": true,
+              "predicateChars": 170
+            },
+            {
+              "requirement": "move_incremented",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 7,
+              "targetUnits": 7,
+              "withinTargetBudget": true,
+              "predicateChars": 62
+            },
+            {
+              "requirement": "cell_was_empty",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 8,
+              "targetUnits": 8,
+              "withinTargetBudget": true,
+              "predicateChars": 66
+            },
+            {
+              "requirement": "cell_marked_by_turn",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 9,
+              "targetUnits": 9,
+              "withinTargetBudget": true,
+              "predicateChars": 97
+            },
+            {
+              "requirement": "single_cell_diff",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 10,
+              "targetUnits": 10,
+              "withinTargetBudget": true,
+              "predicateChars": 110
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tictactoe-draw",
+      "source": "games/tictactoe/policies/tictactoe-draw.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 246,
+        "significant": 137,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 0.42
+      },
+      "js": {
+        "output": "games/tictactoe/src/tictactoe-draw.generated.mjs",
+        "declarationOutput": "games/tictactoe/src/tictactoe-draw.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 2262,
+        "gzipBytes": 899,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "policy",
+          "transitionName": "ticTacToeDrawCheck",
+          "exportName": "ticTacToeDrawCheck",
+          "nodeKey": null,
+          "params": [],
+          "mode": "complete",
+          "outFile": "games/tictactoe/tictactoe-policy.generated.rules",
+          "emitted": true,
+          "total": 2,
+          "lowered": 2,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 4,
+          "rows": [
+            {
+              "requirement": "winner_empty",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 34
+            },
+            {
+              "requirement": "board_full",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 36
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

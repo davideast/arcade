@@ -1,0 +1,12 @@
+use extension methods;
+
+// Owner reads their own fleet anytime (short-circuits before parent `get`);
+// any signed-in reader may read once the parent match is 'won' or 'resigned'.
+transition battleshipBoardReadCore {
+  require auth_present {
+    return input.auth != null;
+  }
+  require owner_or_match_ended {
+    return input.authUid == input.uid || before.status in ['won', 'resigned'];
+  }
+}

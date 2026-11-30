@@ -1,0 +1,64 @@
+use extension methods;
+
+transition yachtCreateCore {
+  require auth_present {
+    return input.auth != null;
+  }
+  require allowed_keys {
+    return after.keys().hasOnly([
+      'host', 'players', 'status', 'turn', 'rolls', 'commit', 'keep', 'nonces', 'salt', 'dice',
+      'scores', 'totals', 'lastAction', 'lastSeat', 'lastCategory', 'moveCount', 'winner', 'createdAt'
+    ]);
+  }
+  require host_is_caller {
+    return after.host == input.uid;
+  }
+  require initial_players {
+    return after.players == [input.uid];
+  }
+  require initial_status {
+    return after.status == 'waiting';
+  }
+  require initial_turn {
+    return after.turn == 0;
+  }
+  require initial_rolls {
+    return after.rolls == 0;
+  }
+  require initial_commit {
+    return after.commit == '';
+  }
+  require initial_keep {
+    return after.keep == [false, false, false, false, false];
+  }
+  require initial_nonces {
+    return after.nonces == {};
+  }
+  require initial_salt {
+    return after.salt == '';
+  }
+  require initial_dice {
+    return after.dice == [0, 0, 0, 0, 0];
+  }
+  require initial_scores {
+    return after.scores == {};
+  }
+  require initial_totals {
+    return after.totals == [];
+  }
+  require initial_last_action {
+    return after.lastAction == 'create';
+  }
+  require initial_last_seat {
+    return after.lastSeat == 0;
+  }
+  require initial_last_category {
+    return after.lastCategory == '';
+  }
+  require initial_move_count {
+    return after.moveCount == 0;
+  }
+  require initial_winner {
+    return after.winner == -1;
+  }
+}

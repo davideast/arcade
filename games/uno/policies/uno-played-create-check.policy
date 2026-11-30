@@ -1,0 +1,12 @@
+// Cross-document `played/{i}` authorization over single-fetch `before`/`after` snapshots
+// (avoids naive 8-10 call `GET_COUNT` warning at the static limit ceiling).
+function unoPlayedCreateCheck(before, after, n, uid) {
+  return (uid == before.host
+      && before.status == 'dealing'
+      && after.status == 'playing'
+      && n == before.players.size() * 7)
+    || (after.lastAction == 'play'
+      && after.lastCard == n
+      && before.players[before.turn] == uid
+      && after.moveCount == before.moveCount + 1);
+}

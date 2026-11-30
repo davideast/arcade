@@ -1,0 +1,18 @@
+use extension methods;
+
+// Host creating deck/{i} during dealing (direct cross-doc `get()` bindings for host & status;
+// 2 syntactic `get()` refs -> 1 cached runtime lookup, staticDocCalls = 2 < 5).
+transition unoDeckCreateCore {
+  require caller_is_host {
+    return input.uid == before.matchHost;
+  }
+  require status_dealing {
+    return before.matchStatus == 'dealing';
+  }
+  require card_index_in_range {
+    return input.index >= 0 && input.index < 108;
+  }
+  require card_field_only {
+    return after.keys().hasOnly(['card']);
+  }
+}

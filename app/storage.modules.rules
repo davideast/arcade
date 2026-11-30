@@ -1,6 +1,7 @@
 rules_version = '2+modules';
 
 import { matchesDocument } from 'storage/objects';
+import { sokobanStoragePolicy } from '../games/sokoban/sokoban-storage-policy.generated';
 
 // Cloud Storage rules for the arcade. `pyric()` serves this file in dev,
 // resolving its imports, and reloads it on change. `bun run rules:resolve`
@@ -44,15 +45,10 @@ service firebase.storage {
     function sokobanUpload(uid, level) {
       let meta = request.resource.metadata;
       let score = firestore.get(/databases/(default)/documents/sokoban/$(level)/scores/$(uid)).data;
-      return request.auth != null && request.auth.uid == uid
-        && request.resource.contentType == 'text/plain'
-        && request.resource.size <= 2000
-        && meta.keys().hasOnly(['level', 'moves', 'pushes'])
-        && meta.level == level
+      return sokobanStoragePolicy(uid, level)
         && matchesDocument(/databases/(default)/documents/sokoban/$(level)/scores/$(uid), 'object')
         && meta.moves == string(score.moves)
-        && meta.pushes == string(score.pushes)
-        && request.resource.size == score.moves;
+        && meta.pushes == string(score.pushes);
     }
 
     match /sokoban/{uid}/{level}/{file} {

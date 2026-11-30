@@ -1,0 +1,781 @@
+{
+  "schemaVersion": 1,
+  "game": "chess",
+  "sharedRuntimeImport": "@games/turn-net/policy-runtime",
+  "outputs": [
+    "games/chess/chess-policy.generated.rules",
+    "games/chess/src/chess-castle-squares.generated.d.mts",
+    "games/chess/src/chess-castle-squares.generated.mjs",
+    "games/chess/src/chess-create.generated.d.mts",
+    "games/chess/src/chess-create.generated.mjs",
+    "games/chess/src/chess-en-passant-squares.generated.d.mts",
+    "games/chess/src/chess-en-passant-squares.generated.mjs",
+    "games/chess/src/chess-logic.generated.d.mts",
+    "games/chess/src/chess-logic.generated.mjs",
+    "games/chess/src/chess-move-piece-valid.generated.d.mts",
+    "games/chess/src/chess-move-piece-valid.generated.mjs",
+    "games/chess/src/chess-move.generated.d.mts",
+    "games/chess/src/chess-move.generated.mjs"
+  ],
+  "totals": {
+    "entries": 6,
+    "boundedModules": 1,
+    "functions": 3,
+    "policies": 2,
+    "jsModules": 6,
+    "jsRawBytes": 62779,
+    "jsGzipBytes": 13399,
+    "shapeConstructors": 2,
+    "staticShapeAllocs": 2,
+    "fastRecordAllocs": 34,
+    "dynamicRecordFallbacks": 0,
+    "fallibleRecordWraps": 32,
+    "rulesOutputs": 1,
+    "rtdbOutputs": 0,
+    "requirements": {
+      "firestore": {
+        "total": 26,
+        "lowered": 26,
+        "residual": 0,
+        "incompleteDerive": 0
+      },
+      "storage": {
+        "total": 0,
+        "lowered": 0,
+        "residual": 0,
+        "incompleteDerive": 0
+      },
+      "rtdb": {
+        "total": 0,
+        "lowered": 0,
+        "residual": 0,
+        "incompleteDerive": 0
+      }
+    },
+    "functionLowerings": {
+      "firestore": {
+        "total": 3,
+        "lowered": 3,
+        "residual": 0
+      },
+      "rtdb": {
+        "total": 0,
+        "lowered": 0,
+        "residual": 0
+      }
+    },
+    "maxTargetUnits": 132
+  },
+  "entries": [
+    {
+      "id": "chess-logic",
+      "source": "games/chess/policies/chess-logic.policy",
+      "kind": "boundedModule",
+      "irKind": "module",
+      "expressionLimit": 1000000,
+      "sourceChars": {
+        "raw": 32278,
+        "significant": 29693,
+        "limit": 131072,
+        "rawLimit": 524288,
+        "utilizationPct": 22.65
+      },
+      "js": {
+        "output": "games/chess/src/chess-logic.generated.mjs",
+        "declarationOutput": "games/chess/src/chess-logic.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 37983,
+        "gzipBytes": 6529,
+        "exports": [
+          "squareName",
+          "squareOf",
+          "initialPosition",
+          "attacked",
+          "inCheck",
+          "applyMove",
+          "legalMoves",
+          "isLegal",
+          "outcome",
+          "colorOf",
+          "toMap",
+          "fromMap",
+          "positionOf",
+          "initialFields",
+          "moveUpdate",
+          "verifyMove"
+        ],
+        "shapes": {
+          "shapeConstructors": 1,
+          "staticShapeAllocs": 1,
+          "fastRecordAllocs": 33,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 32
+        }
+      },
+      "lowerings": []
+    },
+    {
+      "id": "chess-move-piece-valid",
+      "source": "games/chess/policies/chess-move-piece-valid.policy",
+      "kind": "function",
+      "irKind": "function",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 798,
+        "significant": 448,
+        "limit": 16384,
+        "rawLimit": 65536,
+        "utilizationPct": 2.73
+      },
+      "js": {
+        "output": "games/chess/src/chess-move-piece-valid.generated.mjs",
+        "declarationOutput": "games/chess/src/chess-move-piece-valid.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 1310,
+        "gzipBytes": 624,
+        "exports": [
+          "chessMovePieceValid"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "function",
+          "exportName": "chessMovePieceValid",
+          "outFile": "games/chess/chess-policy.generated.rules",
+          "emitted": true,
+          "lowerable": true,
+          "reason": "Lowerable to Firestore 2+modules function",
+          "diagnosticCodes": [
+            "LOWERED"
+          ],
+          "cost": {
+            "sourceUnits": 108,
+            "sourceLimit": 32768,
+            "targetUnits": 108,
+            "targetLimit": 1000,
+            "withinSourceBudget": true,
+            "withinTargetBudget": true,
+            "letUnits": 0,
+            "conditionUnits": 108
+          }
+        }
+      ]
+    },
+    {
+      "id": "chess-castle-squares",
+      "source": "games/chess/policies/chess-castle-squares.policy",
+      "kind": "function",
+      "irKind": "function",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 410,
+        "significant": 270,
+        "limit": 16384,
+        "rawLimit": 65536,
+        "utilizationPct": 1.65
+      },
+      "js": {
+        "output": "games/chess/src/chess-castle-squares.generated.mjs",
+        "declarationOutput": "games/chess/src/chess-castle-squares.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 868,
+        "gzipBytes": 525,
+        "exports": [
+          "chessCastleSquares"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "function",
+          "exportName": "chessCastleSquares",
+          "outFile": "games/chess/chess-policy.generated.rules",
+          "emitted": true,
+          "lowerable": true,
+          "reason": "Lowerable to Firestore 2+modules function",
+          "diagnosticCodes": [
+            "LOWERED"
+          ],
+          "cost": {
+            "sourceUnits": 57,
+            "sourceLimit": 32768,
+            "targetUnits": 57,
+            "targetLimit": 1000,
+            "withinSourceBudget": true,
+            "withinTargetBudget": true,
+            "letUnits": 9,
+            "conditionUnits": 48
+          }
+        }
+      ]
+    },
+    {
+      "id": "chess-en-passant-squares",
+      "source": "games/chess/policies/chess-en-passant-squares.policy",
+      "kind": "function",
+      "irKind": "function",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 396,
+        "significant": 226,
+        "limit": 16384,
+        "rawLimit": 65536,
+        "utilizationPct": 1.38
+      },
+      "js": {
+        "output": "games/chess/src/chess-en-passant-squares.generated.mjs",
+        "declarationOutput": "games/chess/src/chess-en-passant-squares.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 866,
+        "gzipBytes": 519,
+        "exports": [
+          "chessEnPassantSquares"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "function",
+          "exportName": "chessEnPassantSquares",
+          "outFile": "games/chess/chess-policy.generated.rules",
+          "emitted": true,
+          "lowerable": true,
+          "reason": "Lowerable to Firestore 2+modules function",
+          "diagnosticCodes": [
+            "LOWERED"
+          ],
+          "cost": {
+            "sourceUnits": 44,
+            "sourceLimit": 32768,
+            "targetUnits": 44,
+            "targetLimit": 1000,
+            "withinSourceBudget": true,
+            "withinTargetBudget": true,
+            "letUnits": 0,
+            "conditionUnits": 44
+          }
+        }
+      ]
+    },
+    {
+      "id": "chess-create",
+      "source": "games/chess/policies/chess-create.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 2042,
+        "significant": 1671,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 5.1
+      },
+      "js": {
+        "output": "games/chess/src/chess-create.generated.mjs",
+        "declarationOutput": "games/chess/src/chess-create.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 9872,
+        "gzipBytes": 2532,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 1,
+          "staticShapeAllocs": 1,
+          "fastRecordAllocs": 1,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "policy",
+          "transitionName": "chessCreateState",
+          "exportName": "chessCreateState",
+          "nodeKey": null,
+          "params": [],
+          "mode": "complete",
+          "outFile": "games/chess/chess-policy.generated.rules",
+          "emitted": true,
+          "total": 11,
+          "lowered": 11,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 132,
+          "rows": [
+            {
+              "requirement": "allowed_keys",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 19,
+              "targetUnits": 19,
+              "withinTargetBudget": true,
+              "predicateChars": 221
+            },
+            {
+              "requirement": "initial_turn",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 43
+            },
+            {
+              "requirement": "initial_winner",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 34
+            },
+            {
+              "requirement": "initial_move_count",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 36
+            },
+            {
+              "requirement": "initial_board",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 132,
+              "targetUnits": 132,
+              "withinTargetBudget": true,
+              "predicateChars": 735
+            },
+            {
+              "requirement": "initial_prev_board",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 62
+            },
+            {
+              "requirement": "initial_castling",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 40
+            },
+            {
+              "requirement": "initial_prev_castling",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 44
+            },
+            {
+              "requirement": "initial_en_passant",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 37
+            },
+            {
+              "requirement": "initial_prev_en_passant",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 41
+            },
+            {
+              "requirement": "initial_last_move",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 12,
+              "targetUnits": 12,
+              "withinTargetBudget": true,
+              "predicateChars": 86
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chess-move",
+      "source": "games/chess/policies/chess-move.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 2184,
+        "significant": 1761,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 5.37
+      },
+      "js": {
+        "output": "games/chess/src/chess-move.generated.mjs",
+        "declarationOutput": "games/chess/src/chess-move.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 11880,
+        "gzipBytes": 2670,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "policy",
+          "transitionName": "chessMoveCore",
+          "exportName": "chessMoveCore",
+          "nodeKey": null,
+          "params": [],
+          "mode": "complete",
+          "outFile": "games/chess/chess-policy.generated.rules",
+          "emitted": true,
+          "total": 15,
+          "lowered": 15,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 30,
+          "rows": [
+            {
+              "requirement": "auth_present",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 20
+            },
+            {
+              "requirement": "is_playing",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 33
+            },
+            {
+              "requirement": "is_my_turn",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 24,
+              "targetUnits": 24,
+              "withinTargetBudget": true,
+              "predicateChars": 160
+            },
+            {
+              "requirement": "turn_flipped",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 22,
+              "targetUnits": 22,
+              "withinTargetBudget": true,
+              "predicateChars": 170
+            },
+            {
+              "requirement": "move_incremented",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 7,
+              "targetUnits": 7,
+              "withinTargetBudget": true,
+              "predicateChars": 62
+            },
+            {
+              "requirement": "last_move_keys",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 9,
+              "targetUnits": 9,
+              "withinTargetBudget": true,
+              "predicateChars": 83
+            },
+            {
+              "requirement": "move_distinct_squares",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 21,
+              "targetUnits": 21,
+              "withinTargetBudget": true,
+              "predicateChars": 168
+            },
+            {
+              "requirement": "from_emptied",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 9,
+              "targetUnits": 9,
+              "withinTargetBudget": true,
+              "predicateChars": 79
+            },
+            {
+              "requirement": "piece_arrived",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 40,
+              "targetUnits": 30,
+              "withinTargetBudget": true,
+              "predicateChars": 288
+            },
+            {
+              "requirement": "board_keys_closed",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 7,
+              "targetUnits": 7,
+              "withinTargetBudget": true,
+              "predicateChars": 70
+            },
+            {
+              "requirement": "board_diff_only_move_squares",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 18,
+              "targetUnits": 18,
+              "withinTargetBudget": true,
+              "predicateChars": 195
+            },
+            {
+              "requirement": "prev_board_preserved",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 54
+            },
+            {
+              "requirement": "prev_castling_preserved",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 60
+            },
+            {
+              "requirement": "prev_en_passant_preserved",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 62
+            },
+            {
+              "requirement": "winner_matches_status",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 13,
+              "targetUnits": 13,
+              "withinTargetBudget": true,
+              "predicateChars": 104
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

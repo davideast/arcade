@@ -1,8 +1,8 @@
 rules_version = '2+modules';
 
-import { isAuthenticated } from 'auth';
+import { unoSignedInCore } from './uno-policy.generated';
 
-// A nested module, to exercise imports inside a module that is itself imported.
+// A nested module, exercising diamond relative imports (uno -> uno-shared -> uno-policy.generated).
 export function signedIn() {
-  return isAuthenticated();
+  return unoSignedInCore();
 }

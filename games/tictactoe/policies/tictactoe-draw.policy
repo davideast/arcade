@@ -1,0 +1,9 @@
+// Draw termination state invariants (winner stays empty and all 9 cells have been filled).
+transition ticTacToeDrawCheck {
+  require winner_empty {
+    return after.winner == '';
+  }
+  require board_full {
+    return after.moveCount == 9;
+  }
+}

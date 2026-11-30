@@ -1,0 +1,13 @@
+use extension methods;
+
+// Cross-document `getAfter()` checks binding the match update to the new shot doc.
+// Runs strictly after `battleshipShotCore()` and `!exists(.../shots/$(lastShot))`.
+transition battleshipShotRefCore {
+  require shot_by_caller {
+    return input.shotBy == input.uid;
+  }
+  require hits_updated {
+    return (before.currentTurn == 'host' ? after.hostHits : after.guestHits)
+      == (before.currentTurn == 'host' ? before.hostHits : before.guestHits) + (input.shotHit ? 1 : 0);
+  }
+}

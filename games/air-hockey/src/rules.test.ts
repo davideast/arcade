@@ -92,8 +92,8 @@ import { rtdbRules } from 'pyric/rules';
 import { autopilot, type Plan } from './autopilot.ts';
 import { renderRules, RULES_PATH } from '../../../tools/rtdb-rules.ts';
 
-const firestoreRules = await Bun.file(new URL('../../../app/firestore.rules', import.meta.url)).text();
-const databaseRulesText = await Bun.file(RULES_PATH).text();
+const firestoreRules = await Bun.file(process.env.ARCADE_FIRESTORE_RULES ?? new URL('../../../app/firestore.rules', import.meta.url)).text();
+const databaseRulesText = await Bun.file(process.env.ARCADE_RTDB_RULES ?? RULES_PATH).text();
 const databaseRules = JSON.parse(databaseRulesText);
 /** The generated JSON as a ruleset handle, to check its simulate against the sandbox. */
 const jsonRules = rtdbRules(databaseRules);

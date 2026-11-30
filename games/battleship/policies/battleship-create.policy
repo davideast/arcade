@@ -1,0 +1,49 @@
+use extension methods;
+
+// Initial Battleship match document invariants on create.
+// `createdAt == request.time` stays in thin `battleship.rules`; `rematchOf` remains optional.
+transition battleshipCreateCore {
+  require auth_present {
+    return input.auth != null;
+  }
+  require keys_closed {
+    return after.keys().hasOnly([
+      'host', 'guest', 'currentTurn', 'status', 'winner', 'moveCount',
+      'hostReady', 'guestReady', 'hostHits', 'guestHits', 'lastShot',
+      'createdAt', 'rematchOf'
+    ]);
+  }
+  require host_is_caller {
+    return after.host == input.uid;
+  }
+  require guest_empty {
+    return after.guest == '';
+  }
+  require status_waiting {
+    return after.status == 'waiting';
+  }
+  require turn_host {
+    return after.currentTurn == 'host';
+  }
+  require winner_empty {
+    return after.winner == '';
+  }
+  require move_count_zero {
+    return after.moveCount == 0;
+  }
+  require host_ready_false {
+    return after.hostReady == false;
+  }
+  require guest_ready_false {
+    return after.guestReady == false;
+  }
+  require host_hits_zero {
+    return after.hostHits == 0;
+  }
+  require guest_hits_zero {
+    return after.guestHits == 0;
+  }
+  require last_shot_empty {
+    return after.lastShot == '';
+  }
+}

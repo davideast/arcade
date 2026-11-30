@@ -1,0 +1,21 @@
+use extension methods;
+
+// Top-level draw/pass transition constraints.
+// Keep `status_playing` as a top-level `&&` conjunct so static `factsOf()` prunes
+// non-playing prior update rules (keeps `unoDraw` grantCost well below 1000).
+transition unoDrawCore {
+  require status_playing {
+    return before.status == 'playing';
+  }
+  require pending_cleared {
+    return after.pending == 0;
+  }
+  require move_incremented {
+    return after.moveCount == before.moveCount + 1;
+  }
+  require draw_fields_only {
+    return after.diff(before).affectedKeys().hasOnly([
+      'counts', 'pending', 'drawIndex', 'turn', 'lastAction', 'moveCount'
+    ]);
+  }
+}

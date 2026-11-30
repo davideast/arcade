@@ -1,194 +1,103 @@
 rules_version = '2+modules';
 
-// Uno: 2 to 4 players. The host shuffles and deals, so the host could know the
-// deck order; everything else is enforced here. Each card is its own document
-// (deck/{i}), readable only by the player who drew it (draws/{i}) until it is
-// played (played/{i}). A play must be a card the player holds, not played
-// before, matching the top card's color or value or wild; turn order,
-// direction, skips, draw penalties and hand counts follow from the card.
+// Thin Firestore Security Rules wrapper for Uno (2 to 4 players).
+// All 11 exported signatures match `app/firestore.modules.rules` verbatim; pure
+// predicates and direct cross-document `get()` checks are compiled into
+// `./uno-policy.generated.rules`. Only `request.time`, `string()`/`int()`
+// conversions, `exists()`/`existsAfter()` short-circuit guards, `isSeatTurn`
+// (`turns` stdlib), and single-fetch `get()`/`getAfter()` snapshot args remain here.
 
 import { signedIn } from './uno-shared';
 import { isSeatTurn } from 'turns';
-
-// Seat reached from the current turn after `step` seats in `direction`.
-function unoSeat(turn, direction, step, size) {
-  return ((turn + direction * step) % size + size) % size;
-}
-
-// Every seat's count is unchanged except the player on turn's, which moves by `delta`.
-function unoCountsMoved(delta) {
-  let before = resource.data.counts;
-  let after = request.resource.data.counts;
-  let t = resource.data.turn;
-  return after.size() == before.size()
-    && after[t] == before[t] + delta
-    && (0 == t || after[0] == before[0])
-    && (1 == t || after[1] == before[1])
-    && (2 >= before.size() || 2 == t || after[2] == before[2])
-    && (3 >= before.size() || 3 == t || after[3] == before[3]);
-}
+import {
+  unoCreateCore, unoJoinCore, unoStartCore, unoDealCore, unoDealTopMatches,
+  unoPlayCore, unoDrawerOwns, unoCountsMovedCheck, unoPlayCardCheck,
+  unoDrawCore, unoDrawComputed, unoCancelCore, unoDeckCreateCore,
+  unoDrawsCreateSchema, unoDrawsCreateCheck,
+  unoPlayedCreateSchema, unoPlayedCreateCheck
+} from './uno-policy.generated';
 
 export function unoCreate() {
   return signedIn()
-    && request.resource.data.keys().hasOnly(['host', 'players', 'counts', 'status', 'turn', 'direction',
-         'color', 'value', 'pending', 'drawIndex', 'lastCard', 'lastAction', 'moveCount', 'winner', 'createdAt'])
-    && request.resource.data.host == request.auth.uid
-    && request.resource.data.players == [request.auth.uid]
-    && request.resource.data.counts == [0]
-    && request.resource.data.status == 'waiting'
-    && request.resource.data.turn == 0
-    && request.resource.data.direction == 1
-    && request.resource.data.color == ''
-    && request.resource.data.value == ''
-    && request.resource.data.pending == 0
-    && request.resource.data.drawIndex == 0
-    && request.resource.data.lastCard == -1
-    && request.resource.data.lastAction == 'create'
-    && request.resource.data.moveCount == 0
-    && request.resource.data.winner == ''
+    && unoCreateCore()
     && request.resource.data.createdAt == request.time;
 }
 
 export function unoJoin() {
-  return signedIn()
-    && resource.data.status == 'waiting'
-    && !(request.auth.uid in resource.data.players)
-    && resource.data.players.size() < 4
-    && request.resource.data.players == resource.data.players.concat([request.auth.uid])
-    && request.resource.data.counts == resource.data.counts.concat([0])
-    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['players', 'counts', 'lastAction']);
+  return signedIn() && unoJoinCore();
 }
 
 export function unoStart() {
-  return request.auth.uid == resource.data.host
-    && resource.data.status == 'waiting'
-    && resource.data.players.size() >= 2
-    && request.resource.data.status == 'dealing'
-    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'lastAction']);
+  return unoStartCore();
 }
 
 // The opening card is deck/{players.size() * 7}.
 export function unoDeal(db, id) {
-  let k = resource.data.players.size() * 7;
-  let topId = string(k);
-  let top = get(/databases/$(db)/documents/uno/$(id)/deck/$(topId)).data.card;
-  return request.auth.uid == resource.data.host
-    && resource.data.status == 'dealing'
-    && request.resource.data.status == 'playing'
-    && request.resource.data.drawIndex == k + 1
-    && request.resource.data.lastCard == k
+  let topId = string(resource.data.players.size() * 7);
+  return unoDealCore()
     && existsAfter(/databases/$(db)/documents/uno/$(id)/played/$(topId))
-    && request.resource.data.color == top[0:1]
-    && request.resource.data.value == top[1:2]
-    && request.resource.data.counts.size() == resource.data.players.size()
-    && request.resource.data.counts.toSet() == [7].toSet()
-    && request.resource.data.turn == 0
-    && request.resource.data.direction == 1
-    && request.resource.data.pending == 0
-    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'counts', 'turn', 'direction',
-         'color', 'value', 'pending', 'drawIndex', 'lastCard', 'lastAction']);
+    && unoDealTopMatches(
+         get(/databases/$(db)/documents/uno/$(id)/deck/$(topId)).data.card,
+         request.resource.data.color,
+         request.resource.data.value);
 }
 
 // The played card is deck/{request.resource.data.lastCard}.
 export function unoPlay(db, id) {
   let i = string(request.resource.data.lastCard);
-  let card = get(/databases/$(db)/documents/uno/$(id)/deck/$(i)).data.card;
-  let v = card[1:2];
-  let wild = card[0:1] == 'x';
-  let size = resource.data.players.size();
-  let won = request.resource.data.counts[resource.data.turn] == 0;
-  return resource.data.status == 'playing'
+  return unoPlayCore()
     && isSeatTurn(resource.data.players, resource.data.turn)
-    && resource.data.pending == 0
-    && get(/databases/$(db)/documents/uno/$(id)/draws/$(i)).data.uid == request.auth.uid
     && !exists(/databases/$(db)/documents/uno/$(id)/played/$(i))
     && existsAfter(/databases/$(db)/documents/uno/$(id)/played/$(i))
-    && (wild || card[0:1] == resource.data.color || v == resource.data.value)
-    && request.resource.data.color == (wild ? request.resource.data.color : card[0:1])
-    && request.resource.data.color in ['r', 'o', 'p', 'g']
-    && request.resource.data.value == v
-    && request.resource.data.direction == (v == 'r' ? -resource.data.direction : resource.data.direction)
-    && request.resource.data.turn == (won ? resource.data.turn : unoSeat(resource.data.turn,
-         request.resource.data.direction, (v == 's' || (v == 'r' && size == 2)) ? 2 : 1, size))
-    && request.resource.data.pending == (v == 'd' ? 2 : (v == '+' ? 4 : 0))
-    && unoCountsMoved(-1)
-    && request.resource.data.moveCount == resource.data.moveCount + 1
-    && request.resource.data.status == (won ? 'won' : 'playing')
-    && request.resource.data.winner == (won ? request.auth.uid : '')
-    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['counts', 'direction', 'turn', 'color',
-         'value', 'pending', 'lastCard', 'lastAction', 'moveCount', 'status', 'winner']);
+    && unoDrawerOwns(db, id, i)
+    && unoPlayCardCheck(
+         get(/databases/$(db)/documents/uno/$(id)/deck/$(i)).data.card,
+         resource.data,
+         request.resource.data,
+         request.auth.uid)
+    && unoCountsMovedCheck(resource.data.counts, request.resource.data.counts, resource.data.turn, -1);
 }
 
 export function unoDraw() {
-  let k = resource.data.pending > 0 ? resource.data.pending : 1;
-  let available = resource.data.drawIndex + k <= 108 ? k : 108 - resource.data.drawIndex;
-  return resource.data.status == 'playing'
+  return unoDrawCore()
     && isSeatTurn(resource.data.players, resource.data.turn)
-    && request.resource.data.lastAction == (available > 0 ? 'draw' : 'pass')
-    && request.resource.data.drawIndex == resource.data.drawIndex + available
-    && unoCountsMoved(available)
-    && request.resource.data.pending == 0
-    && request.resource.data.turn == unoSeat(resource.data.turn, resource.data.direction, 1, resource.data.players.size())
-    && request.resource.data.moveCount == resource.data.moveCount + 1
-    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['counts', 'pending', 'drawIndex', 'turn',
-         'lastAction', 'moveCount']);
+    && unoDrawComputed(resource.data, request.resource.data);
 }
 
 export function unoCancel() {
-  return request.auth.uid == resource.data.host && resource.data.status == 'waiting';
+  return unoCancelCore();
 }
 
 // deck/{i}: the host writes the shuffled deck while dealing; a card is readable
 // by the player who drew it, and by everyone once played.
 export function unoDeckCreate(db, id, i) {
-  return unoDeckCreateFor(get(/databases/$(db)/documents/uno/$(id)).data, int(i));
+  return unoDeckCreateCore(db, id, int(i));
 }
 
-function unoDeckCreateFor(m, n) {
-  return request.auth.uid == m.host
-    && m.status == 'dealing'
-    && n >= 0 && n < 108
-    && request.resource.data.keys().hasOnly(['card']);
-}
-
+// Keep `exists(.../played/$(i))` on LHS of `||` so played opening card `deck/{k}`
+// (which has no `draws/{k}` doc) short-circuits cleanly without fetching `draws/{k}`.
 export function unoDeckRead(db, id, i) {
   return exists(/databases/$(db)/documents/uno/$(id)/played/$(i))
-    || get(/databases/$(db)/documents/uno/$(id)/draws/$(i)).data.uid == request.auth.uid;
+    || unoDrawerOwns(db, id, i);
 }
 
-// draws/{i}: written by the host for the opening hands, or by the player on
-// turn for the cards their draw takes, within the range the draw moved.
+// draws/{i}: written by the host for opening hands, or by the player on turn on draw.
 export function unoDrawsCreate(db, id, i) {
-  return unoDrawsCreateFor(get(/databases/$(db)/documents/uno/$(id)).data,
-    getAfter(/databases/$(db)/documents/uno/$(id)).data, int(i));
-}
-
-function unoDrawsCreateFor(before, after, n) {
-  return request.resource.data.keys().hasOnly(['uid'])
-    && ((request.auth.uid == before.host
-          && before.status == 'dealing' && after.status == 'playing'
-          && n < before.players.size() * 7
-          && request.resource.data.uid == before.players[n % before.players.size()])
-      || (after.lastAction == 'draw'
-          && isSeatTurn(before.players, before.turn)
-          && request.resource.data.uid == request.auth.uid
-          && n >= before.drawIndex && n < after.drawIndex));
+  return unoDrawsCreateSchema()
+    && unoDrawsCreateCheck(
+         get(/databases/$(db)/documents/uno/$(id)).data,
+         getAfter(/databases/$(db)/documents/uno/$(id)).data,
+         int(i),
+         request.auth.uid,
+         request.resource.data.uid);
 }
 
 // played/{i}: the opening card at the deal, or the card the player on turn plays.
 export function unoPlayedCreate(db, id, i) {
-  return unoPlayedCreateFor(get(/databases/$(db)/documents/uno/$(id)).data,
-    getAfter(/databases/$(db)/documents/uno/$(id)).data, int(i));
-}
-
-function unoPlayedCreateFor(before, after, n) {
-  return request.resource.data.keys().hasOnly(['by'])
-    && request.resource.data.by == request.auth.uid
-    && ((request.auth.uid == before.host
-          && before.status == 'dealing' && after.status == 'playing'
-          && n == before.players.size() * 7)
-      || (after.lastAction == 'play'
-          && after.lastCard == n
-          && isSeatTurn(before.players, before.turn)
-          && after.moveCount == before.moveCount + 1));
+  return unoPlayedCreateSchema()
+    && unoPlayedCreateCheck(
+         get(/databases/$(db)/documents/uno/$(id)).data,
+         getAfter(/databases/$(db)/documents/uno/$(id)).data,
+         int(i),
+         request.auth.uid);
 }

@@ -1,0 +1,43 @@
+use extension methods;
+
+// Create-only shot document `shots/{shotId}` validated against cached pre-batch match state,
+// hidden defender fleet via `get()`, and atomic post-batch match state via `getAfter()`.
+transition battleshipShotCreateCore {
+  require auth_present {
+    return input.auth != null;
+  }
+  require shot_id_length {
+    return input.shotId.size() == 3;
+  }
+  require match_playing {
+    return input.mBeforeStatus == 'playing';
+  }
+  require shooter_on_turn {
+    return (input.mBeforeTurn == 'host' && input.authUid == input.mBeforeHost)
+      || (input.mBeforeTurn == 'guest' && input.authUid == input.mBeforeGuest);
+  }
+  require prefix_matches_seat {
+    return input.prefix == (input.mBeforeTurn == 'host' ? 'h' : 'g');
+  }
+  require cell_in_bounds {
+    return input.cell >= 0 && input.cell <= 99;
+  }
+  require shot_keys_closed {
+    return after.keys().hasOnly(['by', 'cell', 'hit']);
+  }
+  require shot_by_caller {
+    return after.by == input.authUid;
+  }
+  require shot_cell_matches {
+    return after.cell == input.cell;
+  }
+  require hit_matches_fleet {
+    return after.hit == (input.cell in input.fleetCells);
+  }
+  require match_after_last_shot {
+    return input.mAfterLastShot == input.shotId;
+  }
+  require match_after_move_count {
+    return input.mAfterMoveCount == input.mBeforeMoveCount + 1;
+  }
+}

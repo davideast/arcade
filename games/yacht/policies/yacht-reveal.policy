@@ -1,0 +1,28 @@
+use extension methods;
+
+transition yachtRevealCore {
+  require auth_present {
+    return input.auth != null;
+  }
+  require is_playing {
+    return before.status == 'playing';
+  }
+  require commit_pending {
+    return before.commit != '';
+  }
+  require all_nonces_present {
+    return before.nonces.values().removeAll(['']).size() == before.players.size() - 1;
+  }
+  require salt_hex_format {
+    return after.salt.matches('[0-9A-F]{32}');
+  }
+  require rolls_incremented {
+    return after.rolls == before.rolls + 1;
+  }
+  require commit_cleared {
+    return after.commit == '';
+  }
+  require only_reveal_fields_changed {
+    return after.diff(before).affectedKeys().hasOnly(['salt', 'dice', 'rolls', 'commit', 'lastAction']);
+  }
+}

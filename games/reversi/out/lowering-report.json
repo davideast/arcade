@@ -1,0 +1,924 @@
+{
+  "schemaVersion": 1,
+  "game": "reversi",
+  "sharedRuntimeImport": "@games/turn-net/policy-runtime",
+  "outputs": [
+    "games/reversi/reversi-policy.generated.rules",
+    "games/reversi/src/reversi-create.generated.d.mts",
+    "games/reversi/src/reversi-create.generated.mjs",
+    "games/reversi/src/reversi-flips-and-counts.generated.d.mts",
+    "games/reversi/src/reversi-flips-and-counts.generated.mjs",
+    "games/reversi/src/reversi-logic.generated.d.mts",
+    "games/reversi/src/reversi-logic.generated.mjs",
+    "games/reversi/src/reversi-move.generated.d.mts",
+    "games/reversi/src/reversi-move.generated.mjs",
+    "games/reversi/src/reversi-pass.generated.d.mts",
+    "games/reversi/src/reversi-pass.generated.mjs",
+    "games/reversi/src/reversi-placement-check.generated.d.mts",
+    "games/reversi/src/reversi-placement-check.generated.mjs",
+    "games/reversi/src/reversi-result.generated.d.mts",
+    "games/reversi/src/reversi-result.generated.mjs"
+  ],
+  "totals": {
+    "entries": 7,
+    "boundedModules": 1,
+    "functions": 3,
+    "policies": 3,
+    "jsModules": 7,
+    "jsRawBytes": 41709,
+    "jsGzipBytes": 10240,
+    "shapeConstructors": 0,
+    "staticShapeAllocs": 0,
+    "fastRecordAllocs": 17,
+    "dynamicRecordFallbacks": 2,
+    "fallibleRecordWraps": 11,
+    "rulesOutputs": 1,
+    "rtdbOutputs": 0,
+    "requirements": {
+      "firestore": {
+        "total": 31,
+        "lowered": 31,
+        "residual": 0,
+        "incompleteDerive": 0
+      },
+      "storage": {
+        "total": 0,
+        "lowered": 0,
+        "residual": 0,
+        "incompleteDerive": 0
+      },
+      "rtdb": {
+        "total": 0,
+        "lowered": 0,
+        "residual": 0,
+        "incompleteDerive": 0
+      }
+    },
+    "functionLowerings": {
+      "firestore": {
+        "total": 3,
+        "lowered": 3,
+        "residual": 0
+      },
+      "rtdb": {
+        "total": 0,
+        "lowered": 0,
+        "residual": 0
+      }
+    },
+    "maxTargetUnits": 132
+  },
+  "entries": [
+    {
+      "id": "reversi-logic",
+      "source": "games/reversi/policies/reversi-logic.policy",
+      "kind": "boundedModule",
+      "irKind": "module",
+      "expressionLimit": 1000000,
+      "sourceChars": {
+        "raw": 11848,
+        "significant": 11032,
+        "limit": 131072,
+        "rawLimit": 524288,
+        "utilizationPct": 8.42
+      },
+      "js": {
+        "output": "games/reversi/src/reversi-logic.generated.mjs",
+        "declarationOutput": "games/reversi/src/reversi-logic.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 16881,
+        "gzipBytes": 3585,
+        "exports": [
+          "directions",
+          "other",
+          "fileOf",
+          "rankOf",
+          "squareAt",
+          "squareName",
+          "squareOfName",
+          "initialPosition",
+          "reach",
+          "flipsIn",
+          "runsOf",
+          "isLegal",
+          "legalMoves",
+          "applyMove",
+          "counts",
+          "next",
+          "matchPath",
+          "sideOfSeat",
+          "squareKey",
+          "squareOfKey",
+          "toMap",
+          "fromMap",
+          "positionOf",
+          "initialFields",
+          "moveUpdate",
+          "passUpdate",
+          "moveOps",
+          "passOps",
+          "mustPass",
+          "verifyMove"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 14,
+          "dynamicRecordFallbacks": 1,
+          "fallibleRecordWraps": 11
+        }
+      },
+      "lowerings": []
+    },
+    {
+      "id": "reversi-placement-check",
+      "source": "games/reversi/policies/reversi-placement-check.policy",
+      "kind": "function",
+      "irKind": "function",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 287,
+        "significant": 132,
+        "limit": 16384,
+        "rawLimit": 65536,
+        "utilizationPct": 0.81
+      },
+      "js": {
+        "output": "games/reversi/src/reversi-placement-check.generated.mjs",
+        "declarationOutput": "games/reversi/src/reversi-placement-check.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 692,
+        "gzipBytes": 454,
+        "exports": [
+          "reversiPlacementCheck"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "function",
+          "exportName": "reversiPlacementCheck",
+          "outFile": "games/reversi/reversi-policy.generated.rules",
+          "emitted": true,
+          "lowerable": true,
+          "reason": "Lowerable to Firestore 2+modules function",
+          "diagnosticCodes": [
+            "LOWERED"
+          ],
+          "cost": {
+            "sourceUnits": 23,
+            "sourceLimit": 32768,
+            "targetUnits": 23,
+            "targetLimit": 1000,
+            "withinSourceBudget": true,
+            "withinTargetBudget": true,
+            "letUnits": 0,
+            "conditionUnits": 23
+          }
+        }
+      ]
+    },
+    {
+      "id": "reversi-flips-and-counts",
+      "source": "games/reversi/policies/reversi-flips-and-counts.policy",
+      "kind": "function",
+      "irKind": "function",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 416,
+        "significant": 256,
+        "limit": 16384,
+        "rawLimit": 65536,
+        "utilizationPct": 1.56
+      },
+      "js": {
+        "output": "games/reversi/src/reversi-flips-and-counts.generated.mjs",
+        "declarationOutput": "games/reversi/src/reversi-flips-and-counts.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 792,
+        "gzipBytes": 492,
+        "exports": [
+          "reversiFlipsAndCounts"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "function",
+          "exportName": "reversiFlipsAndCounts",
+          "outFile": "games/reversi/reversi-policy.generated.rules",
+          "emitted": true,
+          "lowerable": true,
+          "reason": "Lowerable to Firestore 2+modules function",
+          "diagnosticCodes": [
+            "LOWERED"
+          ],
+          "cost": {
+            "sourceUnits": 40,
+            "sourceLimit": 32768,
+            "targetUnits": 40,
+            "targetLimit": 1000,
+            "withinSourceBudget": true,
+            "withinTargetBudget": true,
+            "letUnits": 0,
+            "conditionUnits": 40
+          }
+        }
+      ]
+    },
+    {
+      "id": "reversi-result",
+      "source": "games/reversi/policies/reversi-result.policy",
+      "kind": "function",
+      "irKind": "function",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 337,
+        "significant": 225,
+        "limit": 16384,
+        "rawLimit": 65536,
+        "utilizationPct": 1.37
+      },
+      "js": {
+        "output": "games/reversi/src/reversi-result.generated.mjs",
+        "declarationOutput": "games/reversi/src/reversi-result.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 964,
+        "gzipBytes": 527,
+        "exports": [
+          "reversiResult"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "function",
+          "exportName": "reversiResult",
+          "outFile": "games/reversi/reversi-policy.generated.rules",
+          "emitted": true,
+          "lowerable": true,
+          "reason": "Lowerable to Firestore 2+modules function",
+          "diagnosticCodes": [
+            "LOWERED"
+          ],
+          "cost": {
+            "sourceUnits": 39,
+            "sourceLimit": 32768,
+            "targetUnits": 39,
+            "targetLimit": 1000,
+            "withinSourceBudget": true,
+            "withinTargetBudget": true,
+            "letUnits": 3,
+            "conditionUnits": 36
+          }
+        }
+      ]
+    },
+    {
+      "id": "reversi-create",
+      "source": "games/reversi/policies/reversi-create.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 2189,
+        "significant": 1816,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 5.54
+      },
+      "js": {
+        "output": "games/reversi/src/reversi-create.generated.mjs",
+        "declarationOutput": "games/reversi/src/reversi-create.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 10243,
+        "gzipBytes": 2050,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 2,
+          "dynamicRecordFallbacks": 1,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "policy",
+          "transitionName": "reversiCreateState",
+          "exportName": "reversiCreateState",
+          "nodeKey": null,
+          "params": [],
+          "mode": "complete",
+          "outFile": "games/reversi/reversi-policy.generated.rules",
+          "emitted": true,
+          "total": 15,
+          "lowered": 15,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 132,
+          "rows": [
+            {
+              "requirement": "allowed_keys",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 17,
+              "targetUnits": 17,
+              "withinTargetBudget": true,
+              "predicateChars": 181
+            },
+            {
+              "requirement": "initial_turn",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 43
+            },
+            {
+              "requirement": "initial_winner",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 34
+            },
+            {
+              "requirement": "initial_move_count",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 36
+            },
+            {
+              "requirement": "initial_board",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 132,
+              "targetUnits": 132,
+              "withinTargetBudget": true,
+              "predicateChars": 675
+            },
+            {
+              "requirement": "initial_prev_board",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 62
+            },
+            {
+              "requirement": "initial_last_move",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 8,
+              "targetUnits": 8,
+              "withinTargetBudget": true,
+              "predicateChars": 56
+            },
+            {
+              "requirement": "initial_counts",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 8,
+              "targetUnits": 8,
+              "withinTargetBudget": true,
+              "predicateChars": 48
+            },
+            {
+              "requirement": "full_size",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 38
+            },
+            {
+              "requirement": "full_d_size",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 6,
+              "targetUnits": 6,
+              "withinTargetBudget": true,
+              "predicateChars": 41
+            },
+            {
+              "requirement": "full_d_keys",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 8,
+              "targetUnits": 8,
+              "withinTargetBudget": true,
+              "predicateChars": 79
+            },
+            {
+              "requirement": "full_d_values",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 7,
+              "targetUnits": 7,
+              "withinTargetBudget": true,
+              "predicateChars": 52
+            },
+            {
+              "requirement": "full_l_size",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 6,
+              "targetUnits": 6,
+              "withinTargetBudget": true,
+              "predicateChars": 41
+            },
+            {
+              "requirement": "full_l_keys",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 8,
+              "targetUnits": 8,
+              "withinTargetBudget": true,
+              "predicateChars": 79
+            },
+            {
+              "requirement": "full_l_values",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 7,
+              "targetUnits": 7,
+              "withinTargetBudget": true,
+              "predicateChars": 52
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reversi-move",
+      "source": "games/reversi/policies/reversi-move.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 1088,
+        "significant": 906,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 2.76
+      },
+      "js": {
+        "output": "games/reversi/src/reversi-move.generated.mjs",
+        "declarationOutput": "games/reversi/src/reversi-move.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 6129,
+        "gzipBytes": 1589,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "policy",
+          "transitionName": "reversiMoveCore",
+          "exportName": "reversiMoveCore",
+          "nodeKey": null,
+          "params": [],
+          "mode": "complete",
+          "outFile": "games/reversi/reversi-policy.generated.rules",
+          "emitted": true,
+          "total": 8,
+          "lowered": 8,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 24,
+          "rows": [
+            {
+              "requirement": "auth_present",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 20
+            },
+            {
+              "requirement": "is_playing",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 33
+            },
+            {
+              "requirement": "is_my_turn",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 24,
+              "targetUnits": 24,
+              "withinTargetBudget": true,
+              "predicateChars": 160
+            },
+            {
+              "requirement": "turn_flipped",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 22,
+              "targetUnits": 22,
+              "withinTargetBudget": true,
+              "predicateChars": 170
+            },
+            {
+              "requirement": "move_incremented",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 7,
+              "targetUnits": 7,
+              "withinTargetBudget": true,
+              "predicateChars": 62
+            },
+            {
+              "requirement": "last_move_keys",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 7,
+              "targetUnits": 7,
+              "withinTargetBudget": true,
+              "predicateChars": 61
+            },
+            {
+              "requirement": "runs_values",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 13,
+              "targetUnits": 13,
+              "withinTargetBudget": true,
+              "predicateChars": 69
+            },
+            {
+              "requirement": "only_move_fields_changed",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 14,
+              "targetUnits": 14,
+              "withinTargetBudget": true,
+              "predicateChars": 158
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reversi-pass",
+      "source": "games/reversi/policies/reversi-pass.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 1085,
+        "significant": 845,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 2.58
+      },
+      "js": {
+        "output": "games/reversi/src/reversi-pass.generated.mjs",
+        "declarationOutput": "games/reversi/src/reversi-pass.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 6008,
+        "gzipBytes": 1543,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 1,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "policy",
+          "transitionName": "reversiPassCore",
+          "exportName": "reversiPassCore",
+          "nodeKey": null,
+          "params": [],
+          "mode": "complete",
+          "outFile": "games/reversi/reversi-policy.generated.rules",
+          "emitted": true,
+          "total": 8,
+          "lowered": 8,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 24,
+          "rows": [
+            {
+              "requirement": "auth_present",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 20
+            },
+            {
+              "requirement": "is_playing",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 33
+            },
+            {
+              "requirement": "is_my_turn",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 24,
+              "targetUnits": 24,
+              "withinTargetBudget": true,
+              "predicateChars": 160
+            },
+            {
+              "requirement": "turn_flipped",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 22,
+              "targetUnits": 22,
+              "withinTargetBudget": true,
+              "predicateChars": 170
+            },
+            {
+              "requirement": "move_incremented",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 7,
+              "targetUnits": 7,
+              "withinTargetBudget": true,
+              "predicateChars": 62
+            },
+            {
+              "requirement": "pass_last_move",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 8,
+              "targetUnits": 8,
+              "withinTargetBudget": true,
+              "predicateChars": 56
+            },
+            {
+              "requirement": "prev_board_saved",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 54
+            },
+            {
+              "requirement": "only_pass_fields_changed",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 10,
+              "targetUnits": 10,
+              "withinTargetBudget": true,
+              "predicateChars": 119
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

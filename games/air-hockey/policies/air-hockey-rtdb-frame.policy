@@ -1,0 +1,74 @@
+use extension methods;
+
+transition airHockeyRtdbFrame {
+  require auth_present {
+    return input.auth != null;
+  }
+  require caller_is_host {
+    return input.uid == input.host;
+  }
+  require no_delete {
+    return after != null;
+  }
+  require match_playing {
+    return input.metaStatus == 'playing';
+  }
+  require puck_required {
+    return after.puck.keys().hasAll(['x', 'y', 'vx', 'vy', 't']) && after.puck.t is number;
+  }
+  require puck_x_bounds {
+    return after.puck.x is number && after.puck.x >= 0 && after.puck.x <= 96;
+  }
+  require puck_y_bounds {
+    return after.puck.y is number && after.puck.y >= 0 && after.puck.y <= 128;
+  }
+  require puck_vx_bounds {
+    return after.puck.vx is number && after.puck.vx >= -180 && after.puck.vx <= 180;
+  }
+  require puck_vy_bounds {
+    return after.puck.vy is number && after.puck.vy >= -180 && after.puck.vy <= 180;
+  }
+  require puck_speed_cap {
+    return after.puck.vx is number
+      && after.puck.vy is number
+      && after.puck.vx * after.puck.vx + after.puck.vy * after.puck.vy <= 32400;
+  }
+  require puck_tick_monotonic {
+    return before == null
+      || (before.puck.t is number && after.puck.t is number && after.puck.t > before.puck.t);
+  }
+  require host_mallet_required {
+    return after.host.keys().hasAll(['x', 'y']);
+  }
+  require host_mallet_bounds {
+    return after.host.x is number
+      && after.host.x >= 4.5
+      && after.host.x <= 91.5
+      && after.host.y is number
+      && after.host.y >= 68.5
+      && after.host.y <= 123.5;
+  }
+  require guest_mallet_required {
+    return after.guest.keys().hasAll(['x', 'y']);
+  }
+  require guest_mallet_bounds {
+    return after.guest.x is number
+      && after.guest.x >= 4.5
+      && after.guest.x <= 91.5
+      && after.guest.y is number
+      && after.guest.y >= 4.5
+      && after.guest.y <= 59.5;
+  }
+  require frame_closed_keys {
+    return after.keys().hasOnly(['puck', 'host', 'guest']);
+  }
+  require puck_closed_keys {
+    return after.puck.keys().hasOnly(['x', 'y', 'vx', 'vy', 't']);
+  }
+  require host_mallet_closed_keys {
+    return after.host.keys().hasOnly(['x', 'y']);
+  }
+  require guest_mallet_closed_keys {
+    return after.guest.keys().hasOnly(['x', 'y']);
+  }
+}

@@ -1,0 +1,15 @@
+use extension methods;
+
+// Non-finishing shot invariants (8-ball remains unpocketed, match continues).
+transition poolShotCheck {
+  require eight_not_pocketed {
+    let newly = after.potted.toSet().difference(before.potted.toSet());
+    return !newly.hasAny([8]);
+  }
+  require status_playing {
+    return after.status == 'playing';
+  }
+  require winner_empty {
+    return after.winner == '';
+  }
+}

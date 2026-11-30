@@ -1,0 +1,33 @@
+use extension methods;
+
+// Shared move invariants (auth, active game, turn authority, turn flip, moveCount + 1,
+// and single-cell placement on an empty square). Non-overlapping with `tictactoe.rules`
+// stdlib wrappers (`turns` and `state` imports removed from `tictactoe.rules`).
+transition ticTacToeMoveCore {
+  require auth_present {
+    return input.auth != null;
+  }
+  require is_playing {
+    return before.status == 'playing';
+  }
+  require is_my_turn {
+    return (before.currentTurn == 'host' && input.uid == before.host)
+      || (before.currentTurn == 'guest' && input.uid == before.guest);
+  }
+  require turn_flipped {
+    return (before.currentTurn == 'host' && after.currentTurn == 'guest')
+      || (before.currentTurn == 'guest' && after.currentTurn == 'host');
+  }
+  require move_incremented {
+    return after.moveCount == before.moveCount + 1;
+  }
+  require cell_was_empty {
+    return before.board.get(after.lastMove, '!') == '';
+  }
+  require cell_marked_by_turn {
+    return after.board.get(after.lastMove, '!') == before.currentTurn;
+  }
+  require single_cell_diff {
+    return after.board.diff(before.board).affectedKeys().hasOnly([after.lastMove]);
+  }
+}

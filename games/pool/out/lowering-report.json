@@ -1,0 +1,944 @@
+{
+  "schemaVersion": 1,
+  "game": "pool",
+  "sharedRuntimeImport": "@games/turn-net/policy-runtime",
+  "outputs": [
+    "games/pool/pool-policy.generated.rules",
+    "games/pool/src/pool-create.generated.d.mts",
+    "games/pool/src/pool-create.generated.mjs",
+    "games/pool/src/pool-finish.generated.d.mts",
+    "games/pool/src/pool-finish.generated.mjs",
+    "games/pool/src/pool-logic.generated.d.mts",
+    "games/pool/src/pool-logic.generated.mjs",
+    "games/pool/src/pool-physics.generated.d.mts",
+    "games/pool/src/pool-physics.generated.mjs",
+    "games/pool/src/pool-shot-core.generated.d.mts",
+    "games/pool/src/pool-shot-core.generated.mjs",
+    "games/pool/src/pool-shot.generated.d.mts",
+    "games/pool/src/pool-shot.generated.mjs"
+  ],
+  "totals": {
+    "entries": 6,
+    "boundedModules": 2,
+    "functions": 0,
+    "policies": 4,
+    "jsModules": 6,
+    "jsRawBytes": 52697,
+    "jsGzipBytes": 13223,
+    "shapeConstructors": 0,
+    "staticShapeAllocs": 0,
+    "fastRecordAllocs": 27,
+    "dynamicRecordFallbacks": 0,
+    "fallibleRecordWraps": 21,
+    "rulesOutputs": 1,
+    "rtdbOutputs": 0,
+    "requirements": {
+      "firestore": {
+        "total": 39,
+        "lowered": 39,
+        "residual": 0,
+        "incompleteDerive": 0
+      },
+      "storage": {
+        "total": 0,
+        "lowered": 0,
+        "residual": 0,
+        "incompleteDerive": 0
+      },
+      "rtdb": {
+        "total": 0,
+        "lowered": 0,
+        "residual": 0,
+        "incompleteDerive": 0
+      }
+    },
+    "functionLowerings": {
+      "firestore": {
+        "total": 0,
+        "lowered": 0,
+        "residual": 0
+      },
+      "rtdb": {
+        "total": 0,
+        "lowered": 0,
+        "residual": 0
+      }
+    },
+    "maxTargetUnits": 81
+  },
+  "entries": [
+    {
+      "id": "pool-physics",
+      "source": "games/pool/policies/pool-physics.policy",
+      "kind": "boundedModule",
+      "irKind": "module",
+      "expressionLimit": 1000000,
+      "sourceChars": {
+        "raw": 11822,
+        "significant": 9680,
+        "limit": 131072,
+        "rawLimit": 524288,
+        "utilizationPct": 7.39
+      },
+      "js": {
+        "output": "games/pool/src/pool-physics.generated.mjs",
+        "declarationOutput": "games/pool/src/pool-physics.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 15480,
+        "gzipBytes": 3498,
+        "exports": [
+          "pocketCenters",
+          "headSpot",
+          "buildRack",
+          "validShot",
+          "initSim",
+          "stepChunk",
+          "finalizeSim"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 20,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 18
+        }
+      },
+      "lowerings": []
+    },
+    {
+      "id": "pool-logic",
+      "source": "games/pool/policies/pool-logic.policy",
+      "kind": "boundedModule",
+      "irKind": "module",
+      "expressionLimit": 1000000,
+      "sourceChars": {
+        "raw": 2642,
+        "significant": 2275,
+        "limit": 131072,
+        "rawLimit": 524288,
+        "utilizationPct": 1.74
+      },
+      "js": {
+        "output": "games/pool/src/pool-logic.generated.mjs",
+        "declarationOutput": "games/pool/src/pool-logic.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 4625,
+        "gzipBytes": 1390,
+        "exports": [
+          "solids",
+          "stripes",
+          "initialFields",
+          "groupOf",
+          "groupBalls",
+          "shotUpdate",
+          "verifyShotResult",
+          "legalMoves",
+          "outcome"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 6,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 3
+        }
+      },
+      "lowerings": []
+    },
+    {
+      "id": "pool-create",
+      "source": "games/pool/policies/pool-create.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 1456,
+        "significant": 1131,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 3.45
+      },
+      "js": {
+        "output": "games/pool/src/pool-create.generated.mjs",
+        "declarationOutput": "games/pool/src/pool-create.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 7058,
+        "gzipBytes": 1599,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 1,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "policy",
+          "transitionName": "poolCreateState",
+          "exportName": "poolCreateState",
+          "nodeKey": null,
+          "params": [],
+          "mode": "complete",
+          "outFile": "games/pool/pool-policy.generated.rules",
+          "emitted": true,
+          "total": 11,
+          "lowered": 11,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 36,
+          "rows": [
+            {
+              "requirement": "allowed_keys",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 19,
+              "targetUnits": 19,
+              "withinTargetBudget": true,
+              "predicateChars": 207
+            },
+            {
+              "requirement": "initial_turn",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 43
+            },
+            {
+              "requirement": "initial_winner",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 34
+            },
+            {
+              "requirement": "initial_move_count",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 36
+            },
+            {
+              "requirement": "initial_balls",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 36,
+              "withinTargetBudget": true,
+              "predicateChars": 228
+            },
+            {
+              "requirement": "initial_prev_balls",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 36,
+              "withinTargetBudget": true,
+              "predicateChars": 232
+            },
+            {
+              "requirement": "initial_potted",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 34
+            },
+            {
+              "requirement": "initial_prev_potted",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 38
+            },
+            {
+              "requirement": "initial_shot",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 10,
+              "targetUnits": 10,
+              "withinTargetBudget": true,
+              "predicateChars": 60
+            },
+            {
+              "requirement": "initial_scratch",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 38
+            },
+            {
+              "requirement": "initial_host_group",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 37
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pool-shot-core",
+      "source": "games/pool/policies/pool-shot-core.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 3430,
+        "significant": 2708,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 8.26
+      },
+      "js": {
+        "output": "games/pool/src/pool-shot-core.generated.mjs",
+        "declarationOutput": "games/pool/src/pool-shot-core.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 16123,
+        "gzipBytes": 3265,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "policy",
+          "transitionName": "poolShotCore",
+          "exportName": "poolShotCore",
+          "nodeKey": null,
+          "params": [],
+          "mode": "complete",
+          "outFile": "games/pool/pool-policy.generated.rules",
+          "emitted": true,
+          "total": 22,
+          "lowered": 22,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 81,
+          "rows": [
+            {
+              "requirement": "auth_present",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 20
+            },
+            {
+              "requirement": "is_playing",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 33
+            },
+            {
+              "requirement": "is_my_turn",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 24,
+              "targetUnits": 24,
+              "withinTargetBudget": true,
+              "predicateChars": 160
+            },
+            {
+              "requirement": "move_incremented",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 7,
+              "targetUnits": 7,
+              "withinTargetBudget": true,
+              "predicateChars": 62
+            },
+            {
+              "requirement": "prev_balls_recorded",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 54
+            },
+            {
+              "requirement": "prev_potted_recorded",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 56
+            },
+            {
+              "requirement": "potted_monotonic",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 57
+            },
+            {
+              "requirement": "potted_no_duplicates",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 18,
+              "targetUnits": 16,
+              "withinTargetBudget": true,
+              "predicateChars": 153
+            },
+            {
+              "requirement": "potted_valid_balls",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 19,
+              "targetUnits": 19,
+              "withinTargetBudget": true,
+              "predicateChars": 89
+            },
+            {
+              "requirement": "balls_is_list",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 35
+            },
+            {
+              "requirement": "balls_size_32",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 40
+            },
+            {
+              "requirement": "scratch_is_bool",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 37
+            },
+            {
+              "requirement": "shot_keys",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 8,
+              "targetUnits": 8,
+              "withinTargetBudget": true,
+              "predicateChars": 64
+            },
+            {
+              "requirement": "shot_dx_int",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 36
+            },
+            {
+              "requirement": "shot_dy_int",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 36
+            },
+            {
+              "requirement": "shot_power_int",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 39
+            },
+            {
+              "requirement": "shot_power_range",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 12,
+              "targetUnits": 12,
+              "withinTargetBudget": true,
+              "predicateChars": 80
+            },
+            {
+              "requirement": "shot_dx_range",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 13,
+              "targetUnits": 13,
+              "withinTargetBudget": true,
+              "predicateChars": 79
+            },
+            {
+              "requirement": "shot_dy_range",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 13,
+              "targetUnits": 13,
+              "withinTargetBudget": true,
+              "predicateChars": 79
+            },
+            {
+              "requirement": "shot_nonzero_dir",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 12,
+              "targetUnits": 12,
+              "withinTargetBudget": true,
+              "predicateChars": 72
+            },
+            {
+              "requirement": "group_assigned",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 56,
+              "targetUnits": 78,
+              "withinTargetBudget": true,
+              "predicateChars": 577
+            },
+            {
+              "requirement": "turn_passed",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 69,
+              "targetUnits": 81,
+              "withinTargetBudget": true,
+              "predicateChars": 674
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pool-shot",
+      "source": "games/pool/policies/pool-shot.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 399,
+        "significant": 290,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 0.89
+      },
+      "js": {
+        "output": "games/pool/src/pool-shot.generated.mjs",
+        "declarationOutput": "games/pool/src/pool-shot.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 4226,
+        "gzipBytes": 1570,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "policy",
+          "transitionName": "poolShotCheck",
+          "exportName": "poolShotCheck",
+          "nodeKey": null,
+          "params": [],
+          "mode": "complete",
+          "outFile": "games/pool/pool-policy.generated.rules",
+          "emitted": true,
+          "total": 3,
+          "lowered": 3,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 11,
+          "rows": [
+            {
+              "requirement": "eight_not_pocketed",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 13,
+              "targetUnits": 11,
+              "withinTargetBudget": true,
+              "predicateChars": 90
+            },
+            {
+              "requirement": "status_playing",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 41
+            },
+            {
+              "requirement": "winner_empty",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 34
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pool-finish",
+      "source": "games/pool/policies/pool-finish.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 1067,
+        "significant": 828,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 2.53
+      },
+      "js": {
+        "output": "games/pool/src/pool-finish.generated.mjs",
+        "declarationOutput": "games/pool/src/pool-finish.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 5185,
+        "gzipBytes": 1901,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "policy",
+          "transitionName": "poolFinishCheck",
+          "exportName": "poolFinishCheck",
+          "nodeKey": null,
+          "params": [],
+          "mode": "complete",
+          "outFile": "games/pool/pool-policy.generated.rules",
+          "emitted": true,
+          "total": 3,
+          "lowered": 3,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 63,
+          "rows": [
+            {
+              "requirement": "eight_pocketed",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 12,
+              "targetUnits": 10,
+              "withinTargetBudget": true,
+              "predicateChars": 89
+            },
+            {
+              "requirement": "status_won",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 37
+            },
+            {
+              "requirement": "winner_decided",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 55,
+              "targetUnits": 63,
+              "withinTargetBudget": true,
+              "predicateChars": 518
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

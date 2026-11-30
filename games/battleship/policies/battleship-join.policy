@@ -1,0 +1,26 @@
+use extension methods;
+
+// Guest joins a waiting Battleship match and transitions it to 'placing'.
+transition battleshipJoinCore {
+  require auth_present {
+    return input.auth != null;
+  }
+  require status_waiting {
+    return before.status == 'waiting';
+  }
+  require guest_empty {
+    return before.guest == '';
+  }
+  require caller_not_host {
+    return input.uid != before.host;
+  }
+  require guest_is_caller {
+    return after.guest == input.uid;
+  }
+  require status_placing {
+    return after.status == 'placing';
+  }
+  require only_guest_and_status_changed {
+    return after.diff(before).affectedKeys().hasOnly(['guest', 'status']);
+  }
+}

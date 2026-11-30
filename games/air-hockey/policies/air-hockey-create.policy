@@ -1,0 +1,25 @@
+use extension methods;
+
+transition airHockeyCreateState {
+  require allowed_keys {
+    return after.keys().hasOnly([
+      'host', 'guest', 'currentTurn', 'status', 'winner', 'moveCount',
+      'score', 'endedBy', 'createdAt', 'rematchOf'
+    ]);
+  }
+  require initial_turn {
+    return after.currentTurn == 'host';
+  }
+  require initial_winner {
+    return after.winner == '';
+  }
+  require initial_move_count {
+    return after.moveCount == 0;
+  }
+  require initial_score {
+    return after.score == {'host': 0, 'guest': 0};
+  }
+  require initial_ended_by {
+    return after.endedBy == '';
+  }
+}

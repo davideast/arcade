@@ -1,0 +1,11 @@
+use extension methods;
+
+// Schema & caller gate for `played/{i}` creation (runs before single-fetch `get`/`getAfter`).
+transition unoPlayedCreateSchema {
+  require by_field_only {
+    return after.keys().hasOnly(['by']);
+  }
+  require by_is_caller {
+    return after.by == input.uid;
+  }
+}

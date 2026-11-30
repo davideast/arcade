@@ -1,0 +1,43 @@
+use extension methods;
+
+transition airHockeyRtdbScore {
+  require auth_present {
+    return input.auth != null;
+  }
+  require caller_is_host {
+    return input.uid == input.host;
+  }
+  require no_delete {
+    return after != null;
+  }
+  require match_playing {
+    return input.metaStatus == 'playing';
+  }
+  require score_required {
+    return after.keys().hasAll(['host', 'guest']);
+  }
+  require score_bounds {
+    return after.host is number
+      && after.host >= 0
+      && after.host <= 7
+      && after.guest is number
+      && after.guest >= 0
+      && after.guest <= 7;
+  }
+  require score_step {
+    return (before == null && after.host == 0 && after.guest == 0)
+      || (before.host is number
+        && before.guest is number
+        && after.host is number
+        && after.guest is number
+        && ((after.host == before.host + 1 && after.guest == before.guest)
+          || (after.guest == before.guest + 1 && after.host == before.host)));
+  }
+  require score_closes_at_win {
+    return (after.host is number && after.guest is number && after.host < 7 && after.guest < 7)
+      || input.afterMetaStatus == 'over';
+  }
+  require closed_keys {
+    return after.keys().hasOnly(['host', 'guest']);
+  }
+}

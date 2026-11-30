@@ -1,4 +1,15 @@
 import type { GameDefinition, GameLogic, Outcome, Seat } from '@games/turn-net/types';
+import {
+  applyMove as policyApplyMove,
+  cellName as policyCellName,
+  cellNames as policyCellNames,
+  fromBoardMap as policyFromBoardMap,
+  initialBoard as policyInitialBoard,
+  legalMoves as policyLegalMoves,
+  lines as policyLines,
+  outcome as policyOutcome,
+  toFields as policyToFields,
+} from './tictactoe-logic.generated.mjs';
 
 /** Cells in row-major order: index = row * 3 + col. */
 export type Cell = '' | Seat;
@@ -8,49 +19,40 @@ export type Move = number;
 
 export const SIZE = 3;
 
-export const LINES: ReadonlyArray<readonly [number, number, number]> = [
-  [0, 1, 2], [3, 4, 5], [6, 7, 8],
-  [0, 3, 6], [1, 4, 7], [2, 5, 8],
-  [0, 4, 8], [2, 4, 6],
-];
+export const LINES: ReadonlyArray<readonly [number, number, number]> =
+  policyLines() as ReadonlyArray<readonly [number, number, number]>;
 
 export function cellName(index: number): string {
-  return `c${index % SIZE}r${Math.floor(index / SIZE)}`;
+  if (!Number.isInteger(index)) return `c${index % SIZE}r${Math.floor(index / SIZE)}`;
+  return policyCellName(index) as string;
 }
 
-export const CELL_NAMES = Array.from({ length: SIZE * SIZE }, (_, i) => cellName(i));
+export const CELL_NAMES: string[] = policyCellNames() as string[];
 
 export const logic: GameLogic<Board, Move> = {
-  initial: () => Array<Cell>(SIZE * SIZE).fill(''),
+  initial: () => policyInitialBoard() as Board,
 
-  legalMoves: (board) => board.flatMap((cell, i) => (cell === '' ? [i] : [])),
+  legalMoves: (board) => policyLegalMoves(board) as Move[],
 
   apply(board, move, seat) {
-    if (board[move] !== '') throw new Error(`Cell ${cellName(move)} is taken`);
-    const next = board.slice();
-    next[move] = seat;
-    return next;
+    if (!Number.isInteger(move)) throw new Error(`Cell ${cellName(move)} is taken`);
+    return policyApplyMove(board, move, seat) as Board;
   },
 
-  outcome(board): Outcome {
-    for (const [a, b, c] of LINES) {
-      const mark = board[a];
-      if (mark !== '' && mark === board[b] && mark === board[c]) return { status: 'won', winner: mark };
-    }
-    return board.every((cell) => cell !== '') ? { status: 'draw' } : { status: 'playing' };
-  },
+  outcome: (board) => policyOutcome(board) as Outcome,
 };
 
 export const ticTacToe: GameDefinition<Board, Move> = {
   id: 'tictactoe',
   title: 'Tic-Tac-Toe',
   logic,
-  toFields: (board, move) => ({
-    board: Object.fromEntries(board.map((cell, i) => [cellName(i), cell])),
-    lastMove: move === null ? '' : cellName(move),
-  }),
+  toFields: (board, move) => policyToFields(board, move) as Record<string, unknown>,
   fromFields: (data) => {
-    const board = data.board as Record<string, Cell>;
-    return CELL_NAMES.map((name) => board[name] ?? '');
+    const raw = data.board as Record<string, Cell | null | undefined>;
+    const normalized: Record<string, Cell | null> = {};
+    for (const [k, v] of Object.entries(raw)) {
+      if (v !== undefined) normalized[k] = v;
+    }
+    return policyFromBoardMap(normalized) as Board;
   },
 };

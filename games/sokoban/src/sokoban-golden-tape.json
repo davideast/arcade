@@ -1,0 +1,8805 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "66e14d4",
+  "constants": {
+    "DIRS": [
+      "l",
+      "u",
+      "r",
+      "d"
+    ],
+    "COLLECTION": "sokoban",
+    "MAX_MOVES": 2000,
+    "CONTENT_TYPE": "text/plain"
+  },
+  "levelByIdCases": [
+    {
+      "id": "1",
+      "found": true,
+      "sameRef": true,
+      "keys": [
+        "width",
+        "height",
+        "walls",
+        "goals",
+        "floor",
+        "start"
+      ],
+      "startKeys": [
+        "player",
+        "boxes"
+      ],
+      "value": {
+        "width": 6,
+        "height": 7,
+        "walls": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "goals": [
+          8,
+          19
+        ],
+        "floor": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "start": {
+          "player": 20,
+          "boxes": [
+            19,
+            27
+          ]
+        }
+      }
+    },
+    {
+      "id": "2",
+      "found": true,
+      "sameRef": true,
+      "keys": [
+        "width",
+        "height",
+        "walls",
+        "goals",
+        "floor",
+        "start"
+      ],
+      "startKeys": [
+        "player",
+        "boxes"
+      ],
+      "value": {
+        "width": 6,
+        "height": 7,
+        "walls": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          true,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "goals": [
+          21,
+          26,
+          27
+        ],
+        "floor": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "start": {
+          "player": 15,
+          "boxes": [
+            20,
+            21,
+            27
+          ]
+        }
+      }
+    },
+    {
+      "id": "3",
+      "found": true,
+      "sameRef": true,
+      "keys": [
+        "width",
+        "height",
+        "walls",
+        "goals",
+        "floor",
+        "start"
+      ],
+      "startKeys": [
+        "player",
+        "boxes"
+      ],
+      "value": {
+        "width": 9,
+        "height": 6,
+        "walls": [
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "goals": [
+          38,
+          40
+        ],
+        "floor": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "start": {
+          "player": 42,
+          "boxes": [
+            24,
+            33
+          ]
+        }
+      }
+    },
+    {
+      "id": "4",
+      "found": true,
+      "sameRef": true,
+      "keys": [
+        "width",
+        "height",
+        "walls",
+        "goals",
+        "floor",
+        "start"
+      ],
+      "startKeys": [
+        "player",
+        "boxes"
+      ],
+      "value": {
+        "width": 8,
+        "height": 6,
+        "walls": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "goals": [
+          18,
+          19,
+          20
+        ],
+        "floor": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "start": {
+          "player": 22,
+          "boxes": [
+            19,
+            20,
+            21
+          ]
+        }
+      }
+    },
+    {
+      "id": "5",
+      "found": true,
+      "sameRef": true,
+      "keys": [
+        "width",
+        "height",
+        "walls",
+        "goals",
+        "floor",
+        "start"
+      ],
+      "startKeys": [
+        "player",
+        "boxes"
+      ],
+      "value": {
+        "width": 8,
+        "height": 7,
+        "walls": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "goals": [
+          19,
+          21,
+          35,
+          37
+        ],
+        "floor": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "start": {
+          "player": 28,
+          "boxes": [
+            20,
+            27,
+            29,
+            36
+          ]
+        }
+      }
+    },
+    {
+      "id": "7",
+      "found": true,
+      "sameRef": true,
+      "keys": [
+        "width",
+        "height",
+        "walls",
+        "goals",
+        "floor",
+        "start"
+      ],
+      "startKeys": [
+        "player",
+        "boxes"
+      ],
+      "value": {
+        "width": 7,
+        "height": 8,
+        "walls": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "goals": [
+          16,
+          18,
+          24,
+          30,
+          32,
+          38
+        ],
+        "floor": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "start": {
+          "player": 45,
+          "boxes": [
+            17,
+            23,
+            25,
+            31,
+            37,
+            39
+          ]
+        }
+      }
+    },
+    {
+      "id": "6",
+      "found": false,
+      "sameRef": true,
+      "keys": null,
+      "startKeys": null,
+      "value": {
+        "__tag": "undefined"
+      }
+    },
+    {
+      "id": "99",
+      "found": false,
+      "sameRef": true,
+      "keys": null,
+      "startKeys": null,
+      "value": {
+        "__tag": "undefined"
+      }
+    },
+    {
+      "id": "",
+      "found": false,
+      "sameRef": true,
+      "keys": null,
+      "startKeys": null,
+      "value": {
+        "__tag": "undefined"
+      }
+    },
+    {
+      "id": "0",
+      "found": false,
+      "sameRef": true,
+      "keys": null,
+      "startKeys": null,
+      "value": {
+        "__tag": "undefined"
+      }
+    },
+    {
+      "id": "1 ",
+      "found": false,
+      "sameRef": true,
+      "keys": null,
+      "startKeys": null,
+      "value": {
+        "__tag": "undefined"
+      }
+    }
+  ],
+  "parseLevelValid": [
+    {
+      "name": "bundled_1",
+      "rows": [
+        "####",
+        "# .#",
+        "#  ###",
+        "#*@  #",
+        "#  $ #",
+        "#  ###",
+        "####"
+      ],
+      "keys": [
+        "width",
+        "height",
+        "walls",
+        "goals",
+        "floor",
+        "start"
+      ],
+      "startKeys": [
+        "player",
+        "boxes"
+      ],
+      "result": {
+        "width": 6,
+        "height": 7,
+        "walls": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "goals": [
+          8,
+          19
+        ],
+        "floor": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "start": {
+          "player": 20,
+          "boxes": [
+            19,
+            27
+          ]
+        }
+      }
+    },
+    {
+      "name": "bundled_2",
+      "rows": [
+        "######",
+        "#    #",
+        "# #@ #",
+        "# $* #",
+        "# .* #",
+        "#    #",
+        "######"
+      ],
+      "keys": [
+        "width",
+        "height",
+        "walls",
+        "goals",
+        "floor",
+        "start"
+      ],
+      "startKeys": [
+        "player",
+        "boxes"
+      ],
+      "result": {
+        "width": 6,
+        "height": 7,
+        "walls": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          true,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "goals": [
+          21,
+          26,
+          27
+        ],
+        "floor": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "start": {
+          "player": 15,
+          "boxes": [
+            20,
+            21,
+            27
+          ]
+        }
+      }
+    },
+    {
+      "name": "bundled_3",
+      "rows": [
+        "  ####",
+        "###  ####",
+        "#     $ #",
+        "# #  #$ #",
+        "# . .#@ #",
+        "#########"
+      ],
+      "keys": [
+        "width",
+        "height",
+        "walls",
+        "goals",
+        "floor",
+        "start"
+      ],
+      "startKeys": [
+        "player",
+        "boxes"
+      ],
+      "result": {
+        "width": 9,
+        "height": 6,
+        "walls": [
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "goals": [
+          38,
+          40
+        ],
+        "floor": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "start": {
+          "player": 42,
+          "boxes": [
+            24,
+            33
+          ]
+        }
+      }
+    },
+    {
+      "name": "bundled_4",
+      "rows": [
+        "########",
+        "#      #",
+        "# .**$@#",
+        "#      #",
+        "#####  #",
+        "    ####"
+      ],
+      "keys": [
+        "width",
+        "height",
+        "walls",
+        "goals",
+        "floor",
+        "start"
+      ],
+      "startKeys": [
+        "player",
+        "boxes"
+      ],
+      "result": {
+        "width": 8,
+        "height": 6,
+        "walls": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "goals": [
+          18,
+          19,
+          20
+        ],
+        "floor": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "start": {
+          "player": 22,
+          "boxes": [
+            19,
+            20,
+            21
+          ]
+        }
+      }
+    },
+    {
+      "name": "bundled_5",
+      "rows": [
+        " #######",
+        " #     #",
+        " # .$. #",
+        "## $@$ #",
+        "#  .$. #",
+        "#      #",
+        "########"
+      ],
+      "keys": [
+        "width",
+        "height",
+        "walls",
+        "goals",
+        "floor",
+        "start"
+      ],
+      "startKeys": [
+        "player",
+        "boxes"
+      ],
+      "result": {
+        "width": 8,
+        "height": 7,
+        "walls": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "goals": [
+          19,
+          21,
+          35,
+          37
+        ],
+        "floor": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "start": {
+          "player": 28,
+          "boxes": [
+            20,
+            27,
+            29,
+            36
+          ]
+        }
+      }
+    },
+    {
+      "name": "bundled_7",
+      "rows": [
+        "#######",
+        "#     #",
+        "# .$. #",
+        "# $.$ #",
+        "# .$. #",
+        "# $.$ #",
+        "#  @  #",
+        "#######"
+      ],
+      "keys": [
+        "width",
+        "height",
+        "walls",
+        "goals",
+        "floor",
+        "start"
+      ],
+      "startKeys": [
+        "player",
+        "boxes"
+      ],
+      "result": {
+        "width": 7,
+        "height": 8,
+        "walls": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "goals": [
+          16,
+          18,
+          24,
+          30,
+          32,
+          38
+        ],
+        "floor": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "start": {
+          "player": 45,
+          "boxes": [
+            17,
+            23,
+            25,
+            31,
+            37,
+            39
+          ]
+        }
+      }
+    },
+    {
+      "name": "plus_and_star",
+      "rows": [
+        "#####",
+        "#+*$#",
+        "#####"
+      ],
+      "keys": [
+        "width",
+        "height",
+        "walls",
+        "goals",
+        "floor",
+        "start"
+      ],
+      "startKeys": [
+        "player",
+        "boxes"
+      ],
+      "result": {
+        "width": 5,
+        "height": 3,
+        "walls": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "goals": [
+          6,
+          7
+        ],
+        "floor": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "start": {
+          "player": 6,
+          "boxes": [
+            7,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "name": "dash_and_underscore",
+      "rows": [
+        "######",
+        "#@$-.#",
+        "#_   #",
+        "######"
+      ],
+      "keys": [
+        "width",
+        "height",
+        "walls",
+        "goals",
+        "floor",
+        "start"
+      ],
+      "startKeys": [
+        "player",
+        "boxes"
+      ],
+      "result": {
+        "width": 6,
+        "height": 4,
+        "walls": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "goals": [
+          10
+        ],
+        "floor": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "start": {
+          "player": 7,
+          "boxes": [
+            8
+          ]
+        }
+      }
+    },
+    {
+      "name": "ragged_rows",
+      "rows": [
+        "###",
+        "#@$.###",
+        "#   #",
+        "#####"
+      ],
+      "keys": [
+        "width",
+        "height",
+        "walls",
+        "goals",
+        "floor",
+        "start"
+      ],
+      "startKeys": [
+        "player",
+        "boxes"
+      ],
+      "result": {
+        "width": 7,
+        "height": 4,
+        "walls": [
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "goals": [
+          10
+        ],
+        "floor": [
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "start": {
+          "player": 8,
+          "boxes": [
+            9
+          ]
+        }
+      }
+    },
+    {
+      "name": "sealed_cavity",
+      "rows": [
+        "#######",
+        "#@$.# #",
+        "#######"
+      ],
+      "keys": [
+        "width",
+        "height",
+        "walls",
+        "goals",
+        "floor",
+        "start"
+      ],
+      "startKeys": [
+        "player",
+        "boxes"
+      ],
+      "result": {
+        "width": 7,
+        "height": 3,
+        "walls": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "goals": [
+          10
+        ],
+        "floor": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "start": {
+          "player": 8,
+          "boxes": [
+            9
+          ]
+        }
+      }
+    },
+    {
+      "name": "already_solved",
+      "rows": [
+        "####",
+        "#@*#",
+        "####"
+      ],
+      "keys": [
+        "width",
+        "height",
+        "walls",
+        "goals",
+        "floor",
+        "start"
+      ],
+      "startKeys": [
+        "player",
+        "boxes"
+      ],
+      "result": {
+        "width": 4,
+        "height": 3,
+        "walls": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "goals": [
+          6
+        ],
+        "floor": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "start": {
+          "player": 5,
+          "boxes": [
+            6
+          ]
+        }
+      }
+    },
+    {
+      "name": "wall_less",
+      "rows": [
+        "@$."
+      ],
+      "keys": [
+        "width",
+        "height",
+        "walls",
+        "goals",
+        "floor",
+        "start"
+      ],
+      "startKeys": [
+        "player",
+        "boxes"
+      ],
+      "result": {
+        "width": 3,
+        "height": 1,
+        "walls": [
+          false,
+          false,
+          false
+        ],
+        "goals": [
+          2
+        ],
+        "floor": [
+          true,
+          true,
+          true
+        ],
+        "start": {
+          "player": 0,
+          "boxes": [
+            1
+          ]
+        }
+      }
+    },
+    {
+      "name": "grid_17x16",
+      "rows": [
+        "#################",
+        "#@$.         #  #",
+        "#            #  #",
+        "#            #  #",
+        "#            #  #",
+        "#            #  #",
+        "#            #  #",
+        "#            #  #",
+        "#       #####   #",
+        "#               #",
+        "#               #",
+        "#               #",
+        "#               #",
+        "#               #",
+        "#               #",
+        "#################"
+      ],
+      "keys": [
+        "width",
+        "height",
+        "walls",
+        "goals",
+        "floor",
+        "start"
+      ],
+      "startKeys": [
+        "player",
+        "boxes"
+      ],
+      "result": {
+        "width": 17,
+        "height": 16,
+        "walls": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "goals": [
+          20
+        ],
+        "floor": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "start": {
+          "player": 18,
+          "boxes": [
+            19
+          ]
+        }
+      }
+    }
+  ],
+  "parseLevelErrors": [
+    {
+      "name": "empty_rows",
+      "rows": [],
+      "errorName": "RangeError",
+      "errorMessage": "Array length must be a positive integer of safe magnitude."
+    },
+    {
+      "name": "empty_single_row",
+      "rows": [
+        ""
+      ],
+      "errorName": "Error",
+      "errorMessage": "A level needs a player."
+    },
+    {
+      "name": "missing_player",
+      "rows": [
+        "#$.#"
+      ],
+      "errorName": "Error",
+      "errorMessage": "A level needs a player."
+    },
+    {
+      "name": "duplicate_player_at",
+      "rows": [
+        "#@@$.#"
+      ],
+      "errorName": "Error",
+      "errorMessage": "A level has one player."
+    },
+    {
+      "name": "duplicate_player_plus",
+      "rows": [
+        "#@+$.#"
+      ],
+      "errorName": "Error",
+      "errorMessage": "A level has one player."
+    },
+    {
+      "name": "zero_boxes",
+      "rows": [
+        "#@#"
+      ],
+      "errorName": "Error",
+      "errorMessage": "A level needs as many boxes as goals."
+    },
+    {
+      "name": "more_boxes_than_goals",
+      "rows": [
+        "#@$$.#"
+      ],
+      "errorName": "Error",
+      "errorMessage": "A level needs as many boxes as goals."
+    },
+    {
+      "name": "fewer_boxes_than_goals",
+      "rows": [
+        "#@$..#"
+      ],
+      "errorName": "Error",
+      "errorMessage": "A level needs as many boxes as goals."
+    },
+    {
+      "name": "unknown_x",
+      "rows": [
+        "#@$.x#"
+      ],
+      "errorName": "Error",
+      "errorMessage": "Unknown level character \"x\"."
+    },
+    {
+      "name": "unknown_quote",
+      "rows": [
+        "#@$.\"#"
+      ],
+      "errorName": "Error",
+      "errorMessage": "Unknown level character \"\\\"\"."
+    },
+    {
+      "name": "unknown_backslash",
+      "rows": [
+        "#@$.\\#"
+      ],
+      "errorName": "Error",
+      "errorMessage": "Unknown level character \"\\\\\"."
+    },
+    {
+      "name": "unknown_newline",
+      "rows": [
+        "#@$.\n#"
+      ],
+      "errorName": "Error",
+      "errorMessage": "Unknown level character \"\\n\"."
+    },
+    {
+      "name": "unknown_tab",
+      "rows": [
+        "#@$.\t#"
+      ],
+      "errorName": "Error",
+      "errorMessage": "Unknown level character \"\\t\"."
+    },
+    {
+      "name": "unknown_emoji",
+      "rows": [
+        "#@$.😀#"
+      ],
+      "errorName": "Error",
+      "errorMessage": "Unknown level character \"\\ud83d\"."
+    },
+    {
+      "name": "prec_two_players_before_bad_char",
+      "rows": [
+        "#@@x$.#"
+      ],
+      "errorName": "Error",
+      "errorMessage": "A level has one player."
+    },
+    {
+      "name": "prec_bad_char_before_two_players",
+      "rows": [
+        "#@x@$.#"
+      ],
+      "errorName": "Error",
+      "errorMessage": "Unknown level character \"x\"."
+    },
+    {
+      "name": "prec_row1_bad_char_before_dup",
+      "rows": [
+        "#@$.#",
+        "#x@#"
+      ],
+      "errorName": "Error",
+      "errorMessage": "Unknown level character \"x\"."
+    },
+    {
+      "name": "prec_row1_dup_before_bad_char",
+      "rows": [
+        "#@$.#",
+        "#@x#"
+      ],
+      "errorName": "Error",
+      "errorMessage": "A level has one player."
+    }
+  ],
+  "neighborCases": [
+    {
+      "width": 5,
+      "height": 4,
+      "at": 7,
+      "d": "l",
+      "expected": 6
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 7,
+      "d": "u",
+      "expected": 2
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 7,
+      "d": "r",
+      "expected": 8
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 7,
+      "d": "d",
+      "expected": 12
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 0,
+      "d": "l",
+      "expected": -1
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 0,
+      "d": "u",
+      "expected": -1
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 0,
+      "d": "r",
+      "expected": 1
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 0,
+      "d": "d",
+      "expected": 5
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 4,
+      "d": "l",
+      "expected": 3
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 4,
+      "d": "u",
+      "expected": -1
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 4,
+      "d": "r",
+      "expected": -1
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 4,
+      "d": "d",
+      "expected": 9
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 15,
+      "d": "l",
+      "expected": -1
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 15,
+      "d": "u",
+      "expected": 10
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 15,
+      "d": "r",
+      "expected": 16
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 15,
+      "d": "d",
+      "expected": -1
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 19,
+      "d": "l",
+      "expected": 18
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 19,
+      "d": "u",
+      "expected": 14
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 19,
+      "d": "r",
+      "expected": -1
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 19,
+      "d": "d",
+      "expected": -1
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 2,
+      "d": "l",
+      "expected": 1
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 2,
+      "d": "u",
+      "expected": -1
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 2,
+      "d": "r",
+      "expected": 3
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 2,
+      "d": "d",
+      "expected": 7
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 17,
+      "d": "l",
+      "expected": 16
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 17,
+      "d": "u",
+      "expected": 12
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 17,
+      "d": "r",
+      "expected": 18
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 17,
+      "d": "d",
+      "expected": -1
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 5,
+      "d": "l",
+      "expected": -1
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 5,
+      "d": "u",
+      "expected": 0
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 5,
+      "d": "r",
+      "expected": 6
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 5,
+      "d": "d",
+      "expected": 10
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 9,
+      "d": "l",
+      "expected": 8
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 9,
+      "d": "u",
+      "expected": 4
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 9,
+      "d": "r",
+      "expected": -1
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 9,
+      "d": "d",
+      "expected": 14
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": -1,
+      "d": "l",
+      "expected": -1
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": -1,
+      "d": "u",
+      "expected": -1
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": -1,
+      "d": "r",
+      "expected": -1
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": -1,
+      "d": "d",
+      "expected": -1
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": -5,
+      "d": "l",
+      "expected": -1
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": -5,
+      "d": "u",
+      "expected": -1
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": -5,
+      "d": "r",
+      "expected": -1
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": -5,
+      "d": "d",
+      "expected": 0
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": -6,
+      "d": "l",
+      "expected": -1
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": -6,
+      "d": "u",
+      "expected": -1
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": -6,
+      "d": "r",
+      "expected": -1
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": -6,
+      "d": "d",
+      "expected": -1
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 20,
+      "d": "l",
+      "expected": -1
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 20,
+      "d": "u",
+      "expected": 15
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 20,
+      "d": "r",
+      "expected": -1
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 20,
+      "d": "d",
+      "expected": -1
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 25,
+      "d": "l",
+      "expected": -1
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 25,
+      "d": "u",
+      "expected": -1
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 25,
+      "d": "r",
+      "expected": -1
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 25,
+      "d": "d",
+      "expected": -1
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 100,
+      "d": "l",
+      "expected": -1
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 100,
+      "d": "u",
+      "expected": -1
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 100,
+      "d": "r",
+      "expected": -1
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 100,
+      "d": "d",
+      "expected": -1
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 1.5,
+      "d": "l",
+      "expected": 0.5
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 1.5,
+      "d": "u",
+      "expected": -1
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 1.5,
+      "d": "r",
+      "expected": 2.5
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 1.5,
+      "d": "d",
+      "expected": 6.5
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 0.5,
+      "d": "l",
+      "expected": -1
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 0.5,
+      "d": "u",
+      "expected": -1
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 0.5,
+      "d": "r",
+      "expected": 1.5
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 0.5,
+      "d": "d",
+      "expected": 5.5
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": -0.5,
+      "d": "l",
+      "expected": -1
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": -0.5,
+      "d": "u",
+      "expected": -1
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": -0.5,
+      "d": "r",
+      "expected": -1
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": -0.5,
+      "d": "d",
+      "expected": -1
+    },
+    {
+      "width": 1,
+      "height": 1,
+      "at": 0,
+      "d": "l",
+      "expected": -1
+    },
+    {
+      "width": 1,
+      "height": 1,
+      "at": 0,
+      "d": "u",
+      "expected": -1
+    },
+    {
+      "width": 1,
+      "height": 1,
+      "at": 0,
+      "d": "r",
+      "expected": -1
+    },
+    {
+      "width": 1,
+      "height": 1,
+      "at": 0,
+      "d": "d",
+      "expected": -1
+    },
+    {
+      "width": 0,
+      "height": 4,
+      "at": 0,
+      "d": "r",
+      "expected": {
+        "__tag": "NaN"
+      }
+    },
+    {
+      "width": 0,
+      "height": 4,
+      "at": 0,
+      "d": "d",
+      "expected": {
+        "__tag": "NaN"
+      }
+    },
+    {
+      "width": 0,
+      "height": 0,
+      "at": 0,
+      "d": "l",
+      "expected": {
+        "__tag": "NaN"
+      }
+    },
+    {
+      "width": -5,
+      "height": 4,
+      "at": 2,
+      "d": "r",
+      "expected": -1
+    },
+    {
+      "width": 5,
+      "height": 0,
+      "at": 0,
+      "d": "r",
+      "expected": -1
+    },
+    {
+      "width": 5,
+      "height": 0,
+      "at": 0,
+      "d": "d",
+      "expected": -1
+    },
+    {
+      "width": 5.5,
+      "height": 4,
+      "at": 6,
+      "d": "r",
+      "expected": 7
+    },
+    {
+      "width": 5,
+      "height": 4.5,
+      "at": 6,
+      "d": "d",
+      "expected": 11
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 7,
+      "d": "x",
+      "expected": 12
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 7,
+      "d": "",
+      "expected": 12
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "at": 7,
+      "d": "L",
+      "expected": 12
+    }
+  ],
+  "stepCases": [
+    {
+      "name": "room5_walk_l",
+      "rows": [
+        "#####",
+        "#   #",
+        "# @ #",
+        "#$. #",
+        "#####"
+      ],
+      "pos": {
+        "player": 12,
+        "boxes": [
+          16
+        ]
+      },
+      "d": "l",
+      "keys": [
+        "position",
+        "pushed"
+      ],
+      "posKeys": [
+        "player",
+        "boxes"
+      ],
+      "expected": {
+        "position": {
+          "player": 11,
+          "boxes": [
+            16
+          ]
+        },
+        "pushed": false
+      }
+    },
+    {
+      "name": "room5_walk_u",
+      "rows": [
+        "#####",
+        "#   #",
+        "# @ #",
+        "#$. #",
+        "#####"
+      ],
+      "pos": {
+        "player": 12,
+        "boxes": [
+          16
+        ]
+      },
+      "d": "u",
+      "keys": [
+        "position",
+        "pushed"
+      ],
+      "posKeys": [
+        "player",
+        "boxes"
+      ],
+      "expected": {
+        "position": {
+          "player": 7,
+          "boxes": [
+            16
+          ]
+        },
+        "pushed": false
+      }
+    },
+    {
+      "name": "room5_walk_r",
+      "rows": [
+        "#####",
+        "#   #",
+        "# @ #",
+        "#$. #",
+        "#####"
+      ],
+      "pos": {
+        "player": 12,
+        "boxes": [
+          16
+        ]
+      },
+      "d": "r",
+      "keys": [
+        "position",
+        "pushed"
+      ],
+      "posKeys": [
+        "player",
+        "boxes"
+      ],
+      "expected": {
+        "position": {
+          "player": 13,
+          "boxes": [
+            16
+          ]
+        },
+        "pushed": false
+      }
+    },
+    {
+      "name": "room5_walk_d",
+      "rows": [
+        "#####",
+        "#   #",
+        "# @ #",
+        "#$. #",
+        "#####"
+      ],
+      "pos": {
+        "player": 12,
+        "boxes": [
+          16
+        ]
+      },
+      "d": "d",
+      "keys": [
+        "position",
+        "pushed"
+      ],
+      "posKeys": [
+        "player",
+        "boxes"
+      ],
+      "expected": {
+        "position": {
+          "player": 17,
+          "boxes": [
+            16
+          ]
+        },
+        "pushed": false
+      }
+    },
+    {
+      "name": "walk_floor_to_goal",
+      "rows": [
+        "#######",
+        "#@..$$#",
+        "#######"
+      ],
+      "pos": {
+        "player": 8,
+        "boxes": [
+          11,
+          12
+        ]
+      },
+      "d": "r",
+      "keys": [
+        "position",
+        "pushed"
+      ],
+      "posKeys": [
+        "player",
+        "boxes"
+      ],
+      "expected": {
+        "position": {
+          "player": 9,
+          "boxes": [
+            11,
+            12
+          ]
+        },
+        "pushed": false
+      }
+    },
+    {
+      "name": "walk_goal_to_goal",
+      "rows": [
+        "#######",
+        "#@..$$#",
+        "#######"
+      ],
+      "pos": {
+        "player": 9,
+        "boxes": [
+          11,
+          12
+        ]
+      },
+      "d": "r",
+      "keys": [
+        "position",
+        "pushed"
+      ],
+      "posKeys": [
+        "player",
+        "boxes"
+      ],
+      "expected": {
+        "position": {
+          "player": 10,
+          "boxes": [
+            11,
+            12
+          ]
+        },
+        "pushed": false
+      }
+    },
+    {
+      "name": "walk_goal_to_floor",
+      "rows": [
+        "#######",
+        "#@..$$#",
+        "#######"
+      ],
+      "pos": {
+        "player": 9,
+        "boxes": [
+          11,
+          12
+        ]
+      },
+      "d": "l",
+      "keys": [
+        "position",
+        "pushed"
+      ],
+      "posKeys": [
+        "player",
+        "boxes"
+      ],
+      "expected": {
+        "position": {
+          "player": 8,
+          "boxes": [
+            11,
+            12
+          ]
+        },
+        "pushed": false
+      }
+    },
+    {
+      "name": "push_floor_to_floor",
+      "rows": [
+        "########",
+        "#      #",
+        "# $..$ #",
+        "#  *   #",
+        "# @    #",
+        "########"
+      ],
+      "pos": {
+        "player": 10,
+        "boxes": [
+          18,
+          21,
+          27
+        ]
+      },
+      "d": "d",
+      "keys": [
+        "position",
+        "pushed"
+      ],
+      "posKeys": [
+        "player",
+        "boxes"
+      ],
+      "expected": {
+        "position": {
+          "player": 18,
+          "boxes": [
+            21,
+            26,
+            27
+          ]
+        },
+        "pushed": true
+      }
+    },
+    {
+      "name": "push_floor_to_goal",
+      "rows": [
+        "########",
+        "#      #",
+        "# $..$ #",
+        "#  *   #",
+        "# @    #",
+        "########"
+      ],
+      "pos": {
+        "player": 22,
+        "boxes": [
+          18,
+          21,
+          27
+        ]
+      },
+      "d": "l",
+      "keys": [
+        "position",
+        "pushed"
+      ],
+      "posKeys": [
+        "player",
+        "boxes"
+      ],
+      "expected": {
+        "position": {
+          "player": 21,
+          "boxes": [
+            18,
+            20,
+            27
+          ]
+        },
+        "pushed": true
+      }
+    },
+    {
+      "name": "push_goal_to_floor",
+      "rows": [
+        "########",
+        "#      #",
+        "# $..$ #",
+        "#  *   #",
+        "# @    #",
+        "########"
+      ],
+      "pos": {
+        "player": 26,
+        "boxes": [
+          18,
+          21,
+          27
+        ]
+      },
+      "d": "r",
+      "keys": [
+        "position",
+        "pushed"
+      ],
+      "posKeys": [
+        "player",
+        "boxes"
+      ],
+      "expected": {
+        "position": {
+          "player": 27,
+          "boxes": [
+            18,
+            21,
+            28
+          ]
+        },
+        "pushed": true
+      }
+    },
+    {
+      "name": "push_goal_to_goal",
+      "rows": [
+        "########",
+        "#@*..$$#",
+        "########"
+      ],
+      "pos": {
+        "player": 9,
+        "boxes": [
+          10,
+          13,
+          14
+        ]
+      },
+      "d": "r",
+      "keys": [
+        "position",
+        "pushed"
+      ],
+      "posKeys": [
+        "player",
+        "boxes"
+      ],
+      "expected": {
+        "position": {
+          "player": 10,
+          "boxes": [
+            11,
+            13,
+            14
+          ]
+        },
+        "pushed": true
+      }
+    },
+    {
+      "name": "push_resort_start_to_middle",
+      "rows": [
+        "#######",
+        "#  @  #",
+        "#  $  #",
+        "# $ $ #",
+        "# ... #",
+        "#     #",
+        "#######"
+      ],
+      "pos": {
+        "player": 10,
+        "boxes": [
+          17,
+          23,
+          25
+        ]
+      },
+      "d": "d",
+      "keys": [
+        "position",
+        "pushed"
+      ],
+      "posKeys": [
+        "player",
+        "boxes"
+      ],
+      "expected": {
+        "position": {
+          "player": 17,
+          "boxes": [
+            23,
+            24,
+            25
+          ]
+        },
+        "pushed": true
+      }
+    },
+    {
+      "name": "push_resort_middle_to_end",
+      "rows": [
+        "#######",
+        "#  @  #",
+        "#  $  #",
+        "# $ $ #",
+        "# ... #",
+        "#     #",
+        "#######"
+      ],
+      "pos": {
+        "player": 17,
+        "boxes": [
+          23,
+          24,
+          25
+        ]
+      },
+      "d": "d",
+      "keys": [
+        "position",
+        "pushed"
+      ],
+      "posKeys": [
+        "player",
+        "boxes"
+      ],
+      "expected": {
+        "position": {
+          "player": 24,
+          "boxes": [
+            23,
+            25,
+            31
+          ]
+        },
+        "pushed": true
+      }
+    },
+    {
+      "name": "push_resort_end_to_start",
+      "rows": [
+        "#######",
+        "#  @  #",
+        "#  $  #",
+        "# $ $ #",
+        "# ... #",
+        "#     #",
+        "#######"
+      ],
+      "pos": {
+        "player": 32,
+        "boxes": [
+          23,
+          24,
+          25
+        ]
+      },
+      "d": "u",
+      "keys": [
+        "position",
+        "pushed"
+      ],
+      "posKeys": [
+        "player",
+        "boxes"
+      ],
+      "expected": {
+        "position": {
+          "player": 25,
+          "boxes": [
+            18,
+            23,
+            24
+          ]
+        },
+        "pushed": true
+      }
+    },
+    {
+      "name": "push_resort_unsorted_boxes_27_19",
+      "rows": [
+        "####",
+        "# .#",
+        "#  ###",
+        "#*@  #",
+        "#  $ #",
+        "#  ###",
+        "####"
+      ],
+      "pos": {
+        "player": 13,
+        "boxes": [
+          27,
+          19
+        ]
+      },
+      "d": "d",
+      "keys": [
+        "position",
+        "pushed"
+      ],
+      "posKeys": [
+        "player",
+        "boxes"
+      ],
+      "expected": {
+        "position": {
+          "player": 19,
+          "boxes": [
+            25,
+            27
+          ]
+        },
+        "pushed": true
+      }
+    },
+    {
+      "name": "push_blocked_wall",
+      "rows": [
+        "#####",
+        "#@$.#",
+        "#####"
+      ],
+      "pos": {
+        "player": 6,
+        "boxes": [
+          7
+        ]
+      },
+      "d": "l",
+      "keys": null,
+      "posKeys": null,
+      "expected": null
+    },
+    {
+      "name": "push_blocked_box_into_wall",
+      "rows": [
+        "#####",
+        "#@$.#",
+        "#####"
+      ],
+      "pos": {
+        "player": 7,
+        "boxes": [
+          8
+        ]
+      },
+      "d": "r",
+      "keys": null,
+      "posKeys": null,
+      "expected": null
+    },
+    {
+      "name": "push_blocked_double_box",
+      "rows": [
+        "######",
+        "#@$$.#",
+        "#   .#",
+        "######"
+      ],
+      "pos": {
+        "player": 7,
+        "boxes": [
+          8,
+          9
+        ]
+      },
+      "d": "r",
+      "keys": null,
+      "posKeys": null,
+      "expected": null
+    },
+    {
+      "name": "walk_blocked_oob_left",
+      "rows": [
+        "@$."
+      ],
+      "pos": {
+        "player": 0,
+        "boxes": [
+          1
+        ]
+      },
+      "d": "l",
+      "keys": null,
+      "posKeys": null,
+      "expected": null
+    },
+    {
+      "name": "walk_blocked_oob_up",
+      "rows": [
+        "@$."
+      ],
+      "pos": {
+        "player": 0,
+        "boxes": [
+          1
+        ]
+      },
+      "d": "u",
+      "keys": null,
+      "posKeys": null,
+      "expected": null
+    },
+    {
+      "name": "walk_blocked_oob_down",
+      "rows": [
+        "@$."
+      ],
+      "pos": {
+        "player": 0,
+        "boxes": [
+          1
+        ]
+      },
+      "d": "d",
+      "keys": null,
+      "posKeys": null,
+      "expected": null
+    },
+    {
+      "name": "push_wall_less_ok",
+      "rows": [
+        "@$."
+      ],
+      "pos": {
+        "player": 0,
+        "boxes": [
+          1
+        ]
+      },
+      "d": "r",
+      "keys": [
+        "position",
+        "pushed"
+      ],
+      "posKeys": [
+        "player",
+        "boxes"
+      ],
+      "expected": {
+        "position": {
+          "player": 1,
+          "boxes": [
+            2
+          ]
+        },
+        "pushed": true
+      }
+    },
+    {
+      "name": "push_blocked_box_into_oob",
+      "rows": [
+        "@$."
+      ],
+      "pos": {
+        "player": 1,
+        "boxes": [
+          2
+        ]
+      },
+      "d": "r",
+      "keys": null,
+      "posKeys": null,
+      "expected": null
+    },
+    {
+      "name": "lv1_first_walk",
+      "rows": [
+        "####",
+        "# .#",
+        "#  ###",
+        "#*@  #",
+        "#  $ #",
+        "#  ###",
+        "####"
+      ],
+      "pos": {
+        "player": 20,
+        "boxes": [
+          19,
+          27
+        ]
+      },
+      "d": "d",
+      "keys": [
+        "position",
+        "pushed"
+      ],
+      "posKeys": [
+        "player",
+        "boxes"
+      ],
+      "expected": {
+        "position": {
+          "player": 26,
+          "boxes": [
+            19,
+            27
+          ]
+        },
+        "pushed": false
+      }
+    }
+  ],
+  "isSolvedCases": [
+    {
+      "name": "lv1_start",
+      "goals": [
+        8,
+        19
+      ],
+      "boxes": [
+        19,
+        27
+      ],
+      "expected": false
+    },
+    {
+      "name": "lv1_solved",
+      "goals": [
+        8,
+        19
+      ],
+      "boxes": [
+        8,
+        19
+      ],
+      "expected": true
+    },
+    {
+      "name": "lv2_start",
+      "goals": [
+        21,
+        26,
+        27
+      ],
+      "boxes": [
+        20,
+        21,
+        27
+      ],
+      "expected": false
+    },
+    {
+      "name": "lv2_solved",
+      "goals": [
+        21,
+        26,
+        27
+      ],
+      "boxes": [
+        21,
+        26,
+        27
+      ],
+      "expected": true
+    },
+    {
+      "name": "lv3_start",
+      "goals": [
+        38,
+        40
+      ],
+      "boxes": [
+        24,
+        33
+      ],
+      "expected": false
+    },
+    {
+      "name": "lv3_solved",
+      "goals": [
+        38,
+        40
+      ],
+      "boxes": [
+        38,
+        40
+      ],
+      "expected": true
+    },
+    {
+      "name": "lv4_start",
+      "goals": [
+        18,
+        19,
+        20
+      ],
+      "boxes": [
+        19,
+        20,
+        21
+      ],
+      "expected": false
+    },
+    {
+      "name": "lv4_solved",
+      "goals": [
+        18,
+        19,
+        20
+      ],
+      "boxes": [
+        18,
+        19,
+        20
+      ],
+      "expected": true
+    },
+    {
+      "name": "lv5_start",
+      "goals": [
+        19,
+        21,
+        35,
+        37
+      ],
+      "boxes": [
+        20,
+        27,
+        29,
+        36
+      ],
+      "expected": false
+    },
+    {
+      "name": "lv5_solved",
+      "goals": [
+        19,
+        21,
+        35,
+        37
+      ],
+      "boxes": [
+        19,
+        21,
+        35,
+        37
+      ],
+      "expected": true
+    },
+    {
+      "name": "lv7_start",
+      "goals": [
+        16,
+        18,
+        24,
+        30,
+        32,
+        38
+      ],
+      "boxes": [
+        17,
+        23,
+        25,
+        31,
+        37,
+        39
+      ],
+      "expected": false
+    },
+    {
+      "name": "lv7_solved",
+      "goals": [
+        16,
+        18,
+        24,
+        30,
+        32,
+        38
+      ],
+      "boxes": [
+        16,
+        18,
+        24,
+        30,
+        32,
+        38
+      ],
+      "expected": true
+    },
+    {
+      "name": "already_solved_single",
+      "goals": [
+        6
+      ],
+      "boxes": [
+        6
+      ],
+      "expected": true
+    },
+    {
+      "name": "empty_boxes_vs_nonempty_goals",
+      "goals": [
+        6,
+        7
+      ],
+      "boxes": [],
+      "expected": true
+    },
+    {
+      "name": "empty_both",
+      "goals": [],
+      "boxes": [],
+      "expected": true
+    },
+    {
+      "name": "prefix_match_shorter",
+      "goals": [
+        6,
+        7,
+        8
+      ],
+      "boxes": [
+        6,
+        7
+      ],
+      "expected": true
+    },
+    {
+      "name": "prefix_mismatch_shorter",
+      "goals": [
+        6,
+        7,
+        8
+      ],
+      "boxes": [
+        6,
+        9
+      ],
+      "expected": false
+    },
+    {
+      "name": "longer_boxes_than_goals",
+      "goals": [
+        6,
+        7
+      ],
+      "boxes": [
+        6,
+        7,
+        8
+      ],
+      "expected": false
+    },
+    {
+      "name": "unsorted_boxes_same_elements",
+      "goals": [
+        6,
+        7
+      ],
+      "boxes": [
+        7,
+        6
+      ],
+      "expected": false
+    }
+  ],
+  "letterCases": [
+    {
+      "d": "l",
+      "pushed": false,
+      "expected": "l"
+    },
+    {
+      "d": "l",
+      "pushed": true,
+      "expected": "L"
+    },
+    {
+      "d": "u",
+      "pushed": false,
+      "expected": "u"
+    },
+    {
+      "d": "u",
+      "pushed": true,
+      "expected": "U"
+    },
+    {
+      "d": "r",
+      "pushed": false,
+      "expected": "r"
+    },
+    {
+      "d": "r",
+      "pushed": true,
+      "expected": "R"
+    },
+    {
+      "d": "d",
+      "pushed": false,
+      "expected": "d"
+    },
+    {
+      "d": "d",
+      "pushed": true,
+      "expected": "D"
+    }
+  ],
+  "countPushesCases": [
+    {
+      "name": "empty",
+      "spec": "",
+      "expected": 0
+    },
+    {
+      "name": "lower_only",
+      "spec": "lurdlurd",
+      "expected": 0
+    },
+    {
+      "name": "upper_lurd",
+      "spec": "LURDLURD",
+      "expected": 8
+    },
+    {
+      "name": "non_lurd_ascii_bounds",
+      "spec": "AZ@[",
+      "expected": 2
+    },
+    {
+      "name": "mixed_newlines_emoji",
+      "spec": "a\nB\r\nZ😀A",
+      "expected": 3
+    },
+    {
+      "name": "len_256_lower",
+      "spec": {
+        "unit": "l",
+        "repeat": 256
+      },
+      "expected": 0
+    },
+    {
+      "name": "len_256_upper",
+      "spec": {
+        "unit": "L",
+        "repeat": 256
+      },
+      "expected": 256
+    },
+    {
+      "name": "len_257_tail_upper",
+      "spec": {
+        "unit": "l",
+        "repeat": 256,
+        "suffix": "R"
+      },
+      "expected": 1
+    },
+    {
+      "name": "len_2000_mixed",
+      "spec": {
+        "unit": "lUrD",
+        "repeat": 500
+      },
+      "expected": 1000
+    },
+    {
+      "name": "len_2001_mixed",
+      "spec": {
+        "unit": "lUrD",
+        "repeat": 500,
+        "suffix": "U"
+      },
+      "expected": 1001
+    },
+    {
+      "name": "len_4096_boundary",
+      "spec": {
+        "unit": "a",
+        "repeat": 4094,
+        "suffix": "AZ"
+      },
+      "expected": 2
+    },
+    {
+      "name": "len_4097_boundary",
+      "spec": {
+        "unit": "a",
+        "repeat": 4095,
+        "suffix": "LU"
+      },
+      "expected": 2
+    },
+    {
+      "name": "len_5000_mixed",
+      "spec": {
+        "unit": "lUrDx",
+        "repeat": 1000
+      },
+      "expected": 2000
+    }
+  ],
+  "replayCases": [
+    {
+      "name": "bundled_1",
+      "levelId": "1",
+      "moves": "dlUrrrdLullddrUluRuulDrddrruLdlUU",
+      "keys": [
+        "ok",
+        "moves",
+        "pushes",
+        "position"
+      ],
+      "expected": {
+        "ok": true,
+        "moves": 33,
+        "pushes": 8,
+        "position": {
+          "player": 14,
+          "boxes": [
+            8,
+            19
+          ]
+        }
+      }
+    },
+    {
+      "name": "bundled_2",
+      "levelId": "2",
+      "moves": "rddLruulDuullddR",
+      "keys": [
+        "ok",
+        "moves",
+        "pushes",
+        "position"
+      ],
+      "expected": {
+        "ok": true,
+        "moves": 16,
+        "pushes": 3,
+        "position": {
+          "player": 20,
+          "boxes": [
+            21,
+            26,
+            27
+          ]
+        }
+      }
+    },
+    {
+      "name": "bundled_3",
+      "levelId": "3",
+      "moves": "ruuLLLulDrrrrddlUruLLLddllluurRDrdLuuurDD",
+      "keys": [
+        "ok",
+        "moves",
+        "pushes",
+        "position"
+      ],
+      "expected": {
+        "ok": true,
+        "moves": 41,
+        "pushes": 13,
+        "position": {
+          "player": 31,
+          "boxes": [
+            38,
+            40
+          ]
+        }
+      }
+    },
+    {
+      "name": "bundled_4",
+      "levelId": "4",
+      "moves": "ullDLdRuurrdLLrrddlUruL",
+      "keys": [
+        "ok",
+        "moves",
+        "pushes",
+        "position"
+      ],
+      "expected": {
+        "ok": true,
+        "moves": 23,
+        "pushes": 7,
+        "position": {
+          "player": 21,
+          "boxes": [
+            18,
+            19,
+            20
+          ]
+        }
+      }
+    },
+    {
+      "name": "bundled_5",
+      "levelId": "5",
+      "moves": "LuRllDrdRdrruuLLdlUddlluR",
+      "keys": [
+        "ok",
+        "moves",
+        "pushes",
+        "position"
+      ],
+      "expected": {
+        "ok": true,
+        "moves": 25,
+        "pushes": 8,
+        "position": {
+          "player": 34,
+          "boxes": [
+            19,
+            21,
+            35,
+            37
+          ]
+        }
+      }
+    },
+    {
+      "name": "bundled_7",
+      "levelId": "7",
+      "moves": "lluuuurRdDlUldddrUdrrUruuL",
+      "keys": [
+        "ok",
+        "moves",
+        "pushes",
+        "position"
+      ],
+      "expected": {
+        "ok": true,
+        "moves": 26,
+        "pushes": 6,
+        "position": {
+          "player": 25,
+          "boxes": [
+            16,
+            18,
+            24,
+            30,
+            32,
+            38
+          ]
+        }
+      }
+    },
+    {
+      "name": "detour_1",
+      "levelId": "1",
+      "moves": "rldlUrrrdLullddrUluRuulDrddrruLdlUU",
+      "keys": [
+        "ok",
+        "moves",
+        "pushes",
+        "position"
+      ],
+      "expected": {
+        "ok": true,
+        "moves": 35,
+        "pushes": 8,
+        "position": {
+          "player": 14,
+          "boxes": [
+            8,
+            19
+          ]
+        }
+      }
+    },
+    {
+      "name": "detour_2",
+      "levelId": "2",
+      "moves": "rlrddLruulDuullddR",
+      "keys": [
+        "ok",
+        "moves",
+        "pushes",
+        "position"
+      ],
+      "expected": {
+        "ok": true,
+        "moves": 18,
+        "pushes": 3,
+        "position": {
+          "player": 20,
+          "boxes": [
+            21,
+            26,
+            27
+          ]
+        }
+      }
+    },
+    {
+      "name": "detour_3",
+      "levelId": "3",
+      "moves": "rlruuLLLulDrrrrddlUruLLLddllluurRDrdLuuurDD",
+      "keys": [
+        "ok",
+        "moves",
+        "pushes",
+        "position"
+      ],
+      "expected": {
+        "ok": true,
+        "moves": 43,
+        "pushes": 13,
+        "position": {
+          "player": 31,
+          "boxes": [
+            38,
+            40
+          ]
+        }
+      }
+    },
+    {
+      "name": "detour_4",
+      "levelId": "4",
+      "moves": "udullDLdRuurrdLLrrddlUruL",
+      "keys": [
+        "ok",
+        "moves",
+        "pushes",
+        "position"
+      ],
+      "expected": {
+        "ok": true,
+        "moves": 25,
+        "pushes": 7,
+        "position": {
+          "player": 21,
+          "boxes": [
+            18,
+            19,
+            20
+          ]
+        }
+      }
+    },
+    {
+      "name": "detour_5",
+      "levelId": "5",
+      "moves": "LrluRllDrdRdrruuLLdlUddlluR",
+      "keys": [
+        "ok",
+        "moves",
+        "pushes",
+        "position"
+      ],
+      "expected": {
+        "ok": true,
+        "moves": 27,
+        "pushes": 8,
+        "position": {
+          "player": 34,
+          "boxes": [
+            19,
+            21,
+            35,
+            37
+          ]
+        }
+      }
+    },
+    {
+      "name": "detour_7",
+      "levelId": "7",
+      "moves": "lrlluuuurRdDlUldddrUdrrUruuL",
+      "keys": [
+        "ok",
+        "moves",
+        "pushes",
+        "position"
+      ],
+      "expected": {
+        "ok": true,
+        "moves": 28,
+        "pushes": 6,
+        "position": {
+          "player": 25,
+          "boxes": [
+            16,
+            18,
+            24,
+            30,
+            32,
+            38
+          ]
+        }
+      }
+    },
+    {
+      "name": "lv2_300",
+      "levelId": "2",
+      "moves": {
+        "unit": "ud",
+        "repeat": 142,
+        "suffix": "rddLruulDuullddR"
+      },
+      "keys": [
+        "ok",
+        "moves",
+        "pushes",
+        "position"
+      ],
+      "expected": {
+        "ok": true,
+        "moves": 300,
+        "pushes": 3,
+        "position": {
+          "player": 20,
+          "boxes": [
+            21,
+            26,
+            27
+          ]
+        }
+      }
+    },
+    {
+      "name": "lv2_1024",
+      "levelId": "2",
+      "moves": {
+        "unit": "ud",
+        "repeat": 504,
+        "suffix": "rddLruulDuullddR"
+      },
+      "keys": [
+        "ok",
+        "moves",
+        "pushes",
+        "position"
+      ],
+      "expected": {
+        "ok": true,
+        "moves": 1024,
+        "pushes": 3,
+        "position": {
+          "player": 20,
+          "boxes": [
+            21,
+            26,
+            27
+          ]
+        }
+      }
+    },
+    {
+      "name": "lv2_1025_post_win",
+      "levelId": "2",
+      "moves": {
+        "unit": "ud",
+        "repeat": 504,
+        "suffix": "rddLruulDuullddRl"
+      },
+      "keys": [
+        "ok",
+        "reason",
+        "at"
+      ],
+      "expected": {
+        "ok": false,
+        "reason": "move 1025 comes after the level is solved",
+        "at": 1024
+      }
+    },
+    {
+      "name": "lv2_1026_valid",
+      "levelId": "2",
+      "moves": {
+        "unit": "ud",
+        "repeat": 505,
+        "suffix": "rddLruulDuullddR"
+      },
+      "keys": [
+        "ok",
+        "moves",
+        "pushes",
+        "position"
+      ],
+      "expected": {
+        "ok": true,
+        "moves": 1026,
+        "pushes": 3,
+        "position": {
+          "player": 20,
+          "boxes": [
+            21,
+            26,
+            27
+          ]
+        }
+      }
+    },
+    {
+      "name": "lv2_2000",
+      "levelId": "2",
+      "moves": {
+        "unit": "ud",
+        "repeat": 992,
+        "suffix": "rddLruulDuullddR"
+      },
+      "keys": [
+        "ok",
+        "moves",
+        "pushes",
+        "position"
+      ],
+      "expected": {
+        "ok": true,
+        "moves": 2000,
+        "pushes": 3,
+        "position": {
+          "player": 20,
+          "boxes": [
+            21,
+            26,
+            27
+          ]
+        }
+      }
+    },
+    {
+      "name": "lv2_2001_post_win",
+      "levelId": "2",
+      "moves": {
+        "unit": "ud",
+        "repeat": 992,
+        "suffix": "rddLruulDuullddRl"
+      },
+      "keys": [
+        "ok",
+        "reason",
+        "at"
+      ],
+      "expected": {
+        "ok": false,
+        "reason": "move 2001 comes after the level is solved",
+        "at": 2000
+      }
+    },
+    {
+      "name": "lv2_4097_post_win",
+      "levelId": "2",
+      "moves": {
+        "unit": "ud",
+        "repeat": 2040,
+        "suffix": "rddLruulDuullddRl"
+      },
+      "keys": [
+        "ok",
+        "reason",
+        "at"
+      ],
+      "expected": {
+        "ok": false,
+        "reason": "move 4097 comes after the level is solved",
+        "at": 4096
+      }
+    },
+    {
+      "name": "lv2_4098_valid",
+      "levelId": "2",
+      "moves": {
+        "unit": "ud",
+        "repeat": 2041,
+        "suffix": "rddLruulDuullddR"
+      },
+      "keys": [
+        "ok",
+        "moves",
+        "pushes",
+        "position"
+      ],
+      "expected": {
+        "ok": true,
+        "moves": 4098,
+        "pushes": 3,
+        "position": {
+          "player": 20,
+          "boxes": [
+            21,
+            26,
+            27
+          ]
+        }
+      }
+    },
+    {
+      "name": "lv7_2000",
+      "levelId": "7",
+      "moves": {
+        "unit": "lr",
+        "repeat": 987,
+        "suffix": "lluuuurRdDlUldddrUdrrUruuL"
+      },
+      "keys": [
+        "ok",
+        "moves",
+        "pushes",
+        "position"
+      ],
+      "expected": {
+        "ok": true,
+        "moves": 2000,
+        "pushes": 6,
+        "position": {
+          "player": 25,
+          "boxes": [
+            16,
+            18,
+            24,
+            30,
+            32,
+            38
+          ]
+        }
+      }
+    },
+    {
+      "name": "heavy_6box_1992_400pushes",
+      "rows": [
+        "#########",
+        "#       #",
+        "#  @$ . #",
+        "#       #",
+        "# ***** #",
+        "#########"
+      ],
+      "moves": {
+        "unit": "RurrdLulld",
+        "repeat": 199,
+        "suffix": "RR"
+      },
+      "keys": [
+        "ok",
+        "moves",
+        "pushes",
+        "position"
+      ],
+      "expected": {
+        "ok": true,
+        "moves": 1992,
+        "pushes": 400,
+        "position": {
+          "player": 23,
+          "boxes": [
+            24,
+            38,
+            39,
+            40,
+            41,
+            42
+          ]
+        }
+      }
+    },
+    {
+      "name": "already_solved_empty",
+      "rows": [
+        "####",
+        "#@*#",
+        "####"
+      ],
+      "moves": "",
+      "keys": [
+        "ok",
+        "moves",
+        "pushes",
+        "position"
+      ],
+      "expected": {
+        "ok": true,
+        "moves": 0,
+        "pushes": 0,
+        "position": {
+          "player": 5,
+          "boxes": [
+            6
+          ]
+        }
+      }
+    },
+    {
+      "name": "already_solved_walk",
+      "rows": [
+        "####",
+        "#@*#",
+        "####"
+      ],
+      "moves": "l",
+      "keys": [
+        "ok",
+        "reason",
+        "at"
+      ],
+      "expected": {
+        "ok": false,
+        "reason": "move 1 comes after the level is solved",
+        "at": 0
+      }
+    },
+    {
+      "name": "already_solved_invalid_char_precedence",
+      "rows": [
+        "####",
+        "#@*#",
+        "####"
+      ],
+      "moves": "x",
+      "keys": [
+        "ok",
+        "reason",
+        "at"
+      ],
+      "expected": {
+        "ok": false,
+        "reason": "move 1 is not a LURD letter",
+        "at": 0
+      }
+    },
+    {
+      "name": "fail_invalid_x",
+      "levelId": "1",
+      "moves": "xlUrrrdLullddrUluRuulDrddrruLdlUU",
+      "keys": [
+        "ok",
+        "reason",
+        "at"
+      ],
+      "expected": {
+        "ok": false,
+        "reason": "move 1 is not a LURD letter",
+        "at": 0
+      }
+    },
+    {
+      "name": "fail_invalid_space",
+      "levelId": "1",
+      "moves": "d ",
+      "keys": [
+        "ok",
+        "reason",
+        "at"
+      ],
+      "expected": {
+        "ok": false,
+        "reason": "move 2 is not a LURD letter",
+        "at": 1
+      }
+    },
+    {
+      "name": "fail_invalid_newline",
+      "levelId": "1",
+      "moves": "dl\n",
+      "keys": [
+        "ok",
+        "reason",
+        "at"
+      ],
+      "expected": {
+        "ok": false,
+        "reason": "move 3 is not a LURD letter",
+        "at": 2
+      }
+    },
+    {
+      "name": "fail_invalid_emoji",
+      "levelId": "1",
+      "moves": "d😀",
+      "keys": [
+        "ok",
+        "reason",
+        "at"
+      ],
+      "expected": {
+        "ok": false,
+        "reason": "move 2 is not a LURD letter",
+        "at": 1
+      }
+    },
+    {
+      "name": "fail_post_win_l",
+      "levelId": "1",
+      "moves": "dlUrrrdLullddrUluRuulDrddrruLdlUUl",
+      "keys": [
+        "ok",
+        "reason",
+        "at"
+      ],
+      "expected": {
+        "ok": false,
+        "reason": "move 34 comes after the level is solved",
+        "at": 33
+      }
+    },
+    {
+      "name": "fail_post_win_invalid_x_precedence",
+      "levelId": "1",
+      "moves": "dlUrrrdLullddrUluRuulDrddrruLdlUUx",
+      "keys": [
+        "ok",
+        "reason",
+        "at"
+      ],
+      "expected": {
+        "ok": false,
+        "reason": "move 34 is not a LURD letter",
+        "at": 33
+      }
+    },
+    {
+      "name": "fail_wall_collision",
+      "levelId": "1",
+      "moves": "udlUrrrdLullddrUluRuulDrddrruLdlUU",
+      "keys": [
+        "ok",
+        "reason",
+        "at"
+      ],
+      "expected": {
+        "ok": false,
+        "reason": "move 3 walks into a wall or a blocked box",
+        "at": 2
+      }
+    },
+    {
+      "name": "fail_double_box",
+      "rows": [
+        "######",
+        "#@$$.#",
+        "#   .#",
+        "######"
+      ],
+      "moves": "R",
+      "keys": [
+        "ok",
+        "reason",
+        "at"
+      ],
+      "expected": {
+        "ok": false,
+        "reason": "move 1 walks into a wall or a blocked box",
+        "at": 0
+      }
+    },
+    {
+      "name": "fail_box_into_wall_2box",
+      "rows": [
+        "######",
+        "#@$ .#",
+        "# $ .#",
+        "######"
+      ],
+      "moves": "RRR",
+      "keys": [
+        "ok",
+        "reason",
+        "at"
+      ],
+      "expected": {
+        "ok": false,
+        "reason": "move 3 walks into a wall or a blocked box",
+        "at": 2
+      }
+    },
+    {
+      "name": "fail_push_written_as_walk",
+      "levelId": "1",
+      "moves": "dlurrrdLullddrUluRuulDrddrruLdlUU",
+      "keys": [
+        "ok",
+        "reason",
+        "at"
+      ],
+      "expected": {
+        "ok": false,
+        "reason": "move 3 pushes a box but is written as a walk",
+        "at": 2
+      }
+    },
+    {
+      "name": "fail_walk_written_as_push",
+      "levelId": "1",
+      "moves": "DlUrrrdLullddrUluRuulDrddrruLdlUU",
+      "keys": [
+        "ok",
+        "reason",
+        "at"
+      ],
+      "expected": {
+        "ok": false,
+        "reason": "move 1 is written as a push but moves no box",
+        "at": 0
+      }
+    },
+    {
+      "name": "fail_truncated",
+      "levelId": "1",
+      "moves": "dlUrrrdLullddrUluRuulDrddrruLdlU",
+      "keys": [
+        "ok",
+        "reason",
+        "at"
+      ],
+      "expected": {
+        "ok": false,
+        "reason": "the moves do not solve the level",
+        "at": 32
+      }
+    },
+    {
+      "name": "fail_empty_unsolved",
+      "levelId": "1",
+      "moves": "",
+      "keys": [
+        "ok",
+        "reason",
+        "at"
+      ],
+      "expected": {
+        "ok": false,
+        "reason": "the moves do not solve the level",
+        "at": 0
+      }
+    },
+    {
+      "name": "fail_chunk2_bad_char",
+      "levelId": "2",
+      "moves": {
+        "unit": "ud",
+        "repeat": 520,
+        "suffix": "x"
+      },
+      "keys": [
+        "ok",
+        "reason",
+        "at"
+      ],
+      "expected": {
+        "ok": false,
+        "reason": "move 1041 is not a LURD letter",
+        "at": 1040
+      }
+    },
+    {
+      "name": "fail_chunk2_wall",
+      "levelId": "2",
+      "moves": {
+        "unit": "ud",
+        "repeat": 520,
+        "suffix": "uu"
+      },
+      "keys": [
+        "ok",
+        "reason",
+        "at"
+      ],
+      "expected": {
+        "ok": false,
+        "reason": "move 1042 walks into a wall or a blocked box",
+        "at": 1041
+      }
+    }
+  ],
+  "directReplayCases": [
+    {
+      "name": "direct_2005x1_2000_pushes",
+      "kind": "corridor_1box",
+      "width": 2005,
+      "moves": {
+        "unit": "R",
+        "repeat": 2000
+      },
+      "expected": {
+        "ok": true,
+        "moves": 2000,
+        "pushes": 2000,
+        "position": {
+          "player": 2001,
+          "boxes": [
+            2002
+          ]
+        }
+      }
+    },
+    {
+      "name": "direct_2010x1_6box_2000_pushes",
+      "kind": "corridor_6box",
+      "width": 2010,
+      "moves": {
+        "unit": "R",
+        "repeat": 2000
+      },
+      "expected": {
+        "ok": true,
+        "moves": 2000,
+        "pushes": 2000,
+        "position": {
+          "player": 2001,
+          "boxes": [
+            2002,
+            2004,
+            2005,
+            2006,
+            2007,
+            2008
+          ]
+        }
+      }
+    },
+    {
+      "name": "direct_lv1_unsorted_start_boxes",
+      "kind": "lv1_unsorted_start",
+      "moves": "dlUrrrdLullddrUluRuulDrddrruLdlUU",
+      "expected": {
+        "ok": true,
+        "moves": 33,
+        "pushes": 8,
+        "position": {
+          "player": 14,
+          "boxes": [
+            8,
+            19
+          ]
+        }
+      }
+    }
+  ],
+  "playTraces": [
+    {
+      "levelId": "1",
+      "init": {
+        "ret": null,
+        "position": {
+          "player": 20,
+          "boxes": [
+            19,
+            27
+          ]
+        },
+        "moves": "",
+        "moveCount": 0,
+        "pushCount": 0,
+        "solved": false
+      },
+      "steps": [
+        {
+          "action": {
+            "op": "go",
+            "d": "d"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 26,
+              "boxes": [
+                19,
+                27
+              ]
+            },
+            "moves": "d",
+            "moveCount": 1,
+            "pushCount": 0,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "l"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 25,
+              "boxes": [
+                19,
+                27
+              ]
+            },
+            "moves": "dl",
+            "moveCount": 2,
+            "pushCount": 0,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "u"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 19,
+              "boxes": [
+                13,
+                27
+              ]
+            },
+            "moves": "dlU",
+            "moveCount": 3,
+            "pushCount": 1,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "r"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 20,
+              "boxes": [
+                13,
+                27
+              ]
+            },
+            "moves": "dlUr",
+            "moveCount": 4,
+            "pushCount": 1,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "r"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 21,
+              "boxes": [
+                13,
+                27
+              ]
+            },
+            "moves": "dlUrr",
+            "moveCount": 5,
+            "pushCount": 1,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "r"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 22,
+              "boxes": [
+                13,
+                27
+              ]
+            },
+            "moves": "dlUrrr",
+            "moveCount": 6,
+            "pushCount": 1,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "d"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 28,
+              "boxes": [
+                13,
+                27
+              ]
+            },
+            "moves": "dlUrrrd",
+            "moveCount": 7,
+            "pushCount": 1,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "l"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 27,
+              "boxes": [
+                13,
+                26
+              ]
+            },
+            "moves": "dlUrrrdL",
+            "moveCount": 8,
+            "pushCount": 2,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "u"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 21,
+              "boxes": [
+                13,
+                26
+              ]
+            },
+            "moves": "dlUrrrdLu",
+            "moveCount": 9,
+            "pushCount": 2,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "l"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 20,
+              "boxes": [
+                13,
+                26
+              ]
+            },
+            "moves": "dlUrrrdLul",
+            "moveCount": 10,
+            "pushCount": 2,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "l"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 19,
+              "boxes": [
+                13,
+                26
+              ]
+            },
+            "moves": "dlUrrrdLull",
+            "moveCount": 11,
+            "pushCount": 2,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "d"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 25,
+              "boxes": [
+                13,
+                26
+              ]
+            },
+            "moves": "dlUrrrdLulld",
+            "moveCount": 12,
+            "pushCount": 2,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "d"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 31,
+              "boxes": [
+                13,
+                26
+              ]
+            },
+            "moves": "dlUrrrdLulldd",
+            "moveCount": 13,
+            "pushCount": 2,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "r"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 32,
+              "boxes": [
+                13,
+                26
+              ]
+            },
+            "moves": "dlUrrrdLullddr",
+            "moveCount": 14,
+            "pushCount": 2,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "u"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 26,
+              "boxes": [
+                13,
+                20
+              ]
+            },
+            "moves": "dlUrrrdLullddrU",
+            "moveCount": 15,
+            "pushCount": 3,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "l"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 25,
+              "boxes": [
+                13,
+                20
+              ]
+            },
+            "moves": "dlUrrrdLullddrUl",
+            "moveCount": 16,
+            "pushCount": 3,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "u"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 19,
+              "boxes": [
+                13,
+                20
+              ]
+            },
+            "moves": "dlUrrrdLullddrUlu",
+            "moveCount": 17,
+            "pushCount": 3,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "r"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 20,
+              "boxes": [
+                13,
+                21
+              ]
+            },
+            "moves": "dlUrrrdLullddrUluR",
+            "moveCount": 18,
+            "pushCount": 4,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "u"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 14,
+              "boxes": [
+                13,
+                21
+              ]
+            },
+            "moves": "dlUrrrdLullddrUluRu",
+            "moveCount": 19,
+            "pushCount": 4,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "u"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 8,
+              "boxes": [
+                13,
+                21
+              ]
+            },
+            "moves": "dlUrrrdLullddrUluRuu",
+            "moveCount": 20,
+            "pushCount": 4,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "l"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 7,
+              "boxes": [
+                13,
+                21
+              ]
+            },
+            "moves": "dlUrrrdLullddrUluRuul",
+            "moveCount": 21,
+            "pushCount": 4,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "d"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 13,
+              "boxes": [
+                19,
+                21
+              ]
+            },
+            "moves": "dlUrrrdLullddrUluRuulD",
+            "moveCount": 22,
+            "pushCount": 5,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "r"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 14,
+              "boxes": [
+                19,
+                21
+              ]
+            },
+            "moves": "dlUrrrdLullddrUluRuulDr",
+            "moveCount": 23,
+            "pushCount": 5,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "d"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 20,
+              "boxes": [
+                19,
+                21
+              ]
+            },
+            "moves": "dlUrrrdLullddrUluRuulDrd",
+            "moveCount": 24,
+            "pushCount": 5,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "d"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 26,
+              "boxes": [
+                19,
+                21
+              ]
+            },
+            "moves": "dlUrrrdLullddrUluRuulDrdd",
+            "moveCount": 25,
+            "pushCount": 5,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "r"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 27,
+              "boxes": [
+                19,
+                21
+              ]
+            },
+            "moves": "dlUrrrdLullddrUluRuulDrddr",
+            "moveCount": 26,
+            "pushCount": 5,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "r"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 28,
+              "boxes": [
+                19,
+                21
+              ]
+            },
+            "moves": "dlUrrrdLullddrUluRuulDrddrr",
+            "moveCount": 27,
+            "pushCount": 5,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "u"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 22,
+              "boxes": [
+                19,
+                21
+              ]
+            },
+            "moves": "dlUrrrdLullddrUluRuulDrddrru",
+            "moveCount": 28,
+            "pushCount": 5,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "l"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 21,
+              "boxes": [
+                19,
+                20
+              ]
+            },
+            "moves": "dlUrrrdLullddrUluRuulDrddrruL",
+            "moveCount": 29,
+            "pushCount": 6,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "d"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 27,
+              "boxes": [
+                19,
+                20
+              ]
+            },
+            "moves": "dlUrrrdLullddrUluRuulDrddrruLd",
+            "moveCount": 30,
+            "pushCount": 6,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "l"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 26,
+              "boxes": [
+                19,
+                20
+              ]
+            },
+            "moves": "dlUrrrdLullddrUluRuulDrddrruLdl",
+            "moveCount": 31,
+            "pushCount": 6,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "u"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 20,
+              "boxes": [
+                14,
+                19
+              ]
+            },
+            "moves": "dlUrrrdLullddrUluRuulDrddrruLdlU",
+            "moveCount": 32,
+            "pushCount": 7,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "u"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 14,
+              "boxes": [
+                8,
+                19
+              ]
+            },
+            "moves": "dlUrrrdLullddrUluRuulDrddrruLdlUU",
+            "moveCount": 33,
+            "pushCount": 8,
+            "solved": true
+          }
+        }
+      ]
+    },
+    {
+      "levelId": "2",
+      "init": {
+        "ret": null,
+        "position": {
+          "player": 15,
+          "boxes": [
+            20,
+            21,
+            27
+          ]
+        },
+        "moves": "",
+        "moveCount": 0,
+        "pushCount": 0,
+        "solved": false
+      },
+      "steps": [
+        {
+          "action": {
+            "op": "undo"
+          },
+          "state": {
+            "ret": false,
+            "position": {
+              "player": 15,
+              "boxes": [
+                20,
+                21,
+                27
+              ]
+            },
+            "moves": "",
+            "moveCount": 0,
+            "pushCount": 0,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "u"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 9,
+              "boxes": [
+                20,
+                21,
+                27
+              ]
+            },
+            "moves": "u",
+            "moveCount": 1,
+            "pushCount": 0,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "u"
+          },
+          "state": {
+            "ret": false,
+            "position": {
+              "player": 9,
+              "boxes": [
+                20,
+                21,
+                27
+              ]
+            },
+            "moves": "u",
+            "moveCount": 1,
+            "pushCount": 0,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "undo"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 15,
+              "boxes": [
+                20,
+                21,
+                27
+              ]
+            },
+            "moves": "",
+            "moveCount": 0,
+            "pushCount": 0,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "undo"
+          },
+          "state": {
+            "ret": false,
+            "position": {
+              "player": 15,
+              "boxes": [
+                20,
+                21,
+                27
+              ]
+            },
+            "moves": "",
+            "moveCount": 0,
+            "pushCount": 0,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "r"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 16,
+              "boxes": [
+                20,
+                21,
+                27
+              ]
+            },
+            "moves": "r",
+            "moveCount": 1,
+            "pushCount": 0,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "d"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 22,
+              "boxes": [
+                20,
+                21,
+                27
+              ]
+            },
+            "moves": "rd",
+            "moveCount": 2,
+            "pushCount": 0,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "d"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 28,
+              "boxes": [
+                20,
+                21,
+                27
+              ]
+            },
+            "moves": "rdd",
+            "moveCount": 3,
+            "pushCount": 0,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "l"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 27,
+              "boxes": [
+                20,
+                21,
+                26
+              ]
+            },
+            "moves": "rddL",
+            "moveCount": 4,
+            "pushCount": 1,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "r"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 28,
+              "boxes": [
+                20,
+                21,
+                26
+              ]
+            },
+            "moves": "rddLr",
+            "moveCount": 5,
+            "pushCount": 1,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "undo"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 27,
+              "boxes": [
+                20,
+                21,
+                26
+              ]
+            },
+            "moves": "rddL",
+            "moveCount": 4,
+            "pushCount": 1,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "restart"
+          },
+          "state": {
+            "ret": null,
+            "position": {
+              "player": 15,
+              "boxes": [
+                20,
+                21,
+                27
+              ]
+            },
+            "moves": "",
+            "moveCount": 0,
+            "pushCount": 0,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "r"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 16,
+              "boxes": [
+                20,
+                21,
+                27
+              ]
+            },
+            "moves": "r",
+            "moveCount": 1,
+            "pushCount": 0,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "d"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 22,
+              "boxes": [
+                20,
+                21,
+                27
+              ]
+            },
+            "moves": "rd",
+            "moveCount": 2,
+            "pushCount": 0,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "d"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 28,
+              "boxes": [
+                20,
+                21,
+                27
+              ]
+            },
+            "moves": "rdd",
+            "moveCount": 3,
+            "pushCount": 0,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "l"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 27,
+              "boxes": [
+                20,
+                21,
+                26
+              ]
+            },
+            "moves": "rddL",
+            "moveCount": 4,
+            "pushCount": 1,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "r"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 28,
+              "boxes": [
+                20,
+                21,
+                26
+              ]
+            },
+            "moves": "rddLr",
+            "moveCount": 5,
+            "pushCount": 1,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "u"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 22,
+              "boxes": [
+                20,
+                21,
+                26
+              ]
+            },
+            "moves": "rddLru",
+            "moveCount": 6,
+            "pushCount": 1,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "u"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 16,
+              "boxes": [
+                20,
+                21,
+                26
+              ]
+            },
+            "moves": "rddLruu",
+            "moveCount": 7,
+            "pushCount": 1,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "l"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 15,
+              "boxes": [
+                20,
+                21,
+                26
+              ]
+            },
+            "moves": "rddLruul",
+            "moveCount": 8,
+            "pushCount": 1,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "d"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 21,
+              "boxes": [
+                20,
+                26,
+                27
+              ]
+            },
+            "moves": "rddLruulD",
+            "moveCount": 9,
+            "pushCount": 2,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "u"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 15,
+              "boxes": [
+                20,
+                26,
+                27
+              ]
+            },
+            "moves": "rddLruulDu",
+            "moveCount": 10,
+            "pushCount": 2,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "u"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 9,
+              "boxes": [
+                20,
+                26,
+                27
+              ]
+            },
+            "moves": "rddLruulDuu",
+            "moveCount": 11,
+            "pushCount": 2,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "l"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 8,
+              "boxes": [
+                20,
+                26,
+                27
+              ]
+            },
+            "moves": "rddLruulDuul",
+            "moveCount": 12,
+            "pushCount": 2,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "l"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 7,
+              "boxes": [
+                20,
+                26,
+                27
+              ]
+            },
+            "moves": "rddLruulDuull",
+            "moveCount": 13,
+            "pushCount": 2,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "d"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 13,
+              "boxes": [
+                20,
+                26,
+                27
+              ]
+            },
+            "moves": "rddLruulDuulld",
+            "moveCount": 14,
+            "pushCount": 2,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "d"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 19,
+              "boxes": [
+                20,
+                26,
+                27
+              ]
+            },
+            "moves": "rddLruulDuulldd",
+            "moveCount": 15,
+            "pushCount": 2,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "r"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 20,
+              "boxes": [
+                21,
+                26,
+                27
+              ]
+            },
+            "moves": "rddLruulDuullddR",
+            "moveCount": 16,
+            "pushCount": 3,
+            "solved": true
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "l"
+          },
+          "state": {
+            "ret": false,
+            "position": {
+              "player": 20,
+              "boxes": [
+                21,
+                26,
+                27
+              ]
+            },
+            "moves": "rddLruulDuullddR",
+            "moveCount": 16,
+            "pushCount": 3,
+            "solved": true
+          }
+        },
+        {
+          "action": {
+            "op": "undo"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 19,
+              "boxes": [
+                20,
+                26,
+                27
+              ]
+            },
+            "moves": "rddLruulDuulldd",
+            "moveCount": 15,
+            "pushCount": 2,
+            "solved": false
+          }
+        },
+        {
+          "action": {
+            "op": "go",
+            "d": "r"
+          },
+          "state": {
+            "ret": true,
+            "position": {
+              "player": 20,
+              "boxes": [
+                21,
+                26,
+                27
+              ]
+            },
+            "moves": "rddLruulDuullddR",
+            "moveCount": 16,
+            "pushCount": 3,
+            "solved": true
+          }
+        }
+      ]
+    }
+  ],
+  "pathCases": {
+    "scoresPath": [
+      {
+        "level": "1",
+        "expected": "sokoban/1/scores"
+      },
+      {
+        "level": "7",
+        "expected": "sokoban/7/scores"
+      },
+      {
+        "level": "custom-level",
+        "expected": "sokoban/custom-level/scores"
+      },
+      {
+        "level": "",
+        "expected": "sokoban//scores"
+      }
+    ],
+    "scorePath": [
+      {
+        "level": "1",
+        "uid": "alice",
+        "expected": "sokoban/1/scores/alice"
+      },
+      {
+        "level": "7",
+        "uid": "u_123",
+        "expected": "sokoban/7/scores/u_123"
+      },
+      {
+        "level": "",
+        "uid": "",
+        "expected": "sokoban//scores/"
+      }
+    ],
+    "objectPath": [
+      {
+        "uid": "u1",
+        "level": "1",
+        "solve": "AbCdEfGhIjKlMnOpQrSt",
+        "moves": 33,
+        "pushes": 8,
+        "expected": "sokoban/u1/1/AbCdEfGhIjKlMnOpQrSt-33-8.txt"
+      },
+      {
+        "uid": "u1",
+        "level": "2",
+        "solve": "Solve000000000000001",
+        "moves": {
+          "__tag": "-0"
+        },
+        "pushes": {
+          "__tag": "-0"
+        },
+        "expected": "sokoban/u1/2/Solve000000000000001-0-0.txt"
+      },
+      {
+        "uid": "u1",
+        "level": "2",
+        "solve": "Solve000000000000002",
+        "moves": 0,
+        "pushes": 0,
+        "expected": "sokoban/u1/2/Solve000000000000002-0-0.txt"
+      },
+      {
+        "uid": "u1",
+        "level": "3",
+        "solve": "Solve000000000000003",
+        "moves": 33.5,
+        "pushes": 8.25,
+        "expected": "sokoban/u1/3/Solve000000000000003-33.5-8.25.txt"
+      },
+      {
+        "uid": "u1",
+        "level": "7",
+        "solve": "Solve000000000000004",
+        "moves": 2000,
+        "pushes": 400,
+        "expected": "sokoban/u1/7/Solve000000000000004-2000-400.txt"
+      },
+      {
+        "uid": "u1",
+        "level": "1",
+        "solve": "Solve000000000000005",
+        "moves": {
+          "__tag": "NaN"
+        },
+        "pushes": {
+          "__tag": "Infinity"
+        },
+        "expected": "sokoban/u1/1/Solve000000000000005-NaN-Infinity.txt"
+      },
+      {
+        "uid": "u1",
+        "level": "1",
+        "solve": "Solve000000000000006",
+        "moves": {
+          "__tag": "-Infinity"
+        },
+        "pushes": {
+          "__tag": "-0"
+        },
+        "expected": "sokoban/u1/1/Solve000000000000006--Infinity-0.txt"
+      }
+    ]
+  },
+  "solveWritesCases": [
+    {
+      "name": "bundled_1",
+      "uid": "u1",
+      "level": "1",
+      "solve": "AbCdEfGhIjKlMnOpQrSt",
+      "moves": "dlUrrrdLullddrUluRuulDrddrruLdlUU",
+      "topKeys": [
+        "score",
+        "upload"
+      ],
+      "scoreKeys": [
+        "path",
+        "data"
+      ],
+      "scoreDataKeys": [
+        "uid",
+        "level",
+        "moves",
+        "pushes",
+        "solve",
+        "object"
+      ],
+      "uploadKeys": [
+        "path",
+        "text",
+        "contentType",
+        "customMetadata"
+      ],
+      "metaKeys": [
+        "level",
+        "moves",
+        "pushes"
+      ],
+      "expectedScore": {
+        "path": "sokoban/1/scores/u1",
+        "data": {
+          "uid": "u1",
+          "level": "1",
+          "moves": 33,
+          "pushes": 8,
+          "solve": "AbCdEfGhIjKlMnOpQrSt",
+          "object": "sokoban/u1/1/AbCdEfGhIjKlMnOpQrSt-33-8.txt"
+        }
+      },
+      "expectedUploadMeta": {
+        "path": "sokoban/u1/1/AbCdEfGhIjKlMnOpQrSt-33-8.txt",
+        "textLength": 33,
+        "textMatchesInput": true,
+        "contentType": "text/plain",
+        "customMetadata": {
+          "level": "1",
+          "moves": "33",
+          "pushes": "8"
+        }
+      }
+    },
+    {
+      "name": "bundled_2",
+      "uid": "u1",
+      "level": "2",
+      "solve": "AbCdEfGhIjKlMnOpQrSt",
+      "moves": "rddLruulDuullddR",
+      "topKeys": [
+        "score",
+        "upload"
+      ],
+      "scoreKeys": [
+        "path",
+        "data"
+      ],
+      "scoreDataKeys": [
+        "uid",
+        "level",
+        "moves",
+        "pushes",
+        "solve",
+        "object"
+      ],
+      "uploadKeys": [
+        "path",
+        "text",
+        "contentType",
+        "customMetadata"
+      ],
+      "metaKeys": [
+        "level",
+        "moves",
+        "pushes"
+      ],
+      "expectedScore": {
+        "path": "sokoban/2/scores/u1",
+        "data": {
+          "uid": "u1",
+          "level": "2",
+          "moves": 16,
+          "pushes": 3,
+          "solve": "AbCdEfGhIjKlMnOpQrSt",
+          "object": "sokoban/u1/2/AbCdEfGhIjKlMnOpQrSt-16-3.txt"
+        }
+      },
+      "expectedUploadMeta": {
+        "path": "sokoban/u1/2/AbCdEfGhIjKlMnOpQrSt-16-3.txt",
+        "textLength": 16,
+        "textMatchesInput": true,
+        "contentType": "text/plain",
+        "customMetadata": {
+          "level": "2",
+          "moves": "16",
+          "pushes": "3"
+        }
+      }
+    },
+    {
+      "name": "bundled_3",
+      "uid": "u1",
+      "level": "3",
+      "solve": "AbCdEfGhIjKlMnOpQrSt",
+      "moves": "ruuLLLulDrrrrddlUruLLLddllluurRDrdLuuurDD",
+      "topKeys": [
+        "score",
+        "upload"
+      ],
+      "scoreKeys": [
+        "path",
+        "data"
+      ],
+      "scoreDataKeys": [
+        "uid",
+        "level",
+        "moves",
+        "pushes",
+        "solve",
+        "object"
+      ],
+      "uploadKeys": [
+        "path",
+        "text",
+        "contentType",
+        "customMetadata"
+      ],
+      "metaKeys": [
+        "level",
+        "moves",
+        "pushes"
+      ],
+      "expectedScore": {
+        "path": "sokoban/3/scores/u1",
+        "data": {
+          "uid": "u1",
+          "level": "3",
+          "moves": 41,
+          "pushes": 13,
+          "solve": "AbCdEfGhIjKlMnOpQrSt",
+          "object": "sokoban/u1/3/AbCdEfGhIjKlMnOpQrSt-41-13.txt"
+        }
+      },
+      "expectedUploadMeta": {
+        "path": "sokoban/u1/3/AbCdEfGhIjKlMnOpQrSt-41-13.txt",
+        "textLength": 41,
+        "textMatchesInput": true,
+        "contentType": "text/plain",
+        "customMetadata": {
+          "level": "3",
+          "moves": "41",
+          "pushes": "13"
+        }
+      }
+    },
+    {
+      "name": "bundled_4",
+      "uid": "u1",
+      "level": "4",
+      "solve": "AbCdEfGhIjKlMnOpQrSt",
+      "moves": "ullDLdRuurrdLLrrddlUruL",
+      "topKeys": [
+        "score",
+        "upload"
+      ],
+      "scoreKeys": [
+        "path",
+        "data"
+      ],
+      "scoreDataKeys": [
+        "uid",
+        "level",
+        "moves",
+        "pushes",
+        "solve",
+        "object"
+      ],
+      "uploadKeys": [
+        "path",
+        "text",
+        "contentType",
+        "customMetadata"
+      ],
+      "metaKeys": [
+        "level",
+        "moves",
+        "pushes"
+      ],
+      "expectedScore": {
+        "path": "sokoban/4/scores/u1",
+        "data": {
+          "uid": "u1",
+          "level": "4",
+          "moves": 23,
+          "pushes": 7,
+          "solve": "AbCdEfGhIjKlMnOpQrSt",
+          "object": "sokoban/u1/4/AbCdEfGhIjKlMnOpQrSt-23-7.txt"
+        }
+      },
+      "expectedUploadMeta": {
+        "path": "sokoban/u1/4/AbCdEfGhIjKlMnOpQrSt-23-7.txt",
+        "textLength": 23,
+        "textMatchesInput": true,
+        "contentType": "text/plain",
+        "customMetadata": {
+          "level": "4",
+          "moves": "23",
+          "pushes": "7"
+        }
+      }
+    },
+    {
+      "name": "bundled_5",
+      "uid": "u1",
+      "level": "5",
+      "solve": "AbCdEfGhIjKlMnOpQrSt",
+      "moves": "LuRllDrdRdrruuLLdlUddlluR",
+      "topKeys": [
+        "score",
+        "upload"
+      ],
+      "scoreKeys": [
+        "path",
+        "data"
+      ],
+      "scoreDataKeys": [
+        "uid",
+        "level",
+        "moves",
+        "pushes",
+        "solve",
+        "object"
+      ],
+      "uploadKeys": [
+        "path",
+        "text",
+        "contentType",
+        "customMetadata"
+      ],
+      "metaKeys": [
+        "level",
+        "moves",
+        "pushes"
+      ],
+      "expectedScore": {
+        "path": "sokoban/5/scores/u1",
+        "data": {
+          "uid": "u1",
+          "level": "5",
+          "moves": 25,
+          "pushes": 8,
+          "solve": "AbCdEfGhIjKlMnOpQrSt",
+          "object": "sokoban/u1/5/AbCdEfGhIjKlMnOpQrSt-25-8.txt"
+        }
+      },
+      "expectedUploadMeta": {
+        "path": "sokoban/u1/5/AbCdEfGhIjKlMnOpQrSt-25-8.txt",
+        "textLength": 25,
+        "textMatchesInput": true,
+        "contentType": "text/plain",
+        "customMetadata": {
+          "level": "5",
+          "moves": "25",
+          "pushes": "8"
+        }
+      }
+    },
+    {
+      "name": "bundled_7",
+      "uid": "u1",
+      "level": "7",
+      "solve": "AbCdEfGhIjKlMnOpQrSt",
+      "moves": "lluuuurRdDlUldddrUdrrUruuL",
+      "topKeys": [
+        "score",
+        "upload"
+      ],
+      "scoreKeys": [
+        "path",
+        "data"
+      ],
+      "scoreDataKeys": [
+        "uid",
+        "level",
+        "moves",
+        "pushes",
+        "solve",
+        "object"
+      ],
+      "uploadKeys": [
+        "path",
+        "text",
+        "contentType",
+        "customMetadata"
+      ],
+      "metaKeys": [
+        "level",
+        "moves",
+        "pushes"
+      ],
+      "expectedScore": {
+        "path": "sokoban/7/scores/u1",
+        "data": {
+          "uid": "u1",
+          "level": "7",
+          "moves": 26,
+          "pushes": 6,
+          "solve": "AbCdEfGhIjKlMnOpQrSt",
+          "object": "sokoban/u1/7/AbCdEfGhIjKlMnOpQrSt-26-6.txt"
+        }
+      },
+      "expectedUploadMeta": {
+        "path": "sokoban/u1/7/AbCdEfGhIjKlMnOpQrSt-26-6.txt",
+        "textLength": 26,
+        "textMatchesInput": true,
+        "contentType": "text/plain",
+        "customMetadata": {
+          "level": "7",
+          "moves": "26",
+          "pushes": "6"
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "uid": "u1",
+      "level": "1",
+      "solve": "AbCdEfGhIjKlMnOpQrSt",
+      "moves": "",
+      "topKeys": [
+        "score",
+        "upload"
+      ],
+      "scoreKeys": [
+        "path",
+        "data"
+      ],
+      "scoreDataKeys": [
+        "uid",
+        "level",
+        "moves",
+        "pushes",
+        "solve",
+        "object"
+      ],
+      "uploadKeys": [
+        "path",
+        "text",
+        "contentType",
+        "customMetadata"
+      ],
+      "metaKeys": [
+        "level",
+        "moves",
+        "pushes"
+      ],
+      "expectedScore": {
+        "path": "sokoban/1/scores/u1",
+        "data": {
+          "uid": "u1",
+          "level": "1",
+          "moves": 0,
+          "pushes": 0,
+          "solve": "AbCdEfGhIjKlMnOpQrSt",
+          "object": "sokoban/u1/1/AbCdEfGhIjKlMnOpQrSt-0-0.txt"
+        }
+      },
+      "expectedUploadMeta": {
+        "path": "sokoban/u1/1/AbCdEfGhIjKlMnOpQrSt-0-0.txt",
+        "textLength": 0,
+        "textMatchesInput": true,
+        "contentType": "text/plain",
+        "customMetadata": {
+          "level": "1",
+          "moves": "0",
+          "pushes": "0"
+        }
+      }
+    },
+    {
+      "name": "len_2000",
+      "uid": "u2",
+      "level": "2",
+      "solve": "AbCdEfGhIjKlMnOpQrSt",
+      "moves": {
+        "unit": "ud",
+        "repeat": 992,
+        "suffix": "rddLruulDuullddR"
+      },
+      "topKeys": [
+        "score",
+        "upload"
+      ],
+      "scoreKeys": [
+        "path",
+        "data"
+      ],
+      "scoreDataKeys": [
+        "uid",
+        "level",
+        "moves",
+        "pushes",
+        "solve",
+        "object"
+      ],
+      "uploadKeys": [
+        "path",
+        "text",
+        "contentType",
+        "customMetadata"
+      ],
+      "metaKeys": [
+        "level",
+        "moves",
+        "pushes"
+      ],
+      "expectedScore": {
+        "path": "sokoban/2/scores/u2",
+        "data": {
+          "uid": "u2",
+          "level": "2",
+          "moves": 2000,
+          "pushes": 3,
+          "solve": "AbCdEfGhIjKlMnOpQrSt",
+          "object": "sokoban/u2/2/AbCdEfGhIjKlMnOpQrSt-2000-3.txt"
+        }
+      },
+      "expectedUploadMeta": {
+        "path": "sokoban/u2/2/AbCdEfGhIjKlMnOpQrSt-2000-3.txt",
+        "textLength": 2000,
+        "textMatchesInput": true,
+        "contentType": "text/plain",
+        "customMetadata": {
+          "level": "2",
+          "moves": "2000",
+          "pushes": "3"
+        }
+      }
+    },
+    {
+      "name": "len_5000",
+      "uid": "u3",
+      "level": "2",
+      "solve": "AbCdEfGhIjKlMnOpQrSt",
+      "moves": {
+        "unit": "lUrDx",
+        "repeat": 1000
+      },
+      "topKeys": [
+        "score",
+        "upload"
+      ],
+      "scoreKeys": [
+        "path",
+        "data"
+      ],
+      "scoreDataKeys": [
+        "uid",
+        "level",
+        "moves",
+        "pushes",
+        "solve",
+        "object"
+      ],
+      "uploadKeys": [
+        "path",
+        "text",
+        "contentType",
+        "customMetadata"
+      ],
+      "metaKeys": [
+        "level",
+        "moves",
+        "pushes"
+      ],
+      "expectedScore": {
+        "path": "sokoban/2/scores/u3",
+        "data": {
+          "uid": "u3",
+          "level": "2",
+          "moves": 5000,
+          "pushes": 2000,
+          "solve": "AbCdEfGhIjKlMnOpQrSt",
+          "object": "sokoban/u3/2/AbCdEfGhIjKlMnOpQrSt-5000-2000.txt"
+        }
+      },
+      "expectedUploadMeta": {
+        "path": "sokoban/u3/2/AbCdEfGhIjKlMnOpQrSt-5000-2000.txt",
+        "textLength": 5000,
+        "textMatchesInput": true,
+        "contentType": "text/plain",
+        "customMetadata": {
+          "level": "2",
+          "moves": "5000",
+          "pushes": "2000"
+        }
+      }
+    }
+  ],
+  "improvesCases": [
+    {
+      "name": "no_best",
+      "best": {
+        "__tag": "undefined"
+      },
+      "next": {
+        "moves": 50,
+        "pushes": 9
+      },
+      "expected": true
+    },
+    {
+      "name": "fewer_moves_more_pushes",
+      "best": {
+        "moves": 40,
+        "pushes": 9
+      },
+      "next": {
+        "moves": 39,
+        "pushes": 12
+      },
+      "expected": true
+    },
+    {
+      "name": "fewer_moves_fewer_pushes",
+      "best": {
+        "moves": 40,
+        "pushes": 9
+      },
+      "next": {
+        "moves": 33,
+        "pushes": 8
+      },
+      "expected": true
+    },
+    {
+      "name": "push_tiebreak_better",
+      "best": {
+        "moves": 40,
+        "pushes": 10
+      },
+      "next": {
+        "moves": 40,
+        "pushes": 9
+      },
+      "expected": true
+    },
+    {
+      "name": "push_tiebreak_worse",
+      "best": {
+        "moves": 40,
+        "pushes": 9
+      },
+      "next": {
+        "moves": 40,
+        "pushes": 10
+      },
+      "expected": false
+    },
+    {
+      "name": "equal",
+      "best": {
+        "moves": 40,
+        "pushes": 9
+      },
+      "next": {
+        "moves": 40,
+        "pushes": 9
+      },
+      "expected": false
+    },
+    {
+      "name": "more_moves_fewer_pushes",
+      "best": {
+        "moves": 20,
+        "pushes": 5
+      },
+      "next": {
+        "moves": 30,
+        "pushes": 4
+      },
+      "expected": false
+    },
+    {
+      "name": "scoredoc_date",
+      "best": {
+        "moves": 40,
+        "pushes": 9,
+        "createdAtKind": "date"
+      },
+      "next": {
+        "moves": 40,
+        "pushes": 8
+      },
+      "expected": true
+    },
+    {
+      "name": "scoredoc_timestamp",
+      "best": {
+        "moves": 40,
+        "pushes": 9,
+        "createdAtKind": "ts"
+      },
+      "next": {
+        "moves": 40,
+        "pushes": 8
+      },
+      "expected": true
+    },
+    {
+      "name": "scoredoc_null",
+      "best": {
+        "moves": 40,
+        "pushes": 9,
+        "createdAtKind": "null"
+      },
+      "next": {
+        "moves": 40,
+        "pushes": 9
+      },
+      "expected": false
+    },
+    {
+      "name": "nan_best_moves",
+      "best": {
+        "moves": {
+          "__tag": "NaN"
+        },
+        "pushes": 9
+      },
+      "next": {
+        "moves": 33,
+        "pushes": 8
+      },
+      "expected": false
+    },
+    {
+      "name": "nan_next_moves",
+      "best": {
+        "moves": 40,
+        "pushes": 9
+      },
+      "next": {
+        "moves": {
+          "__tag": "NaN"
+        },
+        "pushes": 8
+      },
+      "expected": false
+    },
+    {
+      "name": "nan_equal_moves_nan_pushes",
+      "best": {
+        "moves": 40,
+        "pushes": {
+          "__tag": "NaN"
+        }
+      },
+      "next": {
+        "moves": 40,
+        "pushes": 8
+      },
+      "expected": false
+    },
+    {
+      "name": "inf_best",
+      "best": {
+        "moves": {
+          "__tag": "Infinity"
+        },
+        "pushes": 9
+      },
+      "next": {
+        "moves": 40,
+        "pushes": 9
+      },
+      "expected": true
+    }
+  ],
+  "rankCases": [
+    {
+      "name": "empty",
+      "entries": [],
+      "expectedOrder": []
+    },
+    {
+      "name": "singleton",
+      "entries": [
+        {
+          "uid": "solo",
+          "moves": 33,
+          "pushes": 8,
+          "timeKind": "date",
+          "ms": 100,
+          "extra": "keep"
+        }
+      ],
+      "expectedOrder": [
+        "solo"
+      ]
+    },
+    {
+      "name": "mixed_times_and_ties",
+      "entries": [
+        {
+          "uid": "a",
+          "moves": 40,
+          "pushes": 9,
+          "timeKind": "date",
+          "ms": 1,
+          "extra": "e1"
+        },
+        {
+          "uid": "null1",
+          "moves": 33,
+          "pushes": 8,
+          "timeKind": "null",
+          "extra": "e2"
+        },
+        {
+          "uid": "b",
+          "moves": 33,
+          "pushes": 9,
+          "timeKind": "ts",
+          "ms": 5
+        },
+        {
+          "uid": "c",
+          "moves": 33,
+          "pushes": 8,
+          "timeKind": "date",
+          "ms": 9
+        },
+        {
+          "uid": "null2",
+          "moves": 33,
+          "pushes": 8,
+          "timeKind": "null",
+          "extra": "e3"
+        },
+        {
+          "uid": "d",
+          "moves": 33,
+          "pushes": 8,
+          "timeKind": "ts",
+          "ms": 2
+        },
+        {
+          "uid": "d_tie",
+          "moves": 33,
+          "pushes": 8,
+          "timeKind": "date",
+          "ms": 2
+        }
+      ],
+      "expectedOrder": [
+        "d",
+        "d_tie",
+        "c",
+        "null1",
+        "null2",
+        "b",
+        "a"
+      ]
+    },
+    {
+      "name": "nan_date_ties",
+      "entries": [
+        {
+          "uid": "x",
+          "moves": 33,
+          "pushes": 8,
+          "timeKind": "date",
+          "ms": 50
+        },
+        {
+          "uid": "nan1",
+          "moves": 33,
+          "pushes": 8,
+          "timeKind": "date_nan"
+        },
+        {
+          "uid": "y",
+          "moves": 33,
+          "pushes": 8,
+          "timeKind": "date",
+          "ms": 10
+        },
+        {
+          "uid": "nan2",
+          "moves": 33,
+          "pushes": 8,
+          "timeKind": "date_nan"
+        },
+        {
+          "uid": "n0",
+          "moves": 33,
+          "pushes": 8,
+          "timeKind": "null"
+        }
+      ],
+      "expectedOrder": [
+        "x",
+        "nan1",
+        "y",
+        "nan2",
+        "n0"
+      ]
+    },
+    {
+      "name": "nan_moves_pushes",
+      "entries": [
+        {
+          "uid": "m_ok",
+          "moves": 33,
+          "pushes": 8,
+          "timeKind": "date",
+          "ms": 10
+        },
+        {
+          "uid": "m_nan",
+          "moves": {
+            "__tag": "NaN"
+          },
+          "pushes": 7,
+          "timeKind": "date",
+          "ms": 5
+        },
+        {
+          "uid": "m_low",
+          "moves": 20,
+          "pushes": 9,
+          "timeKind": "date",
+          "ms": 20
+        }
+      ],
+      "expectedOrder": [
+        "m_nan",
+        "m_low",
+        "m_ok"
+      ]
+    }
+  ],
+  "verifyEntryCases": [
+    {
+      "name": "valid_bundled_1_with_meta",
+      "entry": {
+        "uid": "u1",
+        "level": "1",
+        "moves": 33,
+        "pushes": 8,
+        "solve": "AbCdEfGhIjKlMnOpQrSt",
+        "object": "sokoban/u1/1/AbCdEfGhIjKlMnOpQrSt-33-8.txt"
+      },
+      "text": "dlUrrrdLullddrUluRuulDrddrruLdlUU",
+      "metadataMode": "object",
+      "metadata": {
+        "level": "1",
+        "moves": "33",
+        "pushes": "8"
+      },
+      "keys": [
+        "ok"
+      ],
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "valid_bundled_1_no_meta",
+      "entry": {
+        "uid": "u1",
+        "level": "1",
+        "moves": 33,
+        "pushes": 8,
+        "solve": "AbCdEfGhIjKlMnOpQrSt",
+        "object": "sokoban/u1/1/AbCdEfGhIjKlMnOpQrSt-33-8.txt"
+      },
+      "text": "dlUrrrdLullddrUluRuulDrddrruLdlUU",
+      "metadataMode": "omitted",
+      "keys": [
+        "ok"
+      ],
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "valid_bundled_2_with_meta",
+      "entry": {
+        "uid": "u1",
+        "level": "2",
+        "moves": 16,
+        "pushes": 3,
+        "solve": "AbCdEfGhIjKlMnOpQrSt",
+        "object": "sokoban/u1/2/AbCdEfGhIjKlMnOpQrSt-16-3.txt"
+      },
+      "text": "rddLruulDuullddR",
+      "metadataMode": "object",
+      "metadata": {
+        "level": "2",
+        "moves": "16",
+        "pushes": "3"
+      },
+      "keys": [
+        "ok"
+      ],
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "valid_bundled_2_no_meta",
+      "entry": {
+        "uid": "u1",
+        "level": "2",
+        "moves": 16,
+        "pushes": 3,
+        "solve": "AbCdEfGhIjKlMnOpQrSt",
+        "object": "sokoban/u1/2/AbCdEfGhIjKlMnOpQrSt-16-3.txt"
+      },
+      "text": "rddLruulDuullddR",
+      "metadataMode": "omitted",
+      "keys": [
+        "ok"
+      ],
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "valid_bundled_3_with_meta",
+      "entry": {
+        "uid": "u1",
+        "level": "3",
+        "moves": 41,
+        "pushes": 13,
+        "solve": "AbCdEfGhIjKlMnOpQrSt",
+        "object": "sokoban/u1/3/AbCdEfGhIjKlMnOpQrSt-41-13.txt"
+      },
+      "text": "ruuLLLulDrrrrddlUruLLLddllluurRDrdLuuurDD",
+      "metadataMode": "object",
+      "metadata": {
+        "level": "3",
+        "moves": "41",
+        "pushes": "13"
+      },
+      "keys": [
+        "ok"
+      ],
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "valid_bundled_3_no_meta",
+      "entry": {
+        "uid": "u1",
+        "level": "3",
+        "moves": 41,
+        "pushes": 13,
+        "solve": "AbCdEfGhIjKlMnOpQrSt",
+        "object": "sokoban/u1/3/AbCdEfGhIjKlMnOpQrSt-41-13.txt"
+      },
+      "text": "ruuLLLulDrrrrddlUruLLLddllluurRDrdLuuurDD",
+      "metadataMode": "omitted",
+      "keys": [
+        "ok"
+      ],
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "valid_bundled_4_with_meta",
+      "entry": {
+        "uid": "u1",
+        "level": "4",
+        "moves": 23,
+        "pushes": 7,
+        "solve": "AbCdEfGhIjKlMnOpQrSt",
+        "object": "sokoban/u1/4/AbCdEfGhIjKlMnOpQrSt-23-7.txt"
+      },
+      "text": "ullDLdRuurrdLLrrddlUruL",
+      "metadataMode": "object",
+      "metadata": {
+        "level": "4",
+        "moves": "23",
+        "pushes": "7"
+      },
+      "keys": [
+        "ok"
+      ],
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "valid_bundled_4_no_meta",
+      "entry": {
+        "uid": "u1",
+        "level": "4",
+        "moves": 23,
+        "pushes": 7,
+        "solve": "AbCdEfGhIjKlMnOpQrSt",
+        "object": "sokoban/u1/4/AbCdEfGhIjKlMnOpQrSt-23-7.txt"
+      },
+      "text": "ullDLdRuurrdLLrrddlUruL",
+      "metadataMode": "omitted",
+      "keys": [
+        "ok"
+      ],
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "valid_bundled_5_with_meta",
+      "entry": {
+        "uid": "u1",
+        "level": "5",
+        "moves": 25,
+        "pushes": 8,
+        "solve": "AbCdEfGhIjKlMnOpQrSt",
+        "object": "sokoban/u1/5/AbCdEfGhIjKlMnOpQrSt-25-8.txt"
+      },
+      "text": "LuRllDrdRdrruuLLdlUddlluR",
+      "metadataMode": "object",
+      "metadata": {
+        "level": "5",
+        "moves": "25",
+        "pushes": "8"
+      },
+      "keys": [
+        "ok"
+      ],
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "valid_bundled_5_no_meta",
+      "entry": {
+        "uid": "u1",
+        "level": "5",
+        "moves": 25,
+        "pushes": 8,
+        "solve": "AbCdEfGhIjKlMnOpQrSt",
+        "object": "sokoban/u1/5/AbCdEfGhIjKlMnOpQrSt-25-8.txt"
+      },
+      "text": "LuRllDrdRdrruuLLdlUddlluR",
+      "metadataMode": "omitted",
+      "keys": [
+        "ok"
+      ],
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "valid_bundled_7_with_meta",
+      "entry": {
+        "uid": "u1",
+        "level": "7",
+        "moves": 26,
+        "pushes": 6,
+        "solve": "AbCdEfGhIjKlMnOpQrSt",
+        "object": "sokoban/u1/7/AbCdEfGhIjKlMnOpQrSt-26-6.txt"
+      },
+      "text": "lluuuurRdDlUldddrUdrrUruuL",
+      "metadataMode": "object",
+      "metadata": {
+        "level": "7",
+        "moves": "26",
+        "pushes": "6"
+      },
+      "keys": [
+        "ok"
+      ],
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "valid_bundled_7_no_meta",
+      "entry": {
+        "uid": "u1",
+        "level": "7",
+        "moves": 26,
+        "pushes": 6,
+        "solve": "AbCdEfGhIjKlMnOpQrSt",
+        "object": "sokoban/u1/7/AbCdEfGhIjKlMnOpQrSt-26-6.txt"
+      },
+      "text": "lluuuurRdDlUldddrUdrrUruuL",
+      "metadataMode": "omitted",
+      "keys": [
+        "ok"
+      ],
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "valid_2000",
+      "entry": {
+        "uid": "u1",
+        "level": "2",
+        "moves": 2000,
+        "pushes": 3,
+        "solve": "AbCdEfGhIjKlMnOpQrSt",
+        "object": "sokoban/u1/2/AbCdEfGhIjKlMnOpQrSt-2000-3.txt"
+      },
+      "text": {
+        "unit": "ud",
+        "repeat": 992,
+        "suffix": "rddLruulDuullddR"
+      },
+      "metadataMode": "object",
+      "metadata": {
+        "level": "2",
+        "moves": "2000",
+        "pushes": "3"
+      },
+      "keys": [
+        "ok"
+      ],
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "valid_4098",
+      "entry": {
+        "uid": "u1",
+        "level": "2",
+        "moves": 4098,
+        "pushes": 3,
+        "solve": "AbCdEfGhIjKlMnOpQrSt",
+        "object": "sokoban/u1/2/AbCdEfGhIjKlMnOpQrSt-4098-3.txt"
+      },
+      "text": {
+        "unit": "ud",
+        "repeat": 2041,
+        "suffix": "rddLruulDuullddR"
+      },
+      "metadataMode": "object",
+      "metadata": {
+        "level": "2",
+        "moves": "4098",
+        "pushes": "3"
+      },
+      "keys": [
+        "ok"
+      ],
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "valid_scoredoc_date",
+      "entry": {
+        "uid": "u1",
+        "level": "1",
+        "moves": 33,
+        "pushes": 8,
+        "solve": "AbCdEfGhIjKlMnOpQrSt",
+        "object": "sokoban/u1/1/AbCdEfGhIjKlMnOpQrSt-33-8.txt"
+      },
+      "entryCreatedAt": "date",
+      "text": "dlUrrrdLullddrUluRuulDrddrruLdlUU",
+      "metadataMode": "object",
+      "metadata": {
+        "level": "1",
+        "moves": "33",
+        "pushes": "8"
+      },
+      "keys": [
+        "ok"
+      ],
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "valid_scoredoc_ts",
+      "entry": {
+        "uid": "u1",
+        "level": "1",
+        "moves": 33,
+        "pushes": 8,
+        "solve": "AbCdEfGhIjKlMnOpQrSt",
+        "object": "sokoban/u1/1/AbCdEfGhIjKlMnOpQrSt-33-8.txt"
+      },
+      "entryCreatedAt": "ts",
+      "text": "dlUrrrdLullddrUluRuulDrddrruLdlUU",
+      "metadataMode": "object",
+      "metadata": {
+        "level": "1",
+        "moves": "33",
+        "pushes": "8"
+      },
+      "keys": [
+        "ok"
+      ],
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "valid_scoredoc_null",
+      "entry": {
+        "uid": "u1",
+        "level": "1",
+        "moves": 33,
+        "pushes": 8,
+        "solve": "AbCdEfGhIjKlMnOpQrSt",
+        "object": "sokoban/u1/1/AbCdEfGhIjKlMnOpQrSt-33-8.txt"
+      },
+      "entryCreatedAt": "null",
+      "text": "dlUrrrdLullddrUluRuulDrddrruLdlUU",
+      "metadataMode": "object",
+      "metadata": {
+        "level": "1",
+        "moves": "33",
+        "pushes": "8"
+      },
+      "keys": [
+        "ok"
+      ],
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "err_missing_level_6",
+      "entry": {
+        "uid": "u1",
+        "level": "6",
+        "moves": 33,
+        "pushes": 8,
+        "solve": "AbCdEfGhIjKlMnOpQrSt",
+        "object": "sokoban/u1/1/AbCdEfGhIjKlMnOpQrSt-33-8.txt"
+      },
+      "text": "dlUrrrdLullddrUluRuulDrddrruLdlUU",
+      "metadataMode": "object",
+      "metadata": {
+        "level": "1",
+        "moves": "33",
+        "pushes": "8"
+      },
+      "keys": [
+        "ok",
+        "reason"
+      ],
+      "expected": {
+        "ok": false,
+        "reason": "level 6 does not exist"
+      }
+    },
+    {
+      "name": "err_missing_level_99",
+      "entry": {
+        "uid": "u1",
+        "level": "99",
+        "moves": 33,
+        "pushes": 8,
+        "solve": "AbCdEfGhIjKlMnOpQrSt",
+        "object": "sokoban/u1/1/AbCdEfGhIjKlMnOpQrSt-33-8.txt"
+      },
+      "text": null,
+      "metadataMode": "omitted",
+      "keys": [
+        "ok",
+        "reason"
+      ],
+      "expected": {
+        "ok": false,
+        "reason": "level 99 does not exist"
+      }
+    },
+    {
+      "name": "err_null_text",
+      "entry": {
+        "uid": "u1",
+        "level": "1",
+        "moves": 33,
+        "pushes": 8,
+        "solve": "AbCdEfGhIjKlMnOpQrSt",
+        "object": "sokoban/u1/1/AbCdEfGhIjKlMnOpQrSt-33-8.txt"
+      },
+      "text": null,
+      "metadataMode": "object",
+      "metadata": {
+        "level": "1",
+        "moves": "33",
+        "pushes": "8"
+      },
+      "keys": [
+        "ok",
+        "reason"
+      ],
+      "expected": {
+        "ok": false,
+        "reason": "no move list"
+      }
+    },
+    {
+      "name": "err_bad_replay_wall",
+      "entry": {
+        "uid": "u1",
+        "level": "1",
+        "moves": 33,
+        "pushes": 8,
+        "solve": "AbCdEfGhIjKlMnOpQrSt",
+        "object": "sokoban/u1/1/AbCdEfGhIjKlMnOpQrSt-33-8.txt"
+      },
+      "text": "udlUrrrdLullddrUluRuulDrddrruLdlUU",
+      "metadataMode": "object",
+      "metadata": {
+        "level": "1",
+        "moves": "33",
+        "pushes": "8"
+      },
+      "keys": [
+        "ok",
+        "reason"
+      ],
+      "expected": {
+        "ok": false,
+        "reason": "move 3 walks into a wall or a blocked box"
+      }
+    },
+    {
+      "name": "err_bad_replay_invalid_char",
+      "entry": {
+        "uid": "u1",
+        "level": "1",
+        "moves": 33,
+        "pushes": 8,
+        "solve": "AbCdEfGhIjKlMnOpQrSt",
+        "object": "sokoban/u1/1/AbCdEfGhIjKlMnOpQrSt-33-8.txt"
+      },
+      "text": "x",
+      "metadataMode": "omitted",
+      "keys": [
+        "ok",
+        "reason"
+      ],
+      "expected": {
+        "ok": false,
+        "reason": "move 1 is not a LURD letter"
+      }
+    },
+    {
+      "name": "err_bad_replay_2001_post_win",
+      "entry": {
+        "uid": "u1",
+        "level": "2",
+        "moves": 2000,
+        "pushes": 3,
+        "solve": "AbCdEfGhIjKlMnOpQrSt",
+        "object": "sokoban/u1/2/AbCdEfGhIjKlMnOpQrSt-2000-3.txt"
+      },
+      "text": {
+        "unit": "ud",
+        "repeat": 992,
+        "suffix": "rddLruulDuullddRl"
+      },
+      "metadataMode": "object",
+      "metadata": {
+        "level": "2",
+        "moves": "2000",
+        "pushes": "3"
+      },
+      "keys": [
+        "ok",
+        "reason"
+      ],
+      "expected": {
+        "ok": false,
+        "reason": "move 2001 comes after the level is solved"
+      }
+    },
+    {
+      "name": "err_wrong_moves",
+      "entry": {
+        "uid": "u1",
+        "level": "1",
+        "moves": 34,
+        "pushes": 8,
+        "solve": "AbCdEfGhIjKlMnOpQrSt",
+        "object": "sokoban/u1/1/AbCdEfGhIjKlMnOpQrSt-33-8.txt"
+      },
+      "text": "dlUrrrdLullddrUluRuulDrddrruLdlUU",
+      "metadataMode": "object",
+      "metadata": {
+        "level": "1",
+        "moves": "33",
+        "pushes": "8"
+      },
+      "keys": [
+        "ok",
+        "reason"
+      ],
+      "expected": {
+        "ok": false,
+        "reason": "claims 34 moves, the list has 33"
+      }
+    },
+    {
+      "name": "err_wrong_pushes",
+      "entry": {
+        "uid": "u1",
+        "level": "1",
+        "moves": 33,
+        "pushes": 9,
+        "solve": "AbCdEfGhIjKlMnOpQrSt",
+        "object": "sokoban/u1/1/AbCdEfGhIjKlMnOpQrSt-33-8.txt"
+      },
+      "text": "dlUrrrdLullddrUluRuulDrddrruLdlUU",
+      "metadataMode": "object",
+      "metadata": {
+        "level": "1",
+        "moves": "33",
+        "pushes": "8"
+      },
+      "keys": [
+        "ok",
+        "reason"
+      ],
+      "expected": {
+        "ok": false,
+        "reason": "claims 9 pushes, the list has 8"
+      }
+    },
+    {
+      "name": "err_wrong_object",
+      "entry": {
+        "uid": "u1",
+        "level": "1",
+        "moves": 33,
+        "pushes": 8,
+        "solve": "AbCdEfGhIjKlMnOpQrSt",
+        "object": "sokoban/u2/1/AbCdEfGhIjKlMnOpQrSt-33-8.txt"
+      },
+      "text": "dlUrrrdLullddrUluRuulDrddrruLdlUU",
+      "metadataMode": "object",
+      "metadata": {
+        "level": "1",
+        "moves": "33",
+        "pushes": "8"
+      },
+      "keys": [
+        "ok",
+        "reason"
+      ],
+      "expected": {
+        "ok": false,
+        "reason": "names an object that is not its own"
+      }
+    },
+    {
+      "name": "err_meta_level",
+      "entry": {
+        "uid": "u1",
+        "level": "1",
+        "moves": 33,
+        "pushes": 8,
+        "solve": "AbCdEfGhIjKlMnOpQrSt",
+        "object": "sokoban/u1/1/AbCdEfGhIjKlMnOpQrSt-33-8.txt"
+      },
+      "text": "dlUrrrdLullddrUluRuulDrddrruLdlUU",
+      "metadataMode": "object",
+      "metadata": {
+        "level": "2",
+        "moves": "33",
+        "pushes": "8"
+      },
+      "keys": [
+        "ok",
+        "reason"
+      ],
+      "expected": {
+        "ok": false,
+        "reason": "object metadata does not match the claim"
+      }
+    },
+    {
+      "name": "err_meta_moves",
+      "entry": {
+        "uid": "u1",
+        "level": "1",
+        "moves": 33,
+        "pushes": 8,
+        "solve": "AbCdEfGhIjKlMnOpQrSt",
+        "object": "sokoban/u1/1/AbCdEfGhIjKlMnOpQrSt-33-8.txt"
+      },
+      "text": "dlUrrrdLullddrUluRuulDrddrruLdlUU",
+      "metadataMode": "object",
+      "metadata": {
+        "level": "1",
+        "moves": "34",
+        "pushes": "8"
+      },
+      "keys": [
+        "ok",
+        "reason"
+      ],
+      "expected": {
+        "ok": false,
+        "reason": "object metadata does not match the claim"
+      }
+    },
+    {
+      "name": "err_meta_pushes",
+      "entry": {
+        "uid": "u1",
+        "level": "1",
+        "moves": 33,
+        "pushes": 8,
+        "solve": "AbCdEfGhIjKlMnOpQrSt",
+        "object": "sokoban/u1/1/AbCdEfGhIjKlMnOpQrSt-33-8.txt"
+      },
+      "text": "dlUrrrdLullddrUluRuulDrddrruLdlUU",
+      "metadataMode": "object",
+      "metadata": {
+        "level": "1",
+        "moves": "33",
+        "pushes": "7"
+      },
+      "keys": [
+        "ok",
+        "reason"
+      ],
+      "expected": {
+        "ok": false,
+        "reason": "object metadata does not match the claim"
+      }
+    },
+    {
+      "name": "err_meta_empty",
+      "entry": {
+        "uid": "u1",
+        "level": "1",
+        "moves": 33,
+        "pushes": 8,
+        "solve": "AbCdEfGhIjKlMnOpQrSt",
+        "object": "sokoban/u1/1/AbCdEfGhIjKlMnOpQrSt-33-8.txt"
+      },
+      "text": "dlUrrrdLullddrUluRuulDrddrruLdlUU",
+      "metadataMode": "object",
+      "metadata": {},
+      "keys": [
+        "ok",
+        "reason"
+      ],
+      "expected": {
+        "ok": false,
+        "reason": "object metadata does not match the claim"
+      }
+    },
+    {
+      "name": "valid_meta_extra_key",
+      "entry": {
+        "uid": "u1",
+        "level": "1",
+        "moves": 33,
+        "pushes": 8,
+        "solve": "AbCdEfGhIjKlMnOpQrSt",
+        "object": "sokoban/u1/1/AbCdEfGhIjKlMnOpQrSt-33-8.txt"
+      },
+      "text": "dlUrrrdLullddrUluRuulDrddrruLdlUU",
+      "metadataMode": "object",
+      "metadata": {
+        "level": "1",
+        "moves": "33",
+        "pushes": "8",
+        "extra": "ignored"
+      },
+      "keys": [
+        "ok"
+      ],
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "err_meta_undef_prop",
+      "entry": {
+        "uid": "u1",
+        "level": "1",
+        "moves": 33,
+        "pushes": 8,
+        "solve": "AbCdEfGhIjKlMnOpQrSt",
+        "object": "sokoban/u1/1/AbCdEfGhIjKlMnOpQrSt-33-8.txt"
+      },
+      "text": "dlUrrrdLullddrUluRuulDrddrruLdlUU",
+      "metadataMode": "undef_prop",
+      "metadata": {
+        "level": "1",
+        "moves": "33"
+      },
+      "keys": [
+        "ok",
+        "reason"
+      ],
+      "expected": {
+        "ok": false,
+        "reason": "object metadata does not match the claim"
+      }
+    },
+    {
+      "name": "valid_meta_constructor_key",
+      "entry": {
+        "uid": "u1",
+        "level": "1",
+        "moves": 33,
+        "pushes": 8,
+        "solve": "AbCdEfGhIjKlMnOpQrSt",
+        "object": "sokoban/u1/1/AbCdEfGhIjKlMnOpQrSt-33-8.txt"
+      },
+      "text": "dlUrrrdLullddrUluRuulDrddrruLdlUU",
+      "metadataMode": "constructor_key",
+      "metadata": {
+        "level": "1",
+        "moves": "33",
+        "pushes": "8"
+      },
+      "keys": [
+        "ok"
+      ],
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "prec_moves_over_pushes_object_meta",
+      "entry": {
+        "uid": "u1",
+        "level": "1",
+        "moves": 99,
+        "pushes": 99,
+        "solve": "AbCdEfGhIjKlMnOpQrSt",
+        "object": "bad"
+      },
+      "text": "dlUrrrdLullddrUluRuulDrddrruLdlUU",
+      "metadataMode": "object",
+      "metadata": {},
+      "keys": [
+        "ok",
+        "reason"
+      ],
+      "expected": {
+        "ok": false,
+        "reason": "claims 99 moves, the list has 33"
+      }
+    },
+    {
+      "name": "prec_pushes_over_object_meta",
+      "entry": {
+        "uid": "u1",
+        "level": "1",
+        "moves": 33,
+        "pushes": 99,
+        "solve": "AbCdEfGhIjKlMnOpQrSt",
+        "object": "bad"
+      },
+      "text": "dlUrrrdLullddrUluRuulDrddrruLdlUU",
+      "metadataMode": "object",
+      "metadata": {},
+      "keys": [
+        "ok",
+        "reason"
+      ],
+      "expected": {
+        "ok": false,
+        "reason": "claims 99 pushes, the list has 8"
+      }
+    },
+    {
+      "name": "prec_object_over_meta",
+      "entry": {
+        "uid": "u1",
+        "level": "1",
+        "moves": 33,
+        "pushes": 8,
+        "solve": "AbCdEfGhIjKlMnOpQrSt",
+        "object": "bad"
+      },
+      "text": "dlUrrrdLullddrUluRuulDrddrruLdlUU",
+      "metadataMode": "object",
+      "metadata": {},
+      "keys": [
+        "ok",
+        "reason"
+      ],
+      "expected": {
+        "ok": false,
+        "reason": "names an object that is not its own"
+      }
+    },
+    {
+      "name": "prec_null_text_over_bad_counts",
+      "entry": {
+        "uid": "u1",
+        "level": "1",
+        "moves": 99,
+        "pushes": 99,
+        "solve": "AbCdEfGhIjKlMnOpQrSt",
+        "object": "bad"
+      },
+      "text": null,
+      "metadataMode": "object",
+      "metadata": {},
+      "keys": [
+        "ok",
+        "reason"
+      ],
+      "expected": {
+        "ok": false,
+        "reason": "no move list"
+      }
+    }
+  ]
+}

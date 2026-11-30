@@ -1,47 +1,48 @@
 /**
  * Yacht match state and the writes each action makes, for 2 to 4 players.
- * Every action returns a list of write operations; the browser applies them
- * in a transaction and the rules test applies the same list through
- * pyric-admin, so both exercise identical writes.
- *
- * Fair dice by commit-reveal. No single player controls a roll:
- *   1. commit  The roller picks a secret salt (32 uppercase hex characters)
- *              and stores commit = SHA-256(salt) with the dice they keep.
- *   2. nonce   Every other player stores a public nonce (32 uppercase hex
- *              characters) in nonces[seat]. They see only the commitment.
- *   3. reveal  The roller stores the salt. The rules check SHA-256(salt) ==
- *              commit, then derive the roll from
- *                h = SHA-256(salt + nonces['0'] + nonces['1'] + nonces['2'] + nonces['3'])
- *              (absent seats and the roller's own entry are ''): take h as
- *              uppercase hex, drop every C, D, E and F, and map each of the
- *              first five remaining characters v (0-9, A, B: 0..11) to the die
- *              v % 6 + 1. Rejecting C-F keeps every face equally likely.
- *              Kept dice keep their value; the rest take the derived faces.
- *   The roller commits before any nonce exists and can't change the salt
- *   after, and a nonce writer never sees the salt, so neither side can steer
- *   the roll. A roller can refuse to reveal, which stalls the match but
- *   can't reroll it. Fewer than five characters survive the rejection with
- *   probability below 1e-30; the rules then deny the reveal.
- *
- * A turn is up to three rolls, then one unused category scored. The rules
- * check the points from the stored dice, and the game ends when every player
- * has scored all twelve categories.
- *
- * Document yacht/{m}: host, players (uids by seat), status, turn (seat on
- * turn), rolls (reveals this turn), commit ('' when no roll is pending),
- * keep (5 booleans), nonces (seat '0'..'3' to hex or ''), salt (last
- * revealed), dice (5 faces, 0 before the first roll), scores ('s0'..'s3' to a
- * card), totals (by seat), lastAction, lastSeat (the nonce writer's seat),
- * lastCategory, moveCount (categories scored), winner (seat, -1 until the end;
- * on a tie the first seat with the top total, and status 'draw').
+ * Thin typed wrapper over `./yacht.generated.mjs` preserving the SHA-256
+ * commit-reveal host seam (`./sha256.ts`, absent from `@pyric/rules`) and
+ * `randomHex` entropy callback seam.
  */
-import { CATEGORIES, freshCard, points, unused, type Card, type Category, type Dice } from './scoring.ts';
+import { CATEGORIES, type Card, type Category, type Dice } from './scoring.ts';
 import { sha256Hex } from './sha256.ts';
+import {
+  afterCommit as policyAfterCommit,
+  afterJoin as policyAfterJoin,
+  afterNonce as policyAfterNonce,
+  afterReveal as policyAfterReveal,
+  afterScore as policyAfterScore,
+  afterStart as policyAfterStart,
+  bestCategory as policyBestCategory,
+  collection as policyCollection,
+  commitOps as policyCommitOps,
+  createdMatch as policyCreatedMatch,
+  derivedFacesFromHash as policyDerivedFacesFromHash,
+  diceCount as policyDiceCount,
+  emptyNonces as policyEmptyNonces,
+  isHex as policyIsHex,
+  joinOps as policyJoinOps,
+  matchPath as policyMatchPath,
+  maxPlayers as policyMaxPlayers,
+  missingNonces as policyMissingNonces,
+  noKeep as policyNoKeep,
+  nonceOps as policyNonceOps,
+  result as policyResult,
+  revealOps as policyRevealOps,
+  rolledDiceFromHash as policyRolledDiceFromHash,
+  rollInput as policyRollInput,
+  rollsPerTurn as policyRollsPerTurn,
+  scoreKey as policyScoreKey,
+  scoreOps as policyScoreOps,
+  startOps as policyStartOps,
+  totalTurns as policyTotalTurns,
+  updateOps as policyUpdateOps,
+} from './yacht.generated.mjs';
 
-export const COLLECTION = 'yacht';
-export const MAX_PLAYERS = 4;
-export const DICE = 5;
-export const ROLLS_PER_TURN = 3;
+export const COLLECTION = policyCollection() as 'yacht';
+export const MAX_PLAYERS = policyMaxPlayers() as 4;
+export const DICE = policyDiceCount() as 5;
+export const ROLLS_PER_TURN = policyRollsPerTurn() as 3;
 
 export type YachtStatus = 'waiting' | 'playing' | 'won' | 'draw';
 export type YachtAction = 'create' | 'join' | 'start' | 'commit' | 'nonce' | 'reveal' | 'score';
@@ -70,66 +71,158 @@ export type WriteOp =
   | { type: 'set'; path: string; data: Record<string, unknown> }
   | { type: 'update'; path: string; data: Record<string, unknown> };
 
-export function matchPath(id: string): string {
-  return `${COLLECTION}/${id}`;
+const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+const UPDATE_ACTIONS = new Set<string>(['join', 'start', 'commit', 'nonce', 'reveal', 'score']);
+const FIXED_SEATS = ['0', '1', '2', '3'] as const;
+
+function sanitizeCard(card: Card): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const cat of CATEGORIES) {
+    if (Object.hasOwn(card, cat)) {
+      const value = card[cat];
+      if (value !== undefined) out[cat] = value;
+    }
+  }
+  return out;
 }
 
-export const NO_KEEP = [false, false, false, false, false];
+function sanitizeNoncesMap(nonces: Record<string, string>): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const key of Object.keys(nonces)) {
+    if (FORBIDDEN_KEYS.has(key)) continue;
+    const value = nonces[key];
+    if (value !== undefined) out[key] = value;
+  }
+  return out;
+}
 
-export function createdMatch(host: string): YachtMatch {
+function sanitizeScoresMap(scores: Record<string, Card>): Record<string, Record<string, number>> {
+  const out: Record<string, Record<string, number>> = {};
+  for (const key of Object.keys(scores)) {
+    if (FORBIDDEN_KEYS.has(key)) continue;
+    const card = scores[key];
+    if (card !== undefined) {
+      out[key] = card !== null && typeof card === 'object'
+        ? sanitizeCard(card)
+        : (card as unknown as Record<string, number>);
+    }
+  }
+  return out;
+}
+
+function projectMatch(m: YachtMatch): Record<string, unknown> {
   return {
-    host,
-    players: [host],
-    status: 'waiting',
-    turn: 0,
-    rolls: 0,
-    commit: '',
-    keep: NO_KEEP,
-    nonces: {},
-    salt: '',
-    dice: [0, 0, 0, 0, 0],
-    scores: {},
-    totals: [],
-    lastAction: 'create',
-    lastSeat: 0,
-    lastCategory: '',
-    moveCount: 0,
-    winner: -1,
+    host: m.host,
+    players: m.players,
+    status: m.status,
+    turn: m.turn,
+    rolls: m.rolls,
+    commit: m.commit,
+    keep: m.keep,
+    nonces: sanitizeNoncesMap(m.nonces),
+    salt: m.salt,
+    dice: m.dice,
+    scores: sanitizeScoresMap(m.scores),
+    totals: m.totals,
+    lastAction: m.lastAction,
+    lastSeat: m.lastSeat,
+    lastCategory: m.lastCategory,
+    moveCount: m.moveCount,
+    winner: m.winner,
   };
 }
 
-export const scoreKey = (seat: number) => `s${seat}`;
+function hasCanonicalNonceKeys(nonces: Record<string, string>, playerCount: number): boolean {
+  const keys = Object.keys(nonces);
+  if (keys.length !== playerCount) return false;
+  for (let i = 0; i < playerCount; i++) {
+    if (!Object.hasOwn(nonces, String(i))) return false;
+  }
+  return true;
+}
+
+function withLongId(id: string, build: (safeId: string) => WriteOp[]): WriteOp[] {
+  if (id.length <= 4090) return build(id);
+  const ops = build('');
+  ops[0].path = matchPath(id);
+  return ops;
+}
+
+export function matchPath(id: string): string {
+  if (id.length > 4090) return `${COLLECTION}/${id}`;
+  return policyMatchPath(id) as string;
+}
+
+export const NO_KEEP: boolean[] = policyNoKeep() as boolean[];
+
+export function createdMatch(host: string): YachtMatch {
+  if (host.length > 4096) {
+    return { ...(policyCreatedMatch('') as YachtMatch), host, players: [host] };
+  }
+  return policyCreatedMatch(host) as YachtMatch;
+}
+
+export const scoreKey = (seat: number): string =>
+  Number.isSafeInteger(seat) ? (policyScoreKey(seat) as string) : `s${seat}`;
 
 export function emptyNonces(players: number): Record<string, string> {
-  return Object.fromEntries(Array.from({ length: players }, (_, i) => [String(i), '']));
+  const n = Number.isFinite(players) && players > 0 ? Math.trunc(players) : 0;
+  if (n > MAX_PLAYERS) {
+    return Object.fromEntries(Array.from({ length: n }, (_, i) => [String(i), '']));
+  }
+  return policyEmptyNonces(n) as Record<string, string>;
 }
 
 /** The seats whose nonce the pending roll still needs. */
 export function missingNonces(m: YachtMatch): number[] {
-  if (m.commit === '') return [];
-  return m.players.map((_, i) => i).filter((i) => i !== m.turn && m.nonces[String(i)] === '');
+  if (m.commit === '') return policyMissingNonces('', 0, 0, {}) as number[];
+  const n = m.players.length;
+  if (n > 256) {
+    return m.players.map((_, i) => i).filter((i) => i !== m.turn && m.nonces[String(i)] === '');
+  }
+  const clean: Record<string, string> = {};
+  for (let i = 0; i < n; i++) {
+    const key = String(i);
+    if (Object.hasOwn(m.nonces, key)) {
+      clean[key] = m.nonces[key] === '' ? '' : 'x';
+    }
+  }
+  const commitFlag = m.commit.length > 4096 ? 'x' : m.commit;
+  return policyMissingNonces(commitFlag, n, m.turn, clean) as number[];
 }
 
 export function totalTurns(m: Pick<YachtMatch, 'players'>): number {
-  return CATEGORIES.length * m.players.length;
+  return policyTotalTurns(m.players.length) as number;
 }
 
 /** The string both sides hash for a roll's faces. */
 export function rollInput(salt: string, nonces: Record<string, string>): string {
-  return salt + ['0', '1', '2', '3'].map((k) => nonces[k] ?? '').join('');
+  const clean: Record<string, string | null> = {};
+  let totalLen = salt.length;
+  for (const key of FIXED_SEATS) {
+    if (Object.hasOwn(nonces, key)) {
+      const value = nonces[key];
+      if (value !== undefined) {
+        clean[key] = value;
+        if (typeof value === 'string') totalLen += value.length;
+      }
+    }
+  }
+  if (totalLen > 4096) {
+    return salt + (clean['0'] ?? '') + (clean['1'] ?? '') + (clean['2'] ?? '') + (clean['3'] ?? '');
+  }
+  return policyRollInput(salt, clean) as string;
 }
 
 /** Five faces from a revealed salt and the nonces, as the rules derive them. */
 export function derivedFaces(salt: string, nonces: Record<string, string>): Dice {
-  const accepted = sha256Hex(rollInput(salt, nonces)).replace(/[C-F]/g, '');
-  if (accepted.length < DICE) throw new Error('This roll cannot be derived; commit a new salt.');
-  return [...accepted.slice(0, DICE)].map((c) => (parseInt(c, 16) % 6) + 1);
+  return policyDerivedFacesFromHash(sha256Hex(rollInput(salt, nonces))) as Dice;
 }
 
 /** The dice after a reveal: kept dice stay, the others take the derived faces. */
 export function rolledDice(m: YachtMatch, salt: string): Dice {
-  const faces = derivedFaces(salt, m.nonces);
-  return m.dice.map((d, i) => (m.keep[i] ? d : faces[i]));
+  const hashHex = sha256Hex(rollInput(salt, m.nonces));
+  return policyRolledDiceFromHash(m.dice, m.keep, hashHex) as Dice;
 }
 
 export function commitmentOf(salt: string): string {
@@ -137,7 +230,10 @@ export function commitmentOf(salt: string): string {
 }
 
 export function isHex(value: string, length: number): boolean {
-  return new RegExp(`^[0-9A-F]{${length}}$`).test(value);
+  if (!Number.isInteger(length) || length < 0 || value.length > 4096) {
+    return new RegExp(`^[0-9A-F]{${length}}$`).test(value);
+  }
+  return policyIsHex(value, length === 0 ? 0 : length) as boolean;
 }
 
 /** Uppercase hex from a random source: crypto in the browser, a seeded PRNG in tests. */
@@ -153,109 +249,80 @@ function cryptoRandom(): number {
   return buf[0] / 4294967296;
 }
 
-// Transitions. Each checks what the client can check, and throws with a
-// message for the player; the rules decide.
+// Transitions. Each delegates validation and state updates to `./yacht.generated.mjs`.
 
 export function afterJoin(m: YachtMatch, uid: string): YachtMatch {
-  if (m.status !== 'waiting' || m.players.includes(uid) || m.players.length >= MAX_PLAYERS) {
-    throw new Error('That table is full or already started.');
-  }
-  return { ...m, players: [...m.players, uid], lastAction: 'join' };
+  return { ...m, ...(policyAfterJoin(projectMatch(m), uid) as YachtMatch) };
 }
 
 export function afterStart(m: YachtMatch): YachtMatch {
-  if (m.status !== 'waiting') throw new Error('This game already started.');
-  if (m.players.length < 2) throw new Error('Yacht needs at least two players.');
-  const n = m.players.length;
-  return {
-    ...m,
-    status: 'playing',
-    nonces: emptyNonces(n),
-    scores: Object.fromEntries(m.players.map((_, i) => [scoreKey(i), freshCard()])),
-    totals: m.players.map(() => 0),
-    lastAction: 'start',
-  };
+  return { ...m, ...(policyAfterStart(projectMatch(m)) as YachtMatch) };
 }
 
 export function afterCommit(m: YachtMatch, commit: string, keep: boolean[]): YachtMatch {
-  if (m.status !== 'playing') throw new Error('The game is not in play.');
-  if (m.commit !== '') throw new Error('A roll is already under way.');
-  if (m.rolls >= ROLLS_PER_TURN) throw new Error('No rolls left: score a category.');
-  if (m.rolls === 0 && keep.some(Boolean)) throw new Error('The first roll takes all five dice.');
-  return { ...m, commit, keep: keep.slice(), nonces: emptyNonces(m.players.length), lastAction: 'commit' };
+  return { ...m, ...(policyAfterCommit(projectMatch(m), commit, keep) as YachtMatch) };
 }
 
 export function afterNonce(m: YachtMatch, seat: number, nonce: string): YachtMatch {
-  if (m.commit === '') throw new Error('No roll is waiting for a nonce.');
-  if (seat === m.turn) throw new Error('The roller does not add a nonce.');
-  if (m.nonces[String(seat)] !== '') throw new Error('This seat already added its nonce.');
-  return { ...m, nonces: { ...m.nonces, [String(seat)]: nonce }, lastSeat: seat, lastAction: 'nonce' };
+  const next = policyAfterNonce(projectMatch(m), seat, nonce) as YachtMatch;
+  if (!hasCanonicalNonceKeys(m.nonces, m.players.length) || seat < 0 || seat >= m.players.length) {
+    next.nonces = { ...sanitizeNoncesMap(m.nonces), [String(seat)]: nonce };
+  }
+  return { ...m, ...next };
 }
 
 export function afterReveal(m: YachtMatch, salt: string): YachtMatch {
-  if (m.commit === '') throw new Error('No roll to reveal.');
-  if (missingNonces(m).length > 0) throw new Error('Waiting for the other players.');
-  if (commitmentOf(salt) !== m.commit) throw new Error('That salt does not match the commitment.');
-  return { ...m, salt, dice: rolledDice(m, salt), rolls: m.rolls + 1, commit: '', lastAction: 'reveal' };
+  const saltCommit = sha256Hex(salt);
+  const rollHash = sha256Hex(rollInput(salt, m.nonces));
+  return { ...m, ...(policyAfterReveal(projectMatch(m), salt, saltCommit, rollHash) as YachtMatch) };
 }
 
 /** The first seat with the top total, and whether another seat ties it. */
 export function result(totals: number[]): { winner: number; status: 'won' | 'draw' } {
-  const top = Math.max(...totals);
-  const winner = totals.indexOf(top);
-  return { winner, status: totals.filter((t) => t === top).length > 1 ? 'draw' : 'won' };
+  return policyResult(totals) as { winner: number; status: 'won' | 'draw' };
 }
 
 export function afterScore(m: YachtMatch, category: Category): YachtMatch {
-  if (m.status !== 'playing') throw new Error('The game is not in play.');
-  if (m.commit !== '' || m.rolls === 0) throw new Error('Roll before scoring.');
-  const key = scoreKey(m.turn);
-  if (m.scores[key][category] !== -1) throw new Error('That category is already scored.');
-  const earned = points(category, m.dice);
-  const totals = m.totals.slice();
-  totals[m.turn] += earned;
-  const moveCount = m.moveCount + 1;
-  const last = moveCount === totalTurns(m);
-  const end = last ? result(totals) : { winner: -1, status: 'playing' as const };
-  return {
-    ...m,
-    scores: { ...m.scores, [key]: { ...m.scores[key], [category]: earned } },
-    totals,
-    turn: last ? m.turn : (m.turn + 1) % m.players.length,
-    rolls: 0,
-    moveCount,
-    lastCategory: category,
-    lastAction: 'score',
-    status: end.status,
-    winner: end.winner,
-  };
+  return { ...m, ...(policyAfterScore(projectMatch(m), category) as YachtMatch) };
 }
-
-const FIELDS: Record<Exclude<YachtAction, 'create'>, (keyof YachtMatch)[]> = {
-  join: ['players', 'lastAction'],
-  start: ['status', 'nonces', 'scores', 'totals', 'lastAction'],
-  commit: ['commit', 'keep', 'nonces', 'lastAction'],
-  nonce: ['nonces', 'lastSeat', 'lastAction'],
-  reveal: ['salt', 'dice', 'rolls', 'commit', 'lastAction'],
-  score: ['scores', 'totals', 'turn', 'rolls', 'moveCount', 'lastCategory', 'lastAction', 'status', 'winner'],
-};
 
 /** The update that turns `m` into `next`: the fields its action may write. */
 export function updateOps(id: string, next: YachtMatch): WriteOp[] {
-  const data: Record<string, unknown> = {};
-  for (const key of FIELDS[next.lastAction as Exclude<YachtAction, 'create'>]) data[key] = next[key];
-  return [{ type: 'update', path: matchPath(id), data }];
+  if (!UPDATE_ACTIONS.has(next.lastAction)) {
+    throw new TypeError(`Unsupported yacht update action: ${String(next.lastAction)}`);
+  }
+  return withLongId(id, (safeId) => policyUpdateOps(safeId, projectMatch(next)) as WriteOp[]);
 }
 
-export const joinOps = (id: string, m: YachtMatch, uid: string) => updateOps(id, afterJoin(m, uid));
-export const startOps = (id: string, m: YachtMatch) => updateOps(id, afterStart(m));
-export const commitOps = (id: string, m: YachtMatch, commit: string, keep: boolean[]) => updateOps(id, afterCommit(m, commit, keep));
-export const nonceOps = (id: string, m: YachtMatch, seat: number, nonce: string) => updateOps(id, afterNonce(m, seat, nonce));
-export const revealOps = (id: string, m: YachtMatch, salt: string) => updateOps(id, afterReveal(m, salt));
-export const scoreOps = (id: string, m: YachtMatch, category: Category) => updateOps(id, afterScore(m, category));
+export const joinOps = (id: string, m: YachtMatch, uid: string): WriteOp[] =>
+  withLongId(id, (safeId) => policyJoinOps(safeId, projectMatch(m), uid) as WriteOp[]);
+
+export const startOps = (id: string, m: YachtMatch): WriteOp[] =>
+  withLongId(id, (safeId) => policyStartOps(safeId, projectMatch(m)) as WriteOp[]);
+
+export const commitOps = (id: string, m: YachtMatch, commit: string, keep: boolean[]): WriteOp[] =>
+  withLongId(id, (safeId) => policyCommitOps(safeId, projectMatch(m), commit, keep) as WriteOp[]);
+
+export const nonceOps = (id: string, m: YachtMatch, seat: number, nonce: string): WriteOp[] => {
+  const ops = withLongId(id, (safeId) => policyNonceOps(safeId, projectMatch(m), seat, nonce) as WriteOp[]);
+  if (!hasCanonicalNonceKeys(m.nonces, m.players.length) || seat < 0 || seat >= m.players.length) {
+    ops[0].data.nonces = { ...sanitizeNoncesMap(m.nonces), [String(seat)]: nonce };
+  }
+  return ops;
+};
+
+export const revealOps = (id: string, m: YachtMatch, salt: string): WriteOp[] => {
+  const saltCommit = sha256Hex(salt);
+  const rollHash = sha256Hex(rollInput(salt, m.nonces));
+  return withLongId(id, (safeId) => policyRevealOps(safeId, projectMatch(m), salt, saltCommit, rollHash) as WriteOp[]);
+};
+
+export const scoreOps = (id: string, m: YachtMatch, category: Category): WriteOp[] =>
+  withLongId(id, (safeId) => policyScoreOps(safeId, projectMatch(m), category) as WriteOp[]);
 
 /** The category that scores most for the player on turn, first in card order on a tie. */
 export function bestCategory(m: YachtMatch): Category {
-  const open = unused(m.scores[scoreKey(m.turn)]);
-  return open.reduce((best, c) => (points(c, m.dice) > points(best, m.dice) ? c : best), open[0]);
+  const card = m.scores[scoreKey(m.turn)];
+  const best = policyBestCategory(sanitizeCard(card), m.dice);
+  return (best === null ? undefined : best) as Category;
 }

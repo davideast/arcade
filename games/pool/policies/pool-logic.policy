@@ -1,0 +1,96 @@
+use extension bounded;
+
+// Eight-ball match state transitions and replay result verification
+// (ported 1-to-1 from games/pool/src/logic.ts without duplicating rack or physics).
+
+function otherSeat(seat) {
+  return seat == 'host' ? 'guest' : 'host';
+}
+
+function sameList(a, b) {
+  return size(a) == size(b)
+    && bounded.fold(
+      a,
+      { i: 0, ok: true },
+      (st, v) => {
+        return { i: st.i + 1, ok: st.ok && v == b[st.i] };
+      },
+      4096
+    ).ok;
+}
+
+export function solids() {
+  return [1, 2, 3, 4, 5, 6, 7];
+}
+
+export function stripes() {
+  return [9, 10, 11, 12, 13, 14, 15];
+}
+
+export function initialFields(rack) {
+  return {
+    balls: rack,
+    potted: [],
+    prevBalls: rack,
+    prevPotted: [],
+    shot: { dx: 0, dy: 0, power: 0 },
+    scratch: false,
+    hostGroup: ''
+  };
+}
+
+export function groupOf(seat, hostGroup) {
+  return seat == 'host' || hostGroup == ''
+    ? hostGroup
+    : (hostGroup == 'solids' ? 'stripes' : 'solids');
+}
+
+export function groupBalls(group) {
+  return group == 'solids' ? solids() : (group == 'stripes' ? stripes() : []);
+}
+
+export function shotUpdate(seat, hostGroup, docBalls, docPotted, moveCount, shot, resBalls, newly, scratch) {
+  let solidList = solids();
+  let stripeList = stripes();
+  let allSolids = bounded.all(newly, sn => sn in solidList, 64);
+  let allStripes = bounded.all(newly, tn => tn in stripeList, 64);
+  let hasNewly = size(newly) > 0;
+  let claimed = hasNewly && allSolids
+    ? 'solids'
+    : (hasNewly && allStripes ? 'stripes' : '');
+  let nextHostGroup = hostGroup == '' && !scratch && claimed != ''
+    ? groupOf(seat, claimed)
+    : hostGroup;
+  let mine = groupOf(seat, nextHostGroup);
+  let myBalls = groupBalls(mine);
+  let eight = 8 in newly;
+  let keep = !scratch && !eight && bounded.any(newly, kn => kn in myBalls, 64);
+  let cleared = mine != '' && bounded.all(myBalls, cn => cn in docPotted, 7);
+  return {
+    balls: resBalls,
+    potted: chain(docPotted, newly),
+    prevBalls: docBalls,
+    prevPotted: docPotted,
+    shot: shot,
+    scratch: scratch,
+    hostGroup: nextHostGroup,
+    currentTurn: keep ? seat : otherSeat(seat),
+    moveCount: moveCount + 1,
+    status: eight ? 'won' : 'playing',
+    winner: eight ? (cleared && !scratch ? seat : otherSeat(seat)) : ''
+  };
+}
+
+export function verifyShotResult(docBalls, docPotted, prevPotted, docScratch, resBalls, newlyPotted, resScratch) {
+  return sameList(resBalls, docBalls)
+    && sameList(chain(prevPotted, newlyPotted), docPotted)
+    && resScratch == docScratch;
+}
+
+export function legalMoves() {
+  return [];
+}
+
+export function outcome() {
+  return { status: 'playing' };
+}

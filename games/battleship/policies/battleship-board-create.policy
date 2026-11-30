@@ -1,0 +1,30 @@
+use extension methods;
+
+// Seated player creates their private fleet document `boards/{uid}` while match is placing.
+// `bsFleetValid(starts, dirs, cells)` runs after these checks in thin `battleship.rules`.
+transition battleshipBoardCreateCore {
+  require auth_present {
+    return input.auth != null;
+  }
+  require owner_matches_path {
+    return input.authUid == input.uid;
+  }
+  require caller_in_match {
+    return input.uid == before.host || input.uid == before.guest;
+  }
+  require match_is_placing {
+    return before.status == 'placing';
+  }
+  require board_keys_closed {
+    return after.keys().hasOnly(['starts', 'dirs', 'cells']);
+  }
+  require starts_count {
+    return after.starts is list && after.starts.size() == 5;
+  }
+  require dirs_count {
+    return after.dirs is list && after.dirs.size() == 5;
+  }
+  require cells_distinct {
+    return after.cells is list && after.cells.toSet().size() == 17;
+  }
+}

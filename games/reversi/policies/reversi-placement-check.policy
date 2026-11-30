@@ -1,0 +1,5 @@
+// Validates the 8-direction runs length, empty target square, placed mover disc,
+// and preserved previous board without eager let-expansion overhead.
+function reversiPlacementCheck(b, a, at, me, r, prevBoard) {
+  return r.size() == 8 && b[at] == '' && a[at] == me && prevBoard == b;
+}

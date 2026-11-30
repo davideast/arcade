@@ -1,0 +1,4 @@
+function yachtScoreCell(beforeScores, afterScores, key, cat, pts) {
+  return beforeScores[key][cat] == -1
+    && afterScores[key][cat] == pts;
+}

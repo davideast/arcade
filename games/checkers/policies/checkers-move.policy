@@ -1,0 +1,42 @@
+use extension methods;
+
+// Core move invariants: auth, playing status, turn ownership/flip, moveCount + 1,
+// lastMove shape/length rules, closed board keyset, prevBoard snapshot, and winner/status match.
+transition checkersMoveCore {
+  require auth_present {
+    return input.auth != null;
+  }
+  require is_playing {
+    return before.status == 'playing';
+  }
+  require is_my_turn {
+    return (before.currentTurn == 'host' && input.uid == before.host)
+      || (before.currentTurn == 'guest' && input.uid == before.guest);
+  }
+  require turn_flipped {
+    return (before.currentTurn == 'host' && after.currentTurn == 'guest')
+      || (before.currentTurn == 'guest' && after.currentTurn == 'host');
+  }
+  require move_incremented {
+    return after.moveCount == before.moveCount + 1;
+  }
+  require last_move_keys {
+    return after.lastMove.keys().hasOnly(['path', 'captures']);
+  }
+  require path_min_length {
+    return after.lastMove.path.size() >= 2;
+  }
+  require captures_length_valid {
+    return after.lastMove.captures.size() == after.lastMove.path.size() - 1
+      || (after.lastMove.captures.size() == 0 && after.lastMove.path.size() == 2);
+  }
+  require board_keys_closed {
+    return after.board.keys().hasOnly(before.board.keys());
+  }
+  require prev_board_saved {
+    return after.prevBoard == before.board;
+  }
+  require winner_matches_status {
+    return after.winner == (after.status == 'won' ? before.currentTurn : '');
+  }
+}

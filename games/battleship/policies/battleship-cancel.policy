@@ -1,0 +1,14 @@
+use extension methods;
+
+// Host cancels an unjoined waiting Battleship match.
+transition battleshipCancelCore {
+  require auth_present {
+    return input.auth != null;
+  }
+  require status_waiting {
+    return before.status == 'waiting';
+  }
+  require caller_is_host {
+    return input.uid == before.host;
+  }
+}

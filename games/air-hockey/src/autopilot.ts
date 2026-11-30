@@ -1,9 +1,13 @@
 /**
- * A simple player for tests and browser checks: while the puck is in its
- * half, a side lines its mallet up behind the puck on the line from the goal
- * it attacks, then strikes through it; otherwise it parks at `guard`.
+ * A simple player for tests and browser checks: delegates all half-selection,
+ * goal-aim geometry, intercept/strike-through branching, and clamping to
+ * `policies/air-hockey-physics.policy`, keeping only the two `Math.hypot` calls
+ * on a thin host seam because `@pyric/rules` lacks `math.hypot` and
+ * `math.sqrt(dx * dx + dy * dy)` diverges by 1 ULP from platform libm `hypot`
+ * (and overflows large inputs / loses `hypot(Infinity, NaN) === Infinity`).
  */
-import { GOAL_LEFT, GOAL_RIGHT, TABLE, clampMallet, malletHome, type Side, type Vec, type World } from './physics.ts';
+import { autopilotAim as policyAutopilotAim, autopilotPrep as policyAutopilotPrep } from './air-hockey-physics.generated.mjs';
+import type { Side, Vec, World } from './physics.ts';
 
 export interface Plan {
   /** Where in the goal mouth to aim, from -1 (left post) to 1 (right post). */
@@ -12,23 +16,21 @@ export interface Plan {
   guard: number;
 }
 
+type AutopilotPrepResult =
+  | { mine: false; target: Vec; dx: number; dy: number }
+  | { mine: true; target: null; dx: number; dy: number };
+
 export function autopilot(side: Side, world: World, plan: Plan): Vec {
-  const { puck } = world;
-  const mallet = world[side];
-  const mine = side === 'host' ? puck.y >= TABLE.height / 2 : puck.y < TABLE.height / 2;
-  if (!mine) return clampMallet(side, { x: plan.guard, y: malletHome(side).y });
-  const goal = { x: (GOAL_LEFT + GOAL_RIGHT) / 2 + (plan.aim * (GOAL_RIGHT - GOAL_LEFT)) / 3, y: side === 'host' ? 0 : TABLE.height };
-  const dx = puck.x - goal.x;
-  const dy = puck.y - goal.y;
-  const d = Math.hypot(dx, dy) || 1;
-  const ux = dx / d;
-  const uy = dy / d;
-  // A fast puck can't be lined up: meet it from the goal side of its path.
-  if (Math.hypot(puck.vx, puck.vy) > 60) return clampMallet(side, { x: puck.x + ux * 4, y: puck.y + uy * 4 });
-  const stage = { x: puck.x + ux * 12, y: puck.y + uy * 12 };
-  // On the line behind the puck (farther from the goal than it is): strike through it.
-  const along = (mallet.x - puck.x) * ux + (mallet.y - puck.y) * uy;
-  const across = (mallet.x - puck.x) * -uy + (mallet.y - puck.y) * ux;
-  if (along > 6 && Math.abs(across) < 0.75) return clampMallet(side, { x: puck.x - ux * 10, y: puck.y - uy * 10 });
-  return clampMallet(side, stage);
+  const prep = policyAutopilotPrep(side, world, plan) as AutopilotPrepResult;
+  if (!prep.mine) return prep.target;
+  const mallet = side === 'host' ? world.host : world.guest;
+  return policyAutopilotAim(
+    side,
+    world.puck,
+    mallet,
+    prep.dx,
+    prep.dy,
+    Math.hypot(prep.dx, prep.dy),
+    Math.hypot(world.puck.vx, world.puck.vy),
+  ) as Vec;
 }

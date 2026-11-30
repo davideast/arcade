@@ -1,0 +1,9 @@
+// Guarded 1-char card check for the face-up opening card in `unoDeal`.
+// Replaces `top[0:1]`/`top[1:2]` (disallowed in non-module kinds) with explicit
+// type and length guards for parity across Firestore v2, standalone JS, and `pyric`.
+function unoDealTopMatches(top, color, value) {
+  let ok = top is string && top.size() >= 2;
+  let c = ok ? top[0] : '';
+  let v = ok ? top[1] : '';
+  return ok && color == c && value == v;
+}

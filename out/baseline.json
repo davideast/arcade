@@ -1,0 +1,677 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-11-30T05:45:30Z",
+  "commit": "66e14d4",
+  "commitFull": "66e14d4f4b0aeab22c05db8d748704dde053d2e5",
+  "compilerHead": "68e4f6aa1",
+  "compilerTree": "4b2c1cbaa79b2b762537c8bfe703e12de3fb622f",
+  "compilerUpstreamAlias": "a36866ef2",
+  "bunVersion": "1.3.14",
+  "tests": {
+    "files": 16,
+    "totalTests": 113,
+    "defaultTimeoutRun": {
+      "command": "bun run test",
+      "exitCode": 1,
+      "pass": 111,
+      "fail": 2,
+      "expectCalls": 2408,
+      "durationSec": 377.97,
+      "timedOutTests": [
+        {
+          "file": "games/tictactoe/src/rules.test.ts",
+          "name": "tic-tac-toe Security Rules > allow every real transition and deny every cheat across 60 random games",
+          "elapsedMs": 6427.52,
+          "defaultTimeoutMs": 5000
+        },
+        {
+          "file": "games/reversi/src/rules.test.ts",
+          "name": "Reversi Security Rules > the most expensive moves stay within the measured budget",
+          "elapsedMs": 14510.4,
+          "defaultTimeoutMs": 5000
+        }
+      ]
+    },
+    "withTimeout60s": {
+      "pass": 113,
+      "fail": 0,
+      "expectCalls": 2411,
+      "rerunDetails": {
+        "tictactoeTimeout60sMs": 3393.89,
+        "tictactoeStandaloneDefaultTimeoutMs": 3404.36,
+        "tictactoeExpectCalls": 2,
+        "reversiBudgetTimeout60sMs": 13351.92,
+        "reversiBudgetExpectCalls": 1
+      },
+      "note": "Both default-timeout failures lacked explicit per-test timeouts and passed with 0 assertion failures under --timeout 60000; tictactoe also passed standalone under default 5000ms (3404.36ms)."
+    }
+  },
+  "typecheck": {
+    "command": "bun run typecheck",
+    "exitCode": 0
+  },
+  "lint": {
+    "command": "bun run lint",
+    "exitCode": 0,
+    "expressionBudgetWarnings": 0,
+    "largestEstimate": 0,
+    "budgetLimit": 1000,
+    "expressionLibraryCallInfoCount": 52,
+    "storageParses": true,
+    "rtdbMatchesTs": true,
+    "rawOutputSummary": "EXPRESSION_BUDGET: 0 rules warned, largest estimate ~0 of 1000; app/storage.rules: parses; app/database.rules.json matches the TypeScript source (52 info EXPRESSION_LIBRARY_CALLS lines)"
+  },
+  "rulesArtifacts": {
+    "app/firestore.rules": {
+      "path": "app/firestore.rules",
+      "bytes": 101634,
+      "lines": 648
+    },
+    "app/storage.rules": {
+      "path": "app/storage.rules",
+      "bytes": 2130,
+      "lines": 21
+    },
+    "app/database.rules.json": {
+      "path": "app/database.rules.json",
+      "bytes": 7484,
+      "lines": 110
+    },
+    "app/firestore.modules.rules": {
+      "path": "app/firestore.modules.rules",
+      "bytes": 8656,
+      "lines": 157
+    },
+    "app/storage.modules.rules": {
+      "path": "app/storage.modules.rules",
+      "bytes": 3099,
+      "lines": 63
+    },
+    "packages/turn-net/rematch.rules": {
+      "path": "packages/turn-net/rematch.rules",
+      "bytes": 2202,
+      "lines": 47
+    }
+  },
+  "bundle": {
+    "command": "bun run --cwd app build",
+    "exitCode": 0,
+    "viteVersion": "6.4.3",
+    "buildDurationSec": 9.41,
+    "gzipLevel": 9,
+    "jsAssets": [
+      {
+        "filename": "index-CriGYz2e.js",
+        "rawBytes": 2748374,
+        "gzipBytes": 659958
+      }
+    ],
+    "totalJsRawBytes": 2748374,
+    "totalJsGzipBytes": 659958,
+    "nonJsAssets": [
+      {
+        "filename": "BattleshipSpriteSheet-BBWfs0BR.png",
+        "rawBytes": 4610,
+        "gzipBytes": 4558
+      },
+      {
+        "filename": "SpriteSheet-BUIP7ojw.png",
+        "rawBytes": 14073,
+        "gzipBytes": 13977
+      },
+      {
+        "filename": "Uno-CHvEw0Vh.png",
+        "rawBytes": 11154,
+        "gzipBytes": 10606
+      },
+      {
+        "filename": "index-Bn_h1pnp.css",
+        "rawBytes": 7571,
+        "gzipBytes": 5448
+      },
+      {
+        "filename": "silkscreen-latin-400-normal-CtPo2yA5.woff2",
+        "rawBytes": 8404,
+        "gzipBytes": 8427
+      },
+      {
+        "filename": "silkscreen-latin-400-normal-D0DfPJut.woff",
+        "rawBytes": 4940,
+        "gzipBytes": 4928
+      }
+    ],
+    "totalNonJsRawBytes": 50752,
+    "totalNonJsGzipBytes": 47944
+  },
+  "loc": {
+    "countingMethod": "newline count (wc -l, LF-terminated)",
+    "excluded": [
+      "games/*/src/index.ts",
+      "games/*/src/net.ts",
+      "games/*/src/scene.ts",
+      "games/*/src/*.test.ts",
+      "games/sokoban/src/levels.ts",
+      "games/sokoban/src/solutions.ts",
+      "games/sokoban/src/solver.ts"
+    ],
+    "totals": {
+      "logicTsLines": 1545,
+      "helperTsLines": 1376,
+      "rtdbRulesTsLines": 224,
+      "pureTsTotalLines": 3145,
+      "handWrittenGameRulesFiles": 11,
+      "handWrittenGameRulesLines": 1362
+    },
+    "perGame": {
+      "tictactoe": {
+        "logicLines": 56,
+        "helperLines": 0,
+        "rtdbRulesLines": 0,
+        "pureTsTotalLines": 56,
+        "rulesLines": 96,
+        "files": {
+          "logic": {
+            "path": "games/tictactoe/src/logic.ts",
+            "bytes": 1760,
+            "lines": 56
+          },
+          "helpers": [],
+          "rtdb": [],
+          "rules": [
+            {
+              "path": "games/tictactoe/tictactoe.rules",
+              "bytes": 3475,
+              "lines": 96
+            }
+          ]
+        }
+      },
+      "checkers": {
+        "logicLines": 94,
+        "helperLines": 129,
+        "rtdbRulesLines": 0,
+        "pureTsTotalLines": 223,
+        "rulesLines": 103,
+        "files": {
+          "logic": {
+            "path": "games/checkers/src/logic.ts",
+            "bytes": 3676,
+            "lines": 94
+          },
+          "helpers": [
+            {
+              "path": "games/checkers/src/checkers.ts",
+              "bytes": 4665,
+              "lines": 129
+            }
+          ],
+          "rtdb": [],
+          "rules": [
+            {
+              "path": "games/checkers/checkers.rules",
+              "bytes": 4808,
+              "lines": 103
+            }
+          ]
+        }
+      },
+      "chess": {
+        "logicLines": 143,
+        "helperLines": 199,
+        "rtdbRulesLines": 0,
+        "pureTsTotalLines": 342,
+        "rulesLines": 103,
+        "files": {
+          "logic": {
+            "path": "games/chess/src/logic.ts",
+            "bytes": 5082,
+            "lines": 143
+          },
+          "helpers": [
+            {
+              "path": "games/chess/src/chess.ts",
+              "bytes": 7865,
+              "lines": 199
+            }
+          ],
+          "rtdb": [],
+          "rules": [
+            {
+              "path": "games/chess/chess.rules",
+              "bytes": 5325,
+              "lines": 103
+            }
+          ]
+        }
+      },
+      "reversi": {
+        "logicLines": 174,
+        "helperLines": 122,
+        "rtdbRulesLines": 0,
+        "pureTsTotalLines": 296,
+        "rulesLines": 170,
+        "files": {
+          "logic": {
+            "path": "games/reversi/src/logic.ts",
+            "bytes": 6568,
+            "lines": 174
+          },
+          "helpers": [
+            {
+              "path": "games/reversi/src/reversi.ts",
+              "bytes": 4568,
+              "lines": 122
+            }
+          ],
+          "rtdb": [],
+          "rules": [
+            {
+              "path": "games/reversi/reversi.rules",
+              "bytes": 14196,
+              "lines": 170
+            }
+          ]
+        }
+      },
+      "pool": {
+        "logicLines": 129,
+        "helperLines": 238,
+        "rtdbRulesLines": 0,
+        "pureTsTotalLines": 367,
+        "rulesLines": 149,
+        "files": {
+          "logic": {
+            "path": "games/pool/src/logic.ts",
+            "bytes": 4846,
+            "lines": 129
+          },
+          "helpers": [
+            {
+              "path": "games/pool/src/physics.ts",
+              "bytes": 7671,
+              "lines": 238
+            }
+          ],
+          "rtdb": [],
+          "rules": [
+            {
+              "path": "games/pool/pool.rules",
+              "bytes": 5950,
+              "lines": 149
+            }
+          ]
+        }
+      },
+      "sokoban": {
+        "logicLines": 126,
+        "helperLines": 188,
+        "rtdbRulesLines": 0,
+        "pureTsTotalLines": 314,
+        "rulesLines": 67,
+        "files": {
+          "logic": {
+            "path": "games/sokoban/src/logic.ts",
+            "bytes": 5459,
+            "lines": 126
+          },
+          "helpers": [
+            {
+              "path": "games/sokoban/src/sokoban.ts",
+              "bytes": 6429,
+              "lines": 188
+            }
+          ],
+          "rtdb": [],
+          "rules": [
+            {
+              "path": "games/sokoban/sokoban.rules",
+              "bytes": 2734,
+              "lines": 67
+            }
+          ]
+        }
+      },
+      "battleship": {
+        "logicLines": 185,
+        "helperLines": 0,
+        "rtdbRulesLines": 0,
+        "pureTsTotalLines": 185,
+        "rulesLines": 171,
+        "files": {
+          "logic": {
+            "path": "games/battleship/src/logic.ts",
+            "bytes": 6220,
+            "lines": 185
+          },
+          "helpers": [],
+          "rtdb": [],
+          "rules": [
+            {
+              "path": "games/battleship/battleship.rules",
+              "bytes": 7445,
+              "lines": 171
+            }
+          ]
+        }
+      },
+      "uno": {
+        "logicLines": 192,
+        "helperLines": 80,
+        "rtdbRulesLines": 0,
+        "pureTsTotalLines": 272,
+        "rulesLines": 202,
+        "files": {
+          "logic": {
+            "path": "games/uno/src/logic.ts",
+            "bytes": 6962,
+            "lines": 192
+          },
+          "helpers": [
+            {
+              "path": "games/uno/src/cards.ts",
+              "bytes": 2880,
+              "lines": 80
+            }
+          ],
+          "rtdb": [],
+          "rules": [
+            {
+              "path": "games/uno/uno.rules",
+              "bytes": 9189,
+              "lines": 194
+            },
+            {
+              "path": "games/uno/uno-shared.rules",
+              "bytes": 211,
+              "lines": 8
+            }
+          ]
+        }
+      },
+      "yacht": {
+        "logicLines": 261,
+        "helperLines": 148,
+        "rtdbRulesLines": 0,
+        "pureTsTotalLines": 409,
+        "rulesLines": 224,
+        "files": {
+          "logic": {
+            "path": "games/yacht/src/logic.ts",
+            "bytes": 11284,
+            "lines": 261
+          },
+          "helpers": [
+            {
+              "path": "games/yacht/src/scoring.ts",
+              "bytes": 2679,
+              "lines": 86
+            },
+            {
+              "path": "games/yacht/src/sha256.ts",
+              "bytes": 2718,
+              "lines": 62
+            }
+          ],
+          "rtdb": [],
+          "rules": [
+            {
+              "path": "games/yacht/yacht.rules",
+              "bytes": 9758,
+              "lines": 224
+            }
+          ]
+        }
+      },
+      "air-hockey": {
+        "logicLines": 185,
+        "helperLines": 272,
+        "rtdbRulesLines": 224,
+        "pureTsTotalLines": 681,
+        "rulesLines": 77,
+        "files": {
+          "logic": {
+            "path": "games/air-hockey/src/logic.ts",
+            "bytes": 7913,
+            "lines": 185
+          },
+          "helpers": [
+            {
+              "path": "games/air-hockey/src/physics.ts",
+              "bytes": 8403,
+              "lines": 238
+            },
+            {
+              "path": "games/air-hockey/src/autopilot.ts",
+              "bytes": 1763,
+              "lines": 34
+            }
+          ],
+          "rtdb": [
+            {
+              "path": "games/air-hockey/src/rtdb-rules.ts",
+              "bytes": 8168,
+              "lines": 224
+            }
+          ],
+          "rules": [
+            {
+              "path": "games/air-hockey/airhockey.rules",
+              "bytes": 3288,
+              "lines": 77
+            }
+          ]
+        }
+      }
+    }
+  },
+  "hotStepBenchmarks": {
+    "pool": {
+      "description": "simulate(RACK, [], { dx: 1000, dy: 25, power: 100 })",
+      "shot": {
+        "dx": 1000,
+        "dy": 25,
+        "power": 100
+      },
+      "validShot": true,
+      "warmup": 3,
+      "timing": {
+        "iterations": 20,
+        "minMs": 3.3269,
+        "medianMs": 3.4043,
+        "meanMs": 3.4223,
+        "p95Ms": 3.5387,
+        "maxMs": 3.6257
+      },
+      "reference": {
+        "framesCount": 249,
+        "newlyPotted": [],
+        "scratch": false,
+        "balls": [
+          2671,
+          2961,
+          3171,
+          2380,
+          6355,
+          3097,
+          8874,
+          4128,
+          8621,
+          4807,
+          3939,
+          4196,
+          10492,
+          3550,
+          9680,
+          2770,
+          9068,
+          3031,
+          5915,
+          2446,
+          9031,
+          2295,
+          9405,
+          1348,
+          7668,
+          5060,
+          10853,
+          499,
+          10267,
+          4660,
+          10290,
+          2758
+        ]
+      }
+    },
+    "airHockey": {
+      "description": "1,000-tick simulation with Park-Miller LCG seed 3 (16807 % 2147483647)",
+      "ticks": 1000,
+      "seed": 3,
+      "warmup": 5,
+      "stepAndAutopilot": {
+        "iterations": 50,
+        "minMs": 0.4051,
+        "medianMs": 0.7387,
+        "meanMs": 0.9521,
+        "p95Ms": 2.0941,
+        "maxMs": 3.378
+      },
+      "stepOnly": {
+        "iterations": 50,
+        "minMs": 0.1949,
+        "medianMs": 0.2196,
+        "meanMs": 0.348,
+        "p95Ms": 0.6592,
+        "maxMs": 1.6974
+      },
+      "reference": {
+        "goals": 1,
+        "finalWorld": {
+          "puck": {
+            "x": 85.75175616319919,
+            "y": 24.05940816984424,
+            "vx": 37.60042533502167,
+            "vy": -165.97209620157915
+          },
+          "host": {
+            "x": 28.18774668348083,
+            "y": 100.21109254098134
+          },
+          "guest": {
+            "x": 70.74175119601789,
+            "y": 30.516013483498167
+          },
+          "score": {
+            "host": 1,
+            "guest": 0
+          },
+          "tick": 1000
+        },
+        "finalWorldJsonSha256": "2089d31dba946ecd87c109709e29609f46f60f369d7ce84429c043b1ac53da5d"
+      }
+    },
+    "chess": {
+      "description": "games/chess/src/chess.ts legalMoves() across 3 positions (500 calls/position per batch)",
+      "callsPerPositionPerBatch": 500,
+      "warmupBatches": 3,
+      "combinedBatchTiming": {
+        "iterations": 20,
+        "minMs": 140.8122,
+        "medianMs": 143.4922,
+        "meanMs": 144.1401,
+        "p95Ms": 147.4968,
+        "maxMs": 149.4528
+      },
+      "positions": {
+        "posStarting": {
+          "moveCount": 20,
+          "inCheck": false,
+          "enPassant": -1,
+          "movesSha256": "feb4c4c60c42f6d5a8e9bfd19ac4995cbe9433727a3953c7ea9a7b64d3f7ac32",
+          "batchTiming": {
+            "iterations": 20,
+            "minMs": 23.6493,
+            "medianMs": 25.7292,
+            "meanMs": 26.2831,
+            "p95Ms": 30.7184,
+            "maxMs": 32.769
+          }
+        },
+        "posMidgameCheck": {
+          "moveCount": 7,
+          "inCheck": true,
+          "enPassant": -1,
+          "movesSha256": "04333d76b6396ae202c4aaaf24b52b56b021a90ea7f7936a6d10fa871083d84c",
+          "batchTiming": {
+            "iterations": 20,
+            "minMs": 52.3089,
+            "medianMs": 54.1885,
+            "meanMs": 54.7424,
+            "p95Ms": 58.8452,
+            "maxMs": 61.6971
+          }
+        },
+        "posCastlingEnPassant": {
+          "moveCount": 42,
+          "inCheck": false,
+          "enPassant": 21,
+          "verifiedMovesPresent": [
+            "e1->g1",
+            "e1->c1",
+            "e5->f6"
+          ],
+          "movesSha256": "580ed2283c9a77a2e4a9ffb3bbdda6fba741685f1d45937b6140eeda0c7302ea",
+          "batchTiming": {
+            "iterations": 20,
+            "minMs": 57.4589,
+            "medianMs": 59.5366,
+            "meanMs": 59.5222,
+            "p95Ms": 60.9829,
+            "maxMs": 63.2198
+          }
+        }
+      }
+    }
+  },
+  "storageRelativeImportDryRun": {
+    "supported": true,
+    "seam": "relative import (e.g. import { ... } from '../games/sokoban/sokoban-storage-policy.generated') in app/storage.modules.rules; keep string(...) calls in root app/storage.modules.rules because STORAGE_DIRECT_FUNCTIONS is empty in pyric-local-7.tgz",
+    "resolveCommand": "bunx pyric storage rules resolve /tmp/arcade-storage-dryrun/app/storage.modules.rules --out /tmp/arcade-storage-dryrun/storage.rules",
+    "resolveExitCode": 0,
+    "resolveStdout": "pyric storage rules resolve: wrote /tmp/arcade-storage-dryrun/storage.rules",
+    "parseExitCode": 0,
+    "parseStdout": "Storage dry-run OK, bytes: 2585",
+    "resolvedBytes": 2585,
+    "verifiedFeatures": [
+      "relative ../ module import alongside stdlib storage/objects",
+      "parameterized export function testUpload(uid, level)",
+      "request.resource.metadata.keys().hasOnly(['level', 'moves', 'pushes'])",
+      "cross-service firestore.get(/databases/(default)/documents/sokoban/$(level)/scores/$(uid)).data.moves",
+      "root string(score.moves) and string(score.pushes) comparisons"
+    ],
+    "notes": "Open bugs/0039 observed harmlessly in resolved source map (lines 2, 14, 15 tagged authoredFile: firestore.rules). Cleaned up /tmp/arcade-storage-dryrun.",
+    "cleanedUp": true
+  },
+  "firestoreStubDryRun": {
+    "supported": true,
+    "seam": "single-game /tmp/arcade-lane-<id>-stub.modules.rules using ../usr/local/... relative imports (required by isRelativeImport) with automatic nested ./<name>-policy.generated resolution",
+    "resolveCommand": "bunx pyric firestore rules resolve /tmp/arcade-lane-0-stub.modules.rules --out /tmp/arcade-lane-0-stub.rules",
+    "resolveExitCode": 0,
+    "resolveStdout": "pyric firestore rules resolve: wrote /tmp/arcade-lane-0-stub.rules",
+    "resolvedLines": 102,
+    "resolvedBytes": 14030,
+    "lintCommand": "bun tools/lint-rules.ts /tmp/arcade-lane-0-stub.rules",
+    "lintExitCode": 0,
+    "lintSummary": "EXPRESSION_BUDGET: 0 rules warned, largest estimate ~0 of 1000; app/storage.rules: parses",
+    "testCommand": "ARCADE_FIRESTORE_RULES=/tmp/arcade-lane-0-stub.rules bun test games/tictactoe/src/rules.test.ts",
+    "testExitCode": 0,
+    "testResult": {
+      "pass": 1,
+      "fail": 0,
+      "expectCalls": 2,
+      "elapsedMs": 3614.06,
+      "elapsedWithTimeout60sMs": 3716.36,
+      "firstColdRunNote": "First cold run executed both expect() calls in 5196.44ms (196ms past default 5000ms timeout); immediate re-runs passed in 3614.06ms (default) and 3716.36ms (--timeout 60000)."
+    },
+    "cleanedUp": true
+  }
+}

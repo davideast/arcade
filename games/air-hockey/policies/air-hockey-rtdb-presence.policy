@@ -1,0 +1,15 @@
+transition airHockeyRtdbPresence {
+  require no_delete {
+    return after != null;
+  }
+  require match_playing {
+    return input.metaStatus == 'playing';
+  }
+  require caller_matches_side {
+    return (input.side == 'host' && input.auth != null && input.uid == input.host)
+      || (input.side == 'guest' && input.auth != null && input.metaGuest == input.uid);
+  }
+  require value_is_bool {
+    return after is bool;
+  }
+}

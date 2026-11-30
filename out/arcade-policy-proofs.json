@@ -1,0 +1,4608 @@
+{
+  "generatedAt": "2026-11-30T17:45:08.300Z",
+  "policyEntry": "/usr/local/google/home/deast/repos/davideast/pyric-wt/goal-p2-policy-perf/packages/rules/dist/policy/index.js",
+  "seed": 1337,
+  "baseCases": 32,
+  "elapsedMs": 22978.5,
+  "allOk": true,
+  "failures": 0,
+  "totals": {
+    "games": 10,
+    "entries": 89,
+    "modules": 12,
+    "functions": 22,
+    "transitions": 55,
+    "fuzzCases": 2964,
+    "divergences": 0,
+    "moduleExports": 228,
+    "splitFirestoreSupported": 41,
+    "splitFirestoreCheckedCases": 983,
+    "splitRtdbPolicies": 6,
+    "splitRtdbCheckedCases": 235,
+    "splitDivergences": 0,
+    "guardPoliciesChecked": 55,
+    "guardPoliciesMatched": 55,
+    "guardProbePairs": 220,
+    "guardModuleRefused": true
+  },
+  "results": [
+    {
+      "game": "air-hockey",
+      "id": "air-hockey-physics",
+      "kind": "module",
+      "source": "games/air-hockey/policies/air-hockey-physics.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 34,
+      "fuzzPassed": 34,
+      "divergences": 0,
+      "moduleExportInfo": {
+        "exports": 17,
+        "casesRun": 34,
+        "coverage": {
+          "okCount": 12,
+          "evalErrorCount": 22,
+          "resourceLimitCount": 0,
+          "explicitFailCount": 0,
+          "fuzzedExports": [
+            "otherSide",
+            "malletBox",
+            "clamp",
+            "clampMallet",
+            "malletHome",
+            "servedPuck",
+            "initialWorld",
+            "moveMallet",
+            "collide",
+            "goalAt",
+            "winner",
+            "step",
+            "round2",
+            "plausibleMove",
+            "plausibleGoal",
+            "autopilotPrep",
+            "autopilotAim"
+          ],
+          "unfuzzedExports": [],
+          "byExport": {
+            "otherSide": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "malletBox": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "clamp": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "clampMallet": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "malletHome": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "servedPuck": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "initialWorld": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "moveMallet": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "collide": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "goalAt": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "winner": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "step": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "round2": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "plausibleMove": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "plausibleGoal": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "autopilotPrep": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "autopilotAim": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            }
+          },
+          "warnings": []
+        }
+      },
+      "placement": null,
+      "split": null,
+      "guard": null,
+      "ms": 403.8
+    },
+    {
+      "game": "air-hockey",
+      "id": "air-hockey-logic",
+      "kind": "module",
+      "source": "games/air-hockey/policies/air-hockey-logic.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 36,
+      "fuzzPassed": 36,
+      "divergences": 0,
+      "moduleExportInfo": {
+        "exports": 18,
+        "casesRun": 36,
+        "coverage": {
+          "okCount": 11,
+          "evalErrorCount": 25,
+          "resourceLimitCount": 0,
+          "explicitFailCount": 0,
+          "fuzzedExports": [
+            "trunc2",
+            "matchPath",
+            "initialFields",
+            "legalMoves",
+            "outcome",
+            "finishOps",
+            "forfeitOps",
+            "livePath",
+            "frameOf",
+            "startMetaOp",
+            "startLiveOp",
+            "frameOp",
+            "malletOp",
+            "presencePath",
+            "presenceOp",
+            "forfeitMetaOp",
+            "resignMetaOp",
+            "resultMatchesLive"
+          ],
+          "unfuzzedExports": [],
+          "byExport": {
+            "trunc2": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "matchPath": {
+              "cases": 2,
+              "ok": 1,
+              "evalError": 1,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "initialFields": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "legalMoves": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "outcome": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "finishOps": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "forfeitOps": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "livePath": {
+              "cases": 2,
+              "ok": 1,
+              "evalError": 1,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "frameOf": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "startMetaOp": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "startLiveOp": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "frameOp": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "malletOp": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "presencePath": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "presenceOp": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "forfeitMetaOp": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "resignMetaOp": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "resultMatchesLive": {
+              "cases": 2,
+              "ok": 1,
+              "evalError": 1,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            }
+          },
+          "warnings": []
+        }
+      },
+      "placement": null,
+      "split": null,
+      "guard": null,
+      "ms": 175.9
+    },
+    {
+      "game": "air-hockey",
+      "id": "air-hockey-create",
+      "kind": "transition",
+      "source": "games/air-hockey/policies/air-hockey-create.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "firestore",
+        "total": 6,
+        "lowered": 6,
+        "residual": 0
+      },
+      "split": {
+        "target": "firestore",
+        "supported": true,
+        "ok": true,
+        "checked": 64,
+        "skippedUnsupported": 0,
+        "divergences": 0
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "4005af8560b6",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 367.5
+    },
+    {
+      "game": "air-hockey",
+      "id": "air-hockey-finish",
+      "kind": "transition",
+      "source": "games/air-hockey/policies/air-hockey-finish.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "firestore",
+        "total": 8,
+        "lowered": 8,
+        "residual": 0
+      },
+      "split": {
+        "target": "firestore",
+        "supported": true,
+        "ok": true,
+        "checked": 3,
+        "skippedUnsupported": 61,
+        "divergences": 0
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "f8b461943693",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 297
+    },
+    {
+      "game": "air-hockey",
+      "id": "air-hockey-forfeit",
+      "kind": "transition",
+      "source": "games/air-hockey/policies/air-hockey-forfeit.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "firestore",
+        "total": 8,
+        "lowered": 8,
+        "residual": 0
+      },
+      "split": {
+        "target": "firestore",
+        "supported": true,
+        "ok": true,
+        "checked": 1,
+        "skippedUnsupported": 63,
+        "divergences": 0
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "719dbd3b62e6",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 273.4
+    },
+    {
+      "game": "air-hockey",
+      "id": "air-hockey-rtdb-read",
+      "kind": "transition",
+      "source": "games/air-hockey/policies/air-hockey-rtdb-read.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "rtdb",
+        "total": 2,
+        "lowered": 2,
+        "residual": 0
+      },
+      "split": {
+        "target": "rtdb",
+        "supported": true,
+        "mode": "basic-{before:data,after:newData}",
+        "ok": true,
+        "checked": 64,
+        "skippedUnsupported": 0,
+        "divergences": 0
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "d23330220902",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 71.3
+    },
+    {
+      "game": "air-hockey",
+      "id": "air-hockey-rtdb-meta",
+      "kind": "transition",
+      "source": "games/air-hockey/policies/air-hockey-rtdb-meta.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "rtdb",
+        "total": 9,
+        "lowered": 8,
+        "residual": 1
+      },
+      "split": {
+        "target": "rtdb",
+        "supported": true,
+        "mode": "basic-{before:data,after:newData}",
+        "ok": true,
+        "checked": 27,
+        "skippedUnsupported": 37,
+        "divergences": 0
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "4568c703f58f",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 352.6
+    },
+    {
+      "game": "air-hockey",
+      "id": "air-hockey-rtdb-frame",
+      "kind": "transition",
+      "source": "games/air-hockey/policies/air-hockey-rtdb-frame.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "rtdb",
+        "total": 19,
+        "lowered": 15,
+        "residual": 4
+      },
+      "split": {
+        "target": "rtdb",
+        "supported": true,
+        "mode": "basic-{before:data,after:newData}",
+        "ok": true,
+        "checked": 6,
+        "skippedUnsupported": 58,
+        "divergences": 0
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "cc80a8fbbb13",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 310.4
+    },
+    {
+      "game": "air-hockey",
+      "id": "air-hockey-rtdb-guest-mallet",
+      "kind": "transition",
+      "source": "games/air-hockey/policies/air-hockey-rtdb-guest-mallet.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "rtdb",
+        "total": 7,
+        "lowered": 6,
+        "residual": 1
+      },
+      "split": {
+        "target": "rtdb",
+        "supported": true,
+        "mode": "basic-{before:data,after:newData}",
+        "ok": true,
+        "checked": 43,
+        "skippedUnsupported": 21,
+        "divergences": 0
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "6517a6dbbca6",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 125.3
+    },
+    {
+      "game": "air-hockey",
+      "id": "air-hockey-rtdb-score",
+      "kind": "transition",
+      "source": "games/air-hockey/policies/air-hockey-rtdb-score.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "rtdb",
+        "total": 9,
+        "lowered": 8,
+        "residual": 1
+      },
+      "split": {
+        "target": "rtdb",
+        "supported": true,
+        "mode": "basic-{before:data,after:newData}",
+        "ok": true,
+        "checked": 31,
+        "skippedUnsupported": 33,
+        "divergences": 0
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "c49eec1de5c3",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 196.2
+    },
+    {
+      "game": "air-hockey",
+      "id": "air-hockey-rtdb-presence",
+      "kind": "transition",
+      "source": "games/air-hockey/policies/air-hockey-rtdb-presence.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "rtdb",
+        "total": 4,
+        "lowered": 4,
+        "residual": 0
+      },
+      "split": {
+        "target": "rtdb",
+        "supported": true,
+        "mode": "basic-{before:data,after:newData}",
+        "ok": true,
+        "checked": 64,
+        "skippedUnsupported": 0,
+        "divergences": 0
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "520c07f59972",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 93
+    },
+    {
+      "game": "battleship",
+      "id": "battleship-logic",
+      "kind": "module",
+      "source": "games/battleship/policies/battleship-logic.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 36,
+      "fuzzPassed": 36,
+      "divergences": 0,
+      "moduleExportInfo": {
+        "exports": 18,
+        "casesRun": 36,
+        "coverage": {
+          "okCount": 22,
+          "evalErrorCount": 14,
+          "resourceLimitCount": 0,
+          "explicitFailCount": 0,
+          "fuzzedExports": [
+            "collection",
+            "boardSize",
+            "fleet",
+            "fleetCells",
+            "shipNames",
+            "matchPath",
+            "shipCells",
+            "inBounds",
+            "canPlace",
+            "boardDoc",
+            "validFleet",
+            "createdMatch",
+            "joinOps",
+            "readyOps",
+            "shotId",
+            "shotUpdate",
+            "shotOps",
+            "shipAt"
+          ],
+          "unfuzzedExports": [],
+          "byExport": {
+            "collection": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "boardSize": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "fleet": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "fleetCells": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "shipNames": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "matchPath": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "shipCells": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "inBounds": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "canPlace": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "boardDoc": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "validFleet": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "createdMatch": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "joinOps": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "readyOps": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "shotId": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "shotUpdate": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "shotOps": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "shipAt": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            }
+          },
+          "warnings": []
+        }
+      },
+      "placement": null,
+      "split": null,
+      "guard": null,
+      "ms": 258
+    },
+    {
+      "game": "battleship",
+      "id": "battleship-fleet-valid",
+      "kind": "function",
+      "source": "games/battleship/policies/battleship-fleet-valid.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": null,
+      "split": null,
+      "guard": null,
+      "ms": 178.3
+    },
+    {
+      "game": "battleship",
+      "id": "battleship-create",
+      "kind": "transition",
+      "source": "games/battleship/policies/battleship-create.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "firestore",
+        "total": 13,
+        "lowered": 13,
+        "residual": 0
+      },
+      "split": {
+        "target": "firestore",
+        "supported": true,
+        "ok": true,
+        "checked": 2,
+        "skippedUnsupported": 62,
+        "divergences": 0
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "f6ed9638127f",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 374.2
+    },
+    {
+      "game": "battleship",
+      "id": "battleship-join",
+      "kind": "transition",
+      "source": "games/battleship/policies/battleship-join.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "firestore",
+        "total": 7,
+        "lowered": 7,
+        "residual": 0
+      },
+      "split": {
+        "target": "firestore",
+        "supported": true,
+        "ok": true,
+        "checked": 0,
+        "skippedUnsupported": 64,
+        "divergences": 0
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "782d999c129c",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 163.5
+    },
+    {
+      "game": "battleship",
+      "id": "battleship-cancel",
+      "kind": "transition",
+      "source": "games/battleship/policies/battleship-cancel.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "firestore",
+        "total": 3,
+        "lowered": 3,
+        "residual": 0
+      },
+      "split": {
+        "target": "firestore",
+        "supported": true,
+        "ok": true,
+        "checked": 2,
+        "skippedUnsupported": 62,
+        "divergences": 0
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "0467b60f2822",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 127.3
+    },
+    {
+      "game": "battleship",
+      "id": "battleship-ready",
+      "kind": "transition",
+      "source": "games/battleship/policies/battleship-ready.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "firestore",
+        "total": 7,
+        "lowered": 7,
+        "residual": 0
+      },
+      "split": {
+        "target": "firestore",
+        "supported": true,
+        "ok": true,
+        "checked": 1,
+        "skippedUnsupported": 63,
+        "divergences": 0
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "2a634b858ef5",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 340.9
+    },
+    {
+      "game": "battleship",
+      "id": "battleship-board-create",
+      "kind": "transition",
+      "source": "games/battleship/policies/battleship-board-create.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "firestore",
+        "total": 8,
+        "lowered": 8,
+        "residual": 0
+      },
+      "split": {
+        "target": "firestore",
+        "supported": false,
+        "reason": "unsupported binding(s): uid, get(/databases/$(db)/documents/battleship/$(id)).data.host, get(/databases/$(db)/documents/battleship/$(id)).data.guest"
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "066c2d8c7d36",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 101.1
+    },
+    {
+      "game": "battleship",
+      "id": "battleship-board-read",
+      "kind": "transition",
+      "source": "games/battleship/policies/battleship-board-read.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "firestore",
+        "total": 2,
+        "lowered": 2,
+        "residual": 0
+      },
+      "split": {
+        "target": "firestore",
+        "supported": false,
+        "reason": "unsupported binding(s): uid, get(/databases/$(db)/documents/battleship/$(id)).data.status"
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "26c66bc14dab",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 49.3
+    },
+    {
+      "game": "battleship",
+      "id": "battleship-shot-create",
+      "kind": "transition",
+      "source": "games/battleship/policies/battleship-shot-create.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "firestore",
+        "total": 12,
+        "lowered": 12,
+        "residual": 0
+      },
+      "split": {
+        "target": "firestore",
+        "supported": false,
+        "reason": "unsupported binding(s): shotId, prefix, cell"
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "60058426ba7d",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 153.1
+    },
+    {
+      "game": "battleship",
+      "id": "battleship-shot",
+      "kind": "transition",
+      "source": "games/battleship/policies/battleship-shot.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "firestore",
+        "total": 8,
+        "lowered": 8,
+        "residual": 0
+      },
+      "split": {
+        "target": "firestore",
+        "supported": true,
+        "ok": true,
+        "checked": 3,
+        "skippedUnsupported": 61,
+        "divergences": 0
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "30c65f502699",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 399.6
+    },
+    {
+      "game": "battleship",
+      "id": "battleship-shot-ref",
+      "kind": "transition",
+      "source": "games/battleship/policies/battleship-shot-ref.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "firestore",
+        "total": 2,
+        "lowered": 2,
+        "residual": 0
+      },
+      "split": {
+        "target": "firestore",
+        "supported": false,
+        "reason": "unsupported binding(s): getAfter(/databases/$(db)/documents/battleship/$(id)/shots/$(request.resource.data.lastShot)).data.by, getAfter(/databases/$(db)/documents/battleship/$(id)/shots/$(request.resource.data.lastShot)).data.hit"
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "4c7d815f3132",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 73.8
+    },
+    {
+      "game": "checkers",
+      "id": "checkers-logic",
+      "kind": "module",
+      "source": "games/checkers/policies/checkers-logic.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": {
+        "exports": 16,
+        "casesRun": 32,
+        "coverage": {
+          "okCount": 10,
+          "evalErrorCount": 22,
+          "resourceLimitCount": 0,
+          "explicitFailCount": 0,
+          "fuzzedExports": [
+            "squareName",
+            "squareOf",
+            "isPlayable",
+            "sideOf",
+            "initialPosition",
+            "legalMoves",
+            "applyMove",
+            "isLegal",
+            "hasLost",
+            "sideOfSeat",
+            "toMap",
+            "fromMap",
+            "positionOf",
+            "initialFields",
+            "moveUpdate",
+            "verifyMove"
+          ],
+          "unfuzzedExports": [],
+          "byExport": {
+            "squareName": {
+              "cases": 2,
+              "ok": 1,
+              "evalError": 1,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "squareOf": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "isPlayable": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "sideOf": {
+              "cases": 2,
+              "ok": 1,
+              "evalError": 1,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "initialPosition": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "legalMoves": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "applyMove": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "isLegal": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "hasLost": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "sideOfSeat": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "toMap": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "fromMap": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "positionOf": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "initialFields": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "moveUpdate": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "verifyMove": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            }
+          },
+          "warnings": []
+        }
+      },
+      "placement": null,
+      "split": null,
+      "guard": null,
+      "ms": 494.1
+    },
+    {
+      "game": "checkers",
+      "id": "checkers-single-hop",
+      "kind": "function",
+      "source": "games/checkers/policies/checkers-single-hop.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": null,
+      "split": null,
+      "guard": null,
+      "ms": 69
+    },
+    {
+      "game": "checkers",
+      "id": "checkers-piece-move",
+      "kind": "function",
+      "source": "games/checkers/policies/checkers-piece-move.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": null,
+      "split": null,
+      "guard": null,
+      "ms": 61.5
+    },
+    {
+      "game": "checkers",
+      "id": "checkers-create",
+      "kind": "transition",
+      "source": "games/checkers/policies/checkers-create.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "firestore",
+        "total": 7,
+        "lowered": 7,
+        "residual": 0
+      },
+      "split": {
+        "target": "firestore",
+        "supported": true,
+        "ok": true,
+        "checked": 64,
+        "skippedUnsupported": 0,
+        "divergences": 0
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "ecd983767332",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 404.1
+    },
+    {
+      "game": "checkers",
+      "id": "checkers-move",
+      "kind": "transition",
+      "source": "games/checkers/policies/checkers-move.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "firestore",
+        "total": 11,
+        "lowered": 11,
+        "residual": 0
+      },
+      "split": {
+        "target": "firestore",
+        "supported": true,
+        "ok": true,
+        "checked": 2,
+        "skippedUnsupported": 62,
+        "divergences": 0
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "1b126d3e62a4",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 379.4
+    },
+    {
+      "game": "chess",
+      "id": "chess-logic",
+      "kind": "module",
+      "source": "games/chess/policies/chess-logic.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": {
+        "exports": 16,
+        "casesRun": 32,
+        "coverage": {
+          "okCount": 7,
+          "evalErrorCount": 25,
+          "resourceLimitCount": 0,
+          "explicitFailCount": 0,
+          "fuzzedExports": [
+            "squareName",
+            "squareOf",
+            "initialPosition",
+            "attacked",
+            "inCheck",
+            "applyMove",
+            "legalMoves",
+            "isLegal",
+            "outcome",
+            "colorOf",
+            "toMap",
+            "fromMap",
+            "positionOf",
+            "initialFields",
+            "moveUpdate",
+            "verifyMove"
+          ],
+          "unfuzzedExports": [],
+          "byExport": {
+            "squareName": {
+              "cases": 2,
+              "ok": 1,
+              "evalError": 1,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "squareOf": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "initialPosition": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "attacked": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "inCheck": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "applyMove": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "legalMoves": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "isLegal": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "outcome": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "colorOf": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "toMap": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "fromMap": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "positionOf": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "initialFields": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "moveUpdate": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "verifyMove": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            }
+          },
+          "warnings": []
+        }
+      },
+      "placement": null,
+      "split": null,
+      "guard": null,
+      "ms": 1865.9
+    },
+    {
+      "game": "chess",
+      "id": "chess-move-piece-valid",
+      "kind": "function",
+      "source": "games/chess/policies/chess-move-piece-valid.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": null,
+      "split": null,
+      "guard": null,
+      "ms": 50.4
+    },
+    {
+      "game": "chess",
+      "id": "chess-castle-squares",
+      "kind": "function",
+      "source": "games/chess/policies/chess-castle-squares.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": null,
+      "split": null,
+      "guard": null,
+      "ms": 33
+    },
+    {
+      "game": "chess",
+      "id": "chess-en-passant-squares",
+      "kind": "function",
+      "source": "games/chess/policies/chess-en-passant-squares.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": null,
+      "split": null,
+      "guard": null,
+      "ms": 27.7
+    },
+    {
+      "game": "chess",
+      "id": "chess-create",
+      "kind": "transition",
+      "source": "games/chess/policies/chess-create.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "firestore",
+        "total": 11,
+        "lowered": 11,
+        "residual": 0
+      },
+      "split": {
+        "target": "firestore",
+        "supported": true,
+        "ok": true,
+        "checked": 64,
+        "skippedUnsupported": 0,
+        "divergences": 0
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "1dcda9c18b49",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 706.3
+    },
+    {
+      "game": "chess",
+      "id": "chess-move",
+      "kind": "transition",
+      "source": "games/chess/policies/chess-move.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "firestore",
+        "total": 15,
+        "lowered": 15,
+        "residual": 0
+      },
+      "split": {
+        "target": "firestore",
+        "supported": true,
+        "ok": true,
+        "checked": 1,
+        "skippedUnsupported": 63,
+        "divergences": 0
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "af7b85290821",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 472.5
+    },
+    {
+      "game": "pool",
+      "id": "pool-physics",
+      "kind": "module",
+      "source": "games/pool/policies/pool-physics.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": {
+        "exports": 7,
+        "casesRun": 32,
+        "coverage": {
+          "okCount": 20,
+          "evalErrorCount": 11,
+          "resourceLimitCount": 1,
+          "explicitFailCount": 0,
+          "fuzzedExports": [
+            "pocketCenters",
+            "headSpot",
+            "buildRack",
+            "validShot",
+            "initSim",
+            "stepChunk",
+            "finalizeSim"
+          ],
+          "unfuzzedExports": [],
+          "byExport": {
+            "pocketCenters": {
+              "cases": 5,
+              "ok": 5,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "headSpot": {
+              "cases": 5,
+              "ok": 5,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "buildRack": {
+              "cases": 5,
+              "ok": 5,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "validShot": {
+              "cases": 5,
+              "ok": 5,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "initSim": {
+              "cases": 4,
+              "ok": 0,
+              "evalError": 4,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "stepChunk": {
+              "cases": 4,
+              "ok": 0,
+              "evalError": 3,
+              "resourceLimit": 1,
+              "explicitFail": 0
+            },
+            "finalizeSim": {
+              "cases": 4,
+              "ok": 0,
+              "evalError": 4,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            }
+          },
+          "warnings": []
+        }
+      },
+      "placement": null,
+      "split": null,
+      "guard": null,
+      "ms": 524.7
+    },
+    {
+      "game": "pool",
+      "id": "pool-logic",
+      "kind": "module",
+      "source": "games/pool/policies/pool-logic.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": {
+        "exports": 9,
+        "casesRun": 32,
+        "coverage": {
+          "okCount": 29,
+          "evalErrorCount": 3,
+          "resourceLimitCount": 0,
+          "explicitFailCount": 0,
+          "fuzzedExports": [
+            "solids",
+            "stripes",
+            "initialFields",
+            "groupOf",
+            "groupBalls",
+            "shotUpdate",
+            "verifyShotResult",
+            "legalMoves",
+            "outcome"
+          ],
+          "unfuzzedExports": [],
+          "byExport": {
+            "solids": {
+              "cases": 4,
+              "ok": 4,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "stripes": {
+              "cases": 4,
+              "ok": 4,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "initialFields": {
+              "cases": 4,
+              "ok": 4,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "groupOf": {
+              "cases": 4,
+              "ok": 4,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "groupBalls": {
+              "cases": 4,
+              "ok": 4,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "shotUpdate": {
+              "cases": 3,
+              "ok": 0,
+              "evalError": 3,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "verifyShotResult": {
+              "cases": 3,
+              "ok": 3,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "legalMoves": {
+              "cases": 3,
+              "ok": 3,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "outcome": {
+              "cases": 3,
+              "ok": 3,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            }
+          },
+          "warnings": []
+        }
+      },
+      "placement": null,
+      "split": null,
+      "guard": null,
+      "ms": 83.3
+    },
+    {
+      "game": "pool",
+      "id": "pool-create",
+      "kind": "transition",
+      "source": "games/pool/policies/pool-create.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "firestore",
+        "total": 11,
+        "lowered": 11,
+        "residual": 0
+      },
+      "split": {
+        "target": "firestore",
+        "supported": true,
+        "ok": true,
+        "checked": 64,
+        "skippedUnsupported": 0,
+        "divergences": 0
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "89762030e717",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 459.4
+    },
+    {
+      "game": "pool",
+      "id": "pool-shot-core",
+      "kind": "transition",
+      "source": "games/pool/policies/pool-shot-core.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "firestore",
+        "total": 22,
+        "lowered": 22,
+        "residual": 0
+      },
+      "split": {
+        "target": "firestore",
+        "supported": true,
+        "ok": true,
+        "checked": 1,
+        "skippedUnsupported": 63,
+        "divergences": 0
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "f455519b92ce",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 859.5
+    },
+    {
+      "game": "pool",
+      "id": "pool-shot",
+      "kind": "transition",
+      "source": "games/pool/policies/pool-shot.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "firestore",
+        "total": 3,
+        "lowered": 3,
+        "residual": 0
+      },
+      "split": {
+        "target": "firestore",
+        "supported": true,
+        "ok": true,
+        "checked": 64,
+        "skippedUnsupported": 0,
+        "divergences": 0
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "761cf5252b0f",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 151
+    },
+    {
+      "game": "pool",
+      "id": "pool-finish",
+      "kind": "transition",
+      "source": "games/pool/policies/pool-finish.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "firestore",
+        "total": 3,
+        "lowered": 3,
+        "residual": 0
+      },
+      "split": {
+        "target": "firestore",
+        "supported": true,
+        "ok": true,
+        "checked": 64,
+        "skippedUnsupported": 0,
+        "divergences": 0
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "50ada1a04135",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 331.6
+    },
+    {
+      "game": "reversi",
+      "id": "reversi-logic",
+      "kind": "module",
+      "source": "games/reversi/policies/reversi-logic.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 60,
+      "fuzzPassed": 60,
+      "divergences": 0,
+      "moduleExportInfo": {
+        "exports": 30,
+        "casesRun": 60,
+        "coverage": {
+          "okCount": 24,
+          "evalErrorCount": 36,
+          "resourceLimitCount": 0,
+          "explicitFailCount": 0,
+          "fuzzedExports": [
+            "directions",
+            "other",
+            "fileOf",
+            "rankOf",
+            "squareAt",
+            "squareName",
+            "squareOfName",
+            "initialPosition",
+            "reach",
+            "flipsIn",
+            "runsOf",
+            "isLegal",
+            "legalMoves",
+            "applyMove",
+            "counts",
+            "next",
+            "matchPath",
+            "sideOfSeat",
+            "squareKey",
+            "squareOfKey",
+            "toMap",
+            "fromMap",
+            "positionOf",
+            "initialFields",
+            "moveUpdate",
+            "passUpdate",
+            "moveOps",
+            "passOps",
+            "mustPass",
+            "verifyMove"
+          ],
+          "unfuzzedExports": [],
+          "byExport": {
+            "directions": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "other": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "fileOf": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "rankOf": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "squareAt": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "squareName": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "squareOfName": {
+              "cases": 2,
+              "ok": 1,
+              "evalError": 1,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "initialPosition": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "reach": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "flipsIn": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "runsOf": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "isLegal": {
+              "cases": 2,
+              "ok": 1,
+              "evalError": 1,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "legalMoves": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "applyMove": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "counts": {
+              "cases": 2,
+              "ok": 1,
+              "evalError": 1,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "next": {
+              "cases": 2,
+              "ok": 1,
+              "evalError": 1,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "matchPath": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "sideOfSeat": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "squareKey": {
+              "cases": 2,
+              "ok": 1,
+              "evalError": 1,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "squareOfKey": {
+              "cases": 2,
+              "ok": 1,
+              "evalError": 1,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "toMap": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "fromMap": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "positionOf": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "initialFields": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "moveUpdate": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "passUpdate": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "moveOps": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "passOps": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "mustPass": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "verifyMove": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            }
+          },
+          "warnings": []
+        }
+      },
+      "placement": null,
+      "split": null,
+      "guard": null,
+      "ms": 1968.6
+    },
+    {
+      "game": "reversi",
+      "id": "reversi-placement-check",
+      "kind": "function",
+      "source": "games/reversi/policies/reversi-placement-check.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": null,
+      "split": null,
+      "guard": null,
+      "ms": 25
+    },
+    {
+      "game": "reversi",
+      "id": "reversi-flips-and-counts",
+      "kind": "function",
+      "source": "games/reversi/policies/reversi-flips-and-counts.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": null,
+      "split": null,
+      "guard": null,
+      "ms": 26.8
+    },
+    {
+      "game": "reversi",
+      "id": "reversi-result",
+      "kind": "function",
+      "source": "games/reversi/policies/reversi-result.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": null,
+      "split": null,
+      "guard": null,
+      "ms": 23.7
+    },
+    {
+      "game": "reversi",
+      "id": "reversi-create",
+      "kind": "transition",
+      "source": "games/reversi/policies/reversi-create.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "firestore",
+        "total": 15,
+        "lowered": 15,
+        "residual": 0
+      },
+      "split": {
+        "target": "firestore",
+        "supported": true,
+        "ok": true,
+        "checked": 64,
+        "skippedUnsupported": 0,
+        "divergences": 0
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "8b438ac54f80",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 661
+    },
+    {
+      "game": "reversi",
+      "id": "reversi-move",
+      "kind": "transition",
+      "source": "games/reversi/policies/reversi-move.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "firestore",
+        "total": 8,
+        "lowered": 8,
+        "residual": 0
+      },
+      "split": {
+        "target": "firestore",
+        "supported": true,
+        "ok": true,
+        "checked": 1,
+        "skippedUnsupported": 63,
+        "divergences": 0
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "1338ea9573a6",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 312.1
+    },
+    {
+      "game": "reversi",
+      "id": "reversi-pass",
+      "kind": "transition",
+      "source": "games/reversi/policies/reversi-pass.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "firestore",
+        "total": 8,
+        "lowered": 8,
+        "residual": 0
+      },
+      "split": {
+        "target": "firestore",
+        "supported": true,
+        "ok": true,
+        "checked": 3,
+        "skippedUnsupported": 61,
+        "divergences": 0
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "53335eabde8d",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 254.9
+    },
+    {
+      "game": "sokoban",
+      "id": "sokoban",
+      "kind": "module",
+      "source": "games/sokoban/policies/sokoban.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 54,
+      "fuzzPassed": 54,
+      "divergences": 0,
+      "moduleExportInfo": {
+        "exports": 27,
+        "casesRun": 54,
+        "coverage": {
+          "okCount": 11,
+          "evalErrorCount": 43,
+          "resourceLimitCount": 0,
+          "explicitFailCount": 0,
+          "fuzzedExports": [
+            "collection",
+            "maxMoves",
+            "contentType",
+            "dirs",
+            "evalNode4",
+            "evalNode6",
+            "evalNode4P",
+            "evalNode6PB",
+            "evalNode6PO",
+            "parseLevel",
+            "neighbor",
+            "evalNode",
+            "step",
+            "isSolved",
+            "letter",
+            "countPushes",
+            "replayChunk",
+            "replay",
+            "scoresPath",
+            "scorePath",
+            "objectPath",
+            "buildSolveWrites",
+            "solveWrites",
+            "improves",
+            "compareRankKey",
+            "verifyReplayResult",
+            "verifyEntry"
+          ],
+          "unfuzzedExports": [],
+          "byExport": {
+            "collection": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "maxMoves": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "contentType": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "dirs": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "evalNode4": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "evalNode6": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "evalNode4P": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "evalNode6PB": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "evalNode6PO": {
+              "cases": 2,
+              "ok": 1,
+              "evalError": 1,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "parseLevel": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "neighbor": {
+              "cases": 2,
+              "ok": 1,
+              "evalError": 1,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "evalNode": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "step": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "isSolved": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "letter": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "countPushes": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "replayChunk": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "replay": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "scoresPath": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "scorePath": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "objectPath": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "buildSolveWrites": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "solveWrites": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "improves": {
+              "cases": 2,
+              "ok": 1,
+              "evalError": 1,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "compareRankKey": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "verifyReplayResult": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "verifyEntry": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            }
+          },
+          "warnings": []
+        }
+      },
+      "placement": null,
+      "split": null,
+      "guard": null,
+      "ms": 1380.8
+    },
+    {
+      "game": "sokoban",
+      "id": "sokoban-score",
+      "kind": "transition",
+      "source": "games/sokoban/policies/sokoban-score.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "firestore",
+        "total": 13,
+        "lowered": 13,
+        "residual": 0
+      },
+      "split": {
+        "target": "firestore",
+        "supported": false,
+        "reason": "unsupported binding(s): uid, level"
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "7a7c34e1be6d",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 158.8
+    },
+    {
+      "game": "sokoban",
+      "id": "sokoban-improve",
+      "kind": "transition",
+      "source": "games/sokoban/policies/sokoban-improve.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "firestore",
+        "total": 3,
+        "lowered": 3,
+        "residual": 0
+      },
+      "split": {
+        "target": "firestore",
+        "supported": true,
+        "ok": true,
+        "checked": 64,
+        "skippedUnsupported": 0,
+        "divergences": 0
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "654b160d4176",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 202
+    },
+    {
+      "game": "sokoban",
+      "id": "sokoban-storage",
+      "kind": "transition",
+      "source": "games/sokoban/policies/sokoban-storage.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "storage",
+        "total": 7,
+        "lowered": 7,
+        "residual": 0
+      },
+      "split": {
+        "target": "storage",
+        "supported": false,
+        "reason": "Storage cross-service firestore.get + path parameter bindings unsupported in provePolicy split evaluator"
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "70e59eee7778",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 74.2
+    },
+    {
+      "game": "tictactoe",
+      "id": "tictactoe-logic",
+      "kind": "module",
+      "source": "games/tictactoe/policies/tictactoe-logic.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": {
+        "exports": 10,
+        "casesRun": 32,
+        "coverage": {
+          "okCount": 13,
+          "evalErrorCount": 18,
+          "resourceLimitCount": 0,
+          "explicitFailCount": 1,
+          "fuzzedExports": [
+            "cellName",
+            "cellNames",
+            "lines",
+            "initialBoard",
+            "legalMoves",
+            "applyMove",
+            "winner",
+            "outcome",
+            "toFields",
+            "fromBoardMap"
+          ],
+          "unfuzzedExports": [],
+          "byExport": {
+            "cellName": {
+              "cases": 4,
+              "ok": 3,
+              "evalError": 1,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "cellNames": {
+              "cases": 4,
+              "ok": 4,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "lines": {
+              "cases": 3,
+              "ok": 3,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "initialBoard": {
+              "cases": 3,
+              "ok": 3,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "legalMoves": {
+              "cases": 3,
+              "ok": 0,
+              "evalError": 3,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "applyMove": {
+              "cases": 3,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 1
+            },
+            "winner": {
+              "cases": 3,
+              "ok": 0,
+              "evalError": 3,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "outcome": {
+              "cases": 3,
+              "ok": 0,
+              "evalError": 3,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "toFields": {
+              "cases": 3,
+              "ok": 0,
+              "evalError": 3,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "fromBoardMap": {
+              "cases": 3,
+              "ok": 0,
+              "evalError": 3,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            }
+          },
+          "warnings": []
+        }
+      },
+      "placement": null,
+      "split": null,
+      "guard": null,
+      "ms": 105.7
+    },
+    {
+      "game": "tictactoe",
+      "id": "tictactoe-has-line",
+      "kind": "function",
+      "source": "games/tictactoe/policies/tictactoe-has-line.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": null,
+      "split": null,
+      "guard": null,
+      "ms": 72
+    },
+    {
+      "game": "tictactoe",
+      "id": "tictactoe-create",
+      "kind": "transition",
+      "source": "games/tictactoe/policies/tictactoe-create.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "firestore",
+        "total": 8,
+        "lowered": 8,
+        "residual": 0
+      },
+      "split": {
+        "target": "firestore",
+        "supported": true,
+        "ok": true,
+        "checked": 64,
+        "skippedUnsupported": 0,
+        "divergences": 0
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "0350b48e5ab5",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 293.2
+    },
+    {
+      "game": "tictactoe",
+      "id": "tictactoe-move",
+      "kind": "transition",
+      "source": "games/tictactoe/policies/tictactoe-move.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "firestore",
+        "total": 8,
+        "lowered": 8,
+        "residual": 0
+      },
+      "split": {
+        "target": "firestore",
+        "supported": true,
+        "ok": true,
+        "checked": 3,
+        "skippedUnsupported": 61,
+        "divergences": 0
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "b091350e2c5e",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 267.9
+    },
+    {
+      "game": "tictactoe",
+      "id": "tictactoe-draw",
+      "kind": "transition",
+      "source": "games/tictactoe/policies/tictactoe-draw.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "firestore",
+        "total": 2,
+        "lowered": 2,
+        "residual": 0
+      },
+      "split": {
+        "target": "firestore",
+        "supported": true,
+        "ok": true,
+        "checked": 64,
+        "skippedUnsupported": 0,
+        "divergences": 0
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "c6ed7f0b1075",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 79.6
+    },
+    {
+      "game": "uno",
+      "id": "uno",
+      "kind": "module",
+      "source": "games/uno/policies/uno.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 50,
+      "fuzzPassed": 50,
+      "divergences": 0,
+      "moduleExportInfo": {
+        "exports": 25,
+        "casesRun": 50,
+        "coverage": {
+          "okCount": 21,
+          "evalErrorCount": 27,
+          "resourceLimitCount": 0,
+          "explicitFailCount": 2,
+          "fuzzedExports": [
+            "colors",
+            "colorNames",
+            "deckSize",
+            "handSize",
+            "maxPlayers",
+            "collection",
+            "colorOf",
+            "valueOf",
+            "isWild",
+            "fullDeck",
+            "shuffleDeck",
+            "canPlay",
+            "frameFor",
+            "cardFrames",
+            "matchPath",
+            "createdMatch",
+            "joinOps",
+            "startOps",
+            "deckOpsChunk",
+            "dealOps",
+            "afterPlay",
+            "playOpsPlan",
+            "afterDraw",
+            "drawOpsPlan",
+            "handIndexes"
+          ],
+          "unfuzzedExports": [],
+          "byExport": {
+            "colors": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "colorNames": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "deckSize": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "handSize": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "maxPlayers": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "collection": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "colorOf": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "valueOf": {
+              "cases": 2,
+              "ok": 1,
+              "evalError": 1,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "isWild": {
+              "cases": 2,
+              "ok": 1,
+              "evalError": 1,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "fullDeck": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "shuffleDeck": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "canPlay": {
+              "cases": 2,
+              "ok": 1,
+              "evalError": 1,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "frameFor": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "cardFrames": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "matchPath": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "createdMatch": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "joinOps": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 2
+            },
+            "startOps": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "deckOpsChunk": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "dealOps": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "afterPlay": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "playOpsPlan": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "afterDraw": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "drawOpsPlan": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "handIndexes": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            }
+          },
+          "warnings": []
+        }
+      },
+      "placement": null,
+      "split": null,
+      "guard": null,
+      "ms": 448.7
+    },
+    {
+      "game": "uno",
+      "id": "uno-deal-top-matches",
+      "kind": "function",
+      "source": "games/uno/policies/uno-deal-top-matches.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": null,
+      "split": null,
+      "guard": null,
+      "ms": 26
+    },
+    {
+      "game": "uno",
+      "id": "uno-counts-moved",
+      "kind": "function",
+      "source": "games/uno/policies/uno-counts-moved.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": null,
+      "split": null,
+      "guard": null,
+      "ms": 51.6
+    },
+    {
+      "game": "uno",
+      "id": "uno-play-card-check",
+      "kind": "function",
+      "source": "games/uno/policies/uno-play-card-check.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": null,
+      "split": null,
+      "guard": null,
+      "ms": 81.7
+    },
+    {
+      "game": "uno",
+      "id": "uno-draw-computed",
+      "kind": "function",
+      "source": "games/uno/policies/uno-draw-computed.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": null,
+      "split": null,
+      "guard": null,
+      "ms": 91.9
+    },
+    {
+      "game": "uno",
+      "id": "uno-draws-create-check",
+      "kind": "function",
+      "source": "games/uno/policies/uno-draws-create-check.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": null,
+      "split": null,
+      "guard": null,
+      "ms": 47.5
+    },
+    {
+      "game": "uno",
+      "id": "uno-played-create-check",
+      "kind": "function",
+      "source": "games/uno/policies/uno-played-create-check.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": null,
+      "split": null,
+      "guard": null,
+      "ms": 39.5
+    },
+    {
+      "game": "uno",
+      "id": "uno-signed-in",
+      "kind": "transition",
+      "source": "games/uno/policies/uno-signed-in.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "firestore",
+        "total": 1,
+        "lowered": 1,
+        "residual": 0
+      },
+      "split": {
+        "target": "firestore",
+        "supported": true,
+        "ok": true,
+        "checked": 6,
+        "skippedUnsupported": 58,
+        "divergences": 0
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "f40ac2c1442f",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 54.3
+    },
+    {
+      "game": "uno",
+      "id": "uno-create",
+      "kind": "transition",
+      "source": "games/uno/policies/uno-create.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "firestore",
+        "total": 15,
+        "lowered": 15,
+        "residual": 0
+      },
+      "split": {
+        "target": "firestore",
+        "supported": true,
+        "ok": true,
+        "checked": 10,
+        "skippedUnsupported": 54,
+        "divergences": 0
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "baddd40757b4",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 367.3
+    },
+    {
+      "game": "uno",
+      "id": "uno-join",
+      "kind": "transition",
+      "source": "games/uno/policies/uno-join.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "firestore",
+        "total": 6,
+        "lowered": 6,
+        "residual": 0
+      },
+      "split": {
+        "target": "firestore",
+        "supported": true,
+        "ok": true,
+        "checked": 17,
+        "skippedUnsupported": 47,
+        "divergences": 0
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "f365b455c5a9",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 176.5
+    },
+    {
+      "game": "uno",
+      "id": "uno-start",
+      "kind": "transition",
+      "source": "games/uno/policies/uno-start.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "firestore",
+        "total": 5,
+        "lowered": 5,
+        "residual": 0
+      },
+      "split": {
+        "target": "firestore",
+        "supported": true,
+        "ok": true,
+        "checked": 20,
+        "skippedUnsupported": 44,
+        "divergences": 0
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "4c88f4e78adf",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 148.9
+    },
+    {
+      "game": "uno",
+      "id": "uno-deal",
+      "kind": "transition",
+      "source": "games/uno/policies/uno-deal.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "firestore",
+        "total": 11,
+        "lowered": 11,
+        "residual": 0
+      },
+      "split": {
+        "target": "firestore",
+        "supported": true,
+        "ok": true,
+        "checked": 17,
+        "skippedUnsupported": 47,
+        "divergences": 0
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "fd8a15c18bf9",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 283.1
+    },
+    {
+      "game": "uno",
+      "id": "uno-play",
+      "kind": "transition",
+      "source": "games/uno/policies/uno-play.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "firestore",
+        "total": 5,
+        "lowered": 5,
+        "residual": 0
+      },
+      "split": {
+        "target": "firestore",
+        "supported": true,
+        "ok": true,
+        "checked": 64,
+        "skippedUnsupported": 0,
+        "divergences": 0
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "7e0a3d13b35f",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 194.5
+    },
+    {
+      "game": "uno",
+      "id": "uno-drawer-owns",
+      "kind": "transition",
+      "source": "games/uno/policies/uno-drawer-owns.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "firestore",
+        "total": 1,
+        "lowered": 1,
+        "residual": 0
+      },
+      "split": {
+        "target": "firestore",
+        "supported": false,
+        "reason": "unsupported binding(s): get(/databases/$(db)/documents/uno/$(id)/draws/$(i)).data.uid"
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "a40aaf2fc565",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 31.9
+    },
+    {
+      "game": "uno",
+      "id": "uno-draw",
+      "kind": "transition",
+      "source": "games/uno/policies/uno-draw.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "firestore",
+        "total": 4,
+        "lowered": 4,
+        "residual": 0
+      },
+      "split": {
+        "target": "firestore",
+        "supported": true,
+        "ok": true,
+        "checked": 64,
+        "skippedUnsupported": 0,
+        "divergences": 0
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "cab803bb7bf9",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 149.5
+    },
+    {
+      "game": "uno",
+      "id": "uno-cancel",
+      "kind": "transition",
+      "source": "games/uno/policies/uno-cancel.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "firestore",
+        "total": 2,
+        "lowered": 2,
+        "residual": 0
+      },
+      "split": {
+        "target": "firestore",
+        "supported": true,
+        "ok": true,
+        "checked": 16,
+        "skippedUnsupported": 48,
+        "divergences": 0
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "068460be1849",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 68.1
+    },
+    {
+      "game": "uno",
+      "id": "uno-deck-create",
+      "kind": "transition",
+      "source": "games/uno/policies/uno-deck-create.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "firestore",
+        "total": 4,
+        "lowered": 4,
+        "residual": 0
+      },
+      "split": {
+        "target": "firestore",
+        "supported": false,
+        "reason": "unsupported binding(s): n, get(/databases/$(db)/documents/uno/$(id)).data.host, get(/databases/$(db)/documents/uno/$(id)).data.status"
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "661c8a00468d",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 80.7
+    },
+    {
+      "game": "uno",
+      "id": "uno-draws-create-schema",
+      "kind": "transition",
+      "source": "games/uno/policies/uno-draws-create-schema.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "firestore",
+        "total": 1,
+        "lowered": 1,
+        "residual": 0
+      },
+      "split": {
+        "target": "firestore",
+        "supported": true,
+        "ok": true,
+        "checked": 64,
+        "skippedUnsupported": 0,
+        "divergences": 0
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "05e207ff90d8",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 87.2
+    },
+    {
+      "game": "uno",
+      "id": "uno-played-create-schema",
+      "kind": "transition",
+      "source": "games/uno/policies/uno-played-create-schema.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "firestore",
+        "total": 2,
+        "lowered": 2,
+        "residual": 0
+      },
+      "split": {
+        "target": "firestore",
+        "supported": true,
+        "ok": true,
+        "checked": 21,
+        "skippedUnsupported": 43,
+        "divergences": 0
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "aac84c35b606",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 87.8
+    },
+    {
+      "game": "yacht",
+      "id": "yacht",
+      "kind": "module",
+      "source": "games/yacht/policies/yacht.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 70,
+      "fuzzPassed": 70,
+      "divergences": 0,
+      "moduleExportInfo": {
+        "exports": 35,
+        "casesRun": 70,
+        "coverage": {
+          "okCount": 27,
+          "evalErrorCount": 43,
+          "resourceLimitCount": 0,
+          "explicitFailCount": 0,
+          "fuzzedExports": [
+            "collection",
+            "maxPlayers",
+            "diceCount",
+            "rollsPerTurn",
+            "noKeep",
+            "categories",
+            "categoryLabels",
+            "freshCard",
+            "points",
+            "unused",
+            "matchPath",
+            "createdMatch",
+            "scoreKey",
+            "emptyNonces",
+            "missingNonces",
+            "totalTurns",
+            "rollInput",
+            "derivedFacesFromHash",
+            "rolledDiceFromHash",
+            "isHex",
+            "afterJoin",
+            "afterStart",
+            "afterCommit",
+            "afterNonce",
+            "afterReveal",
+            "result",
+            "afterScore",
+            "updateOps",
+            "joinOps",
+            "startOps",
+            "commitOps",
+            "nonceOps",
+            "revealOps",
+            "scoreOps",
+            "bestCategory"
+          ],
+          "unfuzzedExports": [],
+          "byExport": {
+            "collection": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "maxPlayers": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "diceCount": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "rollsPerTurn": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "noKeep": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "categories": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "categoryLabels": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "freshCard": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "points": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "unused": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "matchPath": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "createdMatch": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "scoreKey": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "emptyNonces": {
+              "cases": 2,
+              "ok": 1,
+              "evalError": 1,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "missingNonces": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "totalTurns": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "rollInput": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "derivedFacesFromHash": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "rolledDiceFromHash": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "isHex": {
+              "cases": 2,
+              "ok": 2,
+              "evalError": 0,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "afterJoin": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "afterStart": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "afterCommit": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "afterNonce": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "afterReveal": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "result": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "afterScore": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "updateOps": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "joinOps": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "startOps": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "commitOps": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "nonceOps": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "revealOps": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "scoreOps": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            },
+            "bestCategory": {
+              "cases": 2,
+              "ok": 0,
+              "evalError": 2,
+              "resourceLimit": 0,
+              "explicitFail": 0
+            }
+          },
+          "warnings": []
+        }
+      },
+      "placement": null,
+      "split": null,
+      "guard": null,
+      "ms": 510.4
+    },
+    {
+      "game": "yacht",
+      "id": "yacht-start-scores",
+      "kind": "function",
+      "source": "games/yacht/policies/yacht-start-scores.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": null,
+      "split": null,
+      "guard": null,
+      "ms": 40.6
+    },
+    {
+      "game": "yacht",
+      "id": "yacht-empty-nonces",
+      "kind": "function",
+      "source": "games/yacht/policies/yacht-empty-nonces.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": null,
+      "split": null,
+      "guard": null,
+      "ms": 24.1
+    },
+    {
+      "game": "yacht",
+      "id": "yacht-points",
+      "kind": "function",
+      "source": "games/yacht/policies/yacht-points.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": null,
+      "split": null,
+      "guard": null,
+      "ms": 86.3
+    },
+    {
+      "game": "yacht",
+      "id": "yacht-totals-moved",
+      "kind": "function",
+      "source": "games/yacht/policies/yacht-totals-moved.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": null,
+      "split": null,
+      "guard": null,
+      "ms": 51.7
+    },
+    {
+      "game": "yacht",
+      "id": "yacht-final",
+      "kind": "function",
+      "source": "games/yacht/policies/yacht-final.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": null,
+      "split": null,
+      "guard": null,
+      "ms": 77.1
+    },
+    {
+      "game": "yacht",
+      "id": "yacht-score-cell",
+      "kind": "function",
+      "source": "games/yacht/policies/yacht-score-cell.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": null,
+      "split": null,
+      "guard": null,
+      "ms": 22
+    },
+    {
+      "game": "yacht",
+      "id": "yacht-create",
+      "kind": "transition",
+      "source": "games/yacht/policies/yacht-create.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "firestore",
+        "total": 19,
+        "lowered": 19,
+        "residual": 0
+      },
+      "split": {
+        "target": "firestore",
+        "supported": true,
+        "ok": true,
+        "checked": 1,
+        "skippedUnsupported": 63,
+        "divergences": 0
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "f3033b3d3cbf",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 459.7
+    },
+    {
+      "game": "yacht",
+      "id": "yacht-join",
+      "kind": "transition",
+      "source": "games/yacht/policies/yacht-join.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "firestore",
+        "total": 6,
+        "lowered": 6,
+        "residual": 0
+      },
+      "split": {
+        "target": "firestore",
+        "supported": true,
+        "ok": true,
+        "checked": 1,
+        "skippedUnsupported": 63,
+        "divergences": 0
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "7401c7760ce7",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 153.6
+    },
+    {
+      "game": "yacht",
+      "id": "yacht-cancel",
+      "kind": "transition",
+      "source": "games/yacht/policies/yacht-cancel.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "firestore",
+        "total": 3,
+        "lowered": 3,
+        "residual": 0
+      },
+      "split": {
+        "target": "firestore",
+        "supported": true,
+        "ok": true,
+        "checked": 2,
+        "skippedUnsupported": 62,
+        "divergences": 0
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "d388464f78fa",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 77.1
+    },
+    {
+      "game": "yacht",
+      "id": "yacht-start",
+      "kind": "transition",
+      "source": "games/yacht/policies/yacht-start.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "firestore",
+        "total": 7,
+        "lowered": 7,
+        "residual": 0
+      },
+      "split": {
+        "target": "firestore",
+        "supported": true,
+        "ok": true,
+        "checked": 2,
+        "skippedUnsupported": 62,
+        "divergences": 0
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "a2eb2333e5d1",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 205.8
+    },
+    {
+      "game": "yacht",
+      "id": "yacht-commit",
+      "kind": "transition",
+      "source": "games/yacht/policies/yacht-commit.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "firestore",
+        "total": 9,
+        "lowered": 9,
+        "residual": 0
+      },
+      "split": {
+        "target": "firestore",
+        "supported": true,
+        "ok": true,
+        "checked": 2,
+        "skippedUnsupported": 62,
+        "divergences": 0
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "7df3977af9a7",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 217.1
+    },
+    {
+      "game": "yacht",
+      "id": "yacht-nonce",
+      "kind": "transition",
+      "source": "games/yacht/policies/yacht-nonce.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "firestore",
+        "total": 5,
+        "lowered": 5,
+        "residual": 0
+      },
+      "split": {
+        "target": "firestore",
+        "supported": true,
+        "ok": true,
+        "checked": 4,
+        "skippedUnsupported": 60,
+        "divergences": 0
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "8df56cab7ff0",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 131.4
+    },
+    {
+      "game": "yacht",
+      "id": "yacht-reveal",
+      "kind": "transition",
+      "source": "games/yacht/policies/yacht-reveal.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "firestore",
+        "total": 8,
+        "lowered": 8,
+        "residual": 0
+      },
+      "split": {
+        "target": "firestore",
+        "supported": true,
+        "ok": true,
+        "checked": 3,
+        "skippedUnsupported": 61,
+        "divergences": 0
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "abeddf46539c",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 231
+    },
+    {
+      "game": "yacht",
+      "id": "yacht-score",
+      "kind": "transition",
+      "source": "games/yacht/policies/yacht-score.policy",
+      "ok": true,
+      "reportOk": true,
+      "staticOk": true,
+      "standaloneOk": true,
+      "fuzzCases": 32,
+      "fuzzPassed": 32,
+      "divergences": 0,
+      "moduleExportInfo": null,
+      "placement": {
+        "target": "firestore",
+        "total": 9,
+        "lowered": 9,
+        "residual": 0
+      },
+      "split": {
+        "target": "firestore",
+        "supported": true,
+        "ok": true,
+        "checked": 6,
+        "skippedUnsupported": 58,
+        "divergences": 0
+      },
+      "guard": {
+        "enginesMatch": true,
+        "digestMatch": true,
+        "digestPrefix": "f49cffe3b771",
+        "probes": 4,
+        "probeMismatches": 0
+      },
+      "ms": 370.4
+    }
+  ]
+}
