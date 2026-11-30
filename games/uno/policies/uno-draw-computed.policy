@@ -1,0 +1,19 @@
+// Computed draw/pass transition check for `unoDraw` (6 `let`s <= 10).
+// Hoists `k` and `available` in `compileFunction` to avoid eager-`let` expression bloat.
+function unoDrawComputed(before, after) {
+  let k = before.pending > 0 ? before.pending : 1;
+  let available = before.drawIndex + k <= 108 ? k : 108 - before.drawIndex;
+  let bc = before.counts;
+  let ac = after.counts;
+  let t = before.turn;
+  let size = before.players.size();
+  return after.lastAction == (available > 0 ? 'draw' : 'pass')
+    && after.drawIndex == before.drawIndex + available
+    && ac.size() == bc.size()
+    && ac[t] == bc[t] + available
+    && (0 == t || ac[0] == bc[0])
+    && (1 == t || ac[1] == bc[1])
+    && (2 >= bc.size() || 2 == t || ac[2] == bc[2])
+    && (3 >= bc.size() || 3 == t || ac[3] == bc[3])
+    && after.turn == ((t + before.direction * 1) % size + size) % size;
+}

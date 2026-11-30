@@ -1,0 +1,8 @@
+function yachtTotalsMoved(before, after, t, pts) {
+  return after.size() == before.size()
+    && after[t] == before[t] + pts
+    && (0 == t || after[0] == before[0])
+    && (1 == t || after[1] == before[1])
+    && (2 >= before.size() || 2 == t || after[2] == before[2])
+    && (3 >= before.size() || 3 == t || after[3] == before[3]);
+}

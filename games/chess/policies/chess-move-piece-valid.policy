@@ -1,0 +1,11 @@
+// Pure Firestore-lowerable check for chess moving piece, captured target, and
+// promotion validity. Replaces 1-char string slices `[0:1]`/`[1:2]` (disallowed
+// in `.policy` transition/function kinds) with guarded `is string && .size()` +
+// `bracketAccess` for exact parity across Firestore v2, standalone JS, and `pyric`.
+function chessMovePieceValid(piece, target, color, to, promo) {
+  return (piece is string && piece.size() >= 1 && piece[0] == color)
+    && (target == '' || (target is string && target.size() >= 1 && target[0] != color))
+    && (target == '' || (target is string && target.size() >= 2 && target[1] != 'k'))
+    && (promo == '' || (piece == color + 'p' && promo in ['q', 'r', 'b', 'n']
+         && to is string && to.size() >= 2 && to[1] == (color == 'w' ? '8' : '1')));
+}

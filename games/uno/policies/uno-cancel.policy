@@ -1,0 +1,9 @@
+// Host deleting a waiting Uno table.
+transition unoCancelCore {
+  require caller_is_host {
+    return input.uid == before.host;
+  }
+  require status_waiting {
+    return before.status == 'waiting';
+  }
+}

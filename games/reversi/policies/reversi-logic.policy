@@ -1,0 +1,301 @@
+use extension bounded;
+
+// Pure Reversi engine (reversi.ts + logic.ts combined to avoid cross-file helper duplication).
+// Squares are 0..63 with row 0 at the top (rank 8, '81'..'88') and row 7 at the bottom (rank 1, '11'..'18').
+
+export function directions() {
+  return [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]];
+}
+
+export function other(side) {
+  return side == 'd' ? 'l' : 'd';
+}
+
+export function fileOf(sq) {
+  let idx = int(math.floor(sq));
+  return idx % 8;
+}
+
+export function rankOf(sq) {
+  return 8 - int(math.floor(float(sq) / 8.0));
+}
+
+export function squareAt(file, rank) {
+  return (file < 0 || file > 7 || rank < 1 || rank > 8) ? -1 : (8 - rank) * 8 + file;
+}
+
+export function squareName(sq) {
+  let f = fileOf(sq);
+  let r = rankOf(sq);
+  let ch = (f >= 0 && f < 8) ? 'abcdefgh'[f] : 'undefined';
+  return ch + string(r);
+}
+
+export function squareOfName(name) {
+  let len = size(name);
+  let f = len >= 1 ? locate('abcdefgh', name[0]) : -1;
+  let rIdx = len >= 2 ? locate('12345678', name[1]) : -1;
+  return (f < 0 || rIdx < 0) ? -1 : squareAt(f, rIdx + 1);
+}
+
+function filledBoard(cell) {
+  return bounded.map(range(64), idx => cell, 64);
+}
+
+function initialBoard() {
+  let b0 = filledBoard('');
+  let b1 = replaceAt(b0, 35, 'l');
+  let b2 = replaceAt(b1, 28, 'l');
+  let b3 = replaceAt(b2, 27, 'd');
+  return replaceAt(b3, 36, 'd');
+}
+
+export function initialPosition() {
+  return { board: initialBoard(), turn: 'd' };
+}
+
+function stepIsOpp(board, blen, f, r, opp) {
+  let at = squareAt(f, r);
+  return at >= 0 && at < blen && board[at] == opp;
+}
+
+function reachByDelta(board, f, r, opp, df, dr) {
+  let blen = size(board);
+  return bounded.fold(
+    [1, 2, 3, 4, 5, 6, 7],
+    0,
+    (acc, k) => acc != k - 1 ? acc : (stepIsOpp(board, blen, f + k * df, r + k * dr, opp) ? k : acc),
+    7
+  );
+}
+
+export function reach(board, sq, side, dir) {
+  let step = directions()[int(math.floor(dir))];
+  return reachByDelta(board, fileOf(sq), rankOf(sq), other(side), step[0], step[1]);
+}
+
+function flipsInDelta(board, f, r, side, opp, df, dr) {
+  let n = reachByDelta(board, f, r, opp, df, dr);
+  let end = n > 0 ? squareAt(f + (n + 1) * df, r + (n + 1) * dr) : -1;
+  return (n > 0 && end >= 0 && end < size(board) && board[end] == side) ? n : 0;
+}
+
+export function flipsIn(board, sq, side, dir) {
+  let step = directions()[int(math.floor(dir))];
+  return flipsInDelta(board, fileOf(sq), rankOf(sq), side, other(side), step[0], step[1]);
+}
+
+export function runsOf(board, sq, side) {
+  let f = fileOf(sq);
+  let r = rankOf(sq);
+  let opp = other(side);
+  return bounded.map(directions(), step => reachByDelta(board, f, r, opp, step[0], step[1]), 8);
+}
+
+function hasLegalFlip(board, turn, sq) {
+  let f = fileOf(sq);
+  let r = rankOf(sq);
+  let opp = other(turn);
+  return bounded.any(directions(), step => flipsInDelta(board, f, r, turn, opp, step[0], step[1]) > 0, 8);
+}
+
+function isLegalRaw(board, turn, sq) {
+  return sq >= 0 && sq < 64 && sq < size(board) && board[sq] == '' && hasLegalFlip(board, turn, sq);
+}
+
+export function isLegal(pos, sq) {
+  return isLegalRaw(pos.board, pos.turn, int(math.floor(sq)));
+}
+
+export function legalMoves(pos) {
+  return bounded.select(range(64), s => isLegalRaw(pos.board, pos.turn, s), 64);
+}
+
+function flippedInDir(board, f, r, turn, opp, step) {
+  let n = flipsInDelta(board, f, r, turn, opp, step[0], step[1]);
+  return n == 0 ? [] : bounded.map(range(n), j => squareAt(f + (j + 1) * step[0], r + (j + 1) * step[1]), 7);
+}
+
+function applyMoveRaw(board, turn, sq) {
+  let f = fileOf(sq);
+  let r = rankOf(sq);
+  let opp = other(turn);
+  let flipped = bounded.flatMap(directions(), step => flippedInDir(board, f, r, turn, opp, step), 8);
+  let runs = bounded.map(directions(), step => reachByDelta(board, f, r, opp, step[0], step[1]), 8);
+  let afterFlips = bounded.fold(flipped, board, (brd, fsq) => replaceAt(brd, fsq, turn), 64);
+  let placedBoard = replaceAt(afterFlips, sq, turn);
+  return { board: placedBoard, runs: runs, flipped: flipped };
+}
+
+export function applyMove(pos, sq) {
+  return applyMoveRaw(pos.board, pos.turn, int(math.floor(sq)));
+}
+
+export function counts(board) {
+  return {
+    d: bounded.count(board, c => c == 'd', 64),
+    l: bounded.count(board, c => c == 'l', 64),
+  };
+}
+
+function hasAnyMove(board, side) {
+  return bounded.any(range(64), s => isLegalRaw(board, side, s), 64);
+}
+
+export function next(board, toMove) {
+  return hasAnyMove(board, toMove)
+    ? 'move'
+    : (hasAnyMove(board, other(toMove)) ? 'pass' : 'over');
+}
+
+export function matchPath(id) {
+  return 'reversi/' + id;
+}
+
+export function sideOfSeat(seat) {
+  return seat == 'host' ? 'd' : 'l';
+}
+
+function otherSeat(seat) {
+  return seat == 'host' ? 'guest' : 'host';
+}
+
+export function squareKey(sq) {
+  return string(rankOf(sq)) + string(fileOf(sq) + 1);
+}
+
+export function squareOfKey(key) {
+  let len = size(key);
+  let rIdx = len >= 2 ? locate('12345678', key[0]) : -1;
+  let fIdx = len >= 2 ? locate('12345678', key[1]) : -1;
+  return (rIdx < 0 || fIdx < 0) ? -1 : squareAt(fIdx, rIdx + 1);
+}
+
+// Single canonical 64-entry map literal (keys '11'..'88' match ARRAY_INDEX_KEY_RE -> 1 dynamicRecordFallback).
+export function toMap(board) {
+  return {
+    '11': board[56], '12': board[57], '13': board[58], '14': board[59], '15': board[60], '16': board[61], '17': board[62], '18': board[63],
+    '21': board[48], '22': board[49], '23': board[50], '24': board[51], '25': board[52], '26': board[53], '27': board[54], '28': board[55],
+    '31': board[40], '32': board[41], '33': board[42], '34': board[43], '35': board[44], '36': board[45], '37': board[46], '38': board[47],
+    '41': board[32], '42': board[33], '43': board[34], '44': board[35], '45': board[36], '46': board[37], '47': board[38], '48': board[39],
+    '51': board[24], '52': board[25], '53': board[26], '54': board[27], '55': board[28], '56': board[29], '57': board[30], '58': board[31],
+    '61': board[16], '62': board[17], '63': board[18], '64': board[19], '65': board[20], '66': board[21], '67': board[22], '68': board[23],
+    '71': board[8], '72': board[9], '73': board[10], '74': board[11], '75': board[12], '76': board[13], '77': board[14], '78': board[15],
+    '81': board[0], '82': board[1], '83': board[2], '84': board[3], '85': board[4], '86': board[5], '87': board[6], '88': board[7],
+  };
+}
+
+function cellOrEmpty(boardMap, key) {
+  let v = boardMap.get(key, '');
+  return v == null ? '' : v;
+}
+
+export function fromMap(boardMap) {
+  return [
+    cellOrEmpty(boardMap, '81'), cellOrEmpty(boardMap, '82'), cellOrEmpty(boardMap, '83'), cellOrEmpty(boardMap, '84'),
+    cellOrEmpty(boardMap, '85'), cellOrEmpty(boardMap, '86'), cellOrEmpty(boardMap, '87'), cellOrEmpty(boardMap, '88'),
+    cellOrEmpty(boardMap, '71'), cellOrEmpty(boardMap, '72'), cellOrEmpty(boardMap, '73'), cellOrEmpty(boardMap, '74'),
+    cellOrEmpty(boardMap, '75'), cellOrEmpty(boardMap, '76'), cellOrEmpty(boardMap, '77'), cellOrEmpty(boardMap, '78'),
+    cellOrEmpty(boardMap, '61'), cellOrEmpty(boardMap, '62'), cellOrEmpty(boardMap, '63'), cellOrEmpty(boardMap, '64'),
+    cellOrEmpty(boardMap, '65'), cellOrEmpty(boardMap, '66'), cellOrEmpty(boardMap, '67'), cellOrEmpty(boardMap, '68'),
+    cellOrEmpty(boardMap, '51'), cellOrEmpty(boardMap, '52'), cellOrEmpty(boardMap, '53'), cellOrEmpty(boardMap, '54'),
+    cellOrEmpty(boardMap, '55'), cellOrEmpty(boardMap, '56'), cellOrEmpty(boardMap, '57'), cellOrEmpty(boardMap, '58'),
+    cellOrEmpty(boardMap, '41'), cellOrEmpty(boardMap, '42'), cellOrEmpty(boardMap, '43'), cellOrEmpty(boardMap, '44'),
+    cellOrEmpty(boardMap, '45'), cellOrEmpty(boardMap, '46'), cellOrEmpty(boardMap, '47'), cellOrEmpty(boardMap, '48'),
+    cellOrEmpty(boardMap, '31'), cellOrEmpty(boardMap, '32'), cellOrEmpty(boardMap, '33'), cellOrEmpty(boardMap, '34'),
+    cellOrEmpty(boardMap, '35'), cellOrEmpty(boardMap, '36'), cellOrEmpty(boardMap, '37'), cellOrEmpty(boardMap, '38'),
+    cellOrEmpty(boardMap, '21'), cellOrEmpty(boardMap, '22'), cellOrEmpty(boardMap, '23'), cellOrEmpty(boardMap, '24'),
+    cellOrEmpty(boardMap, '25'), cellOrEmpty(boardMap, '26'), cellOrEmpty(boardMap, '27'), cellOrEmpty(boardMap, '28'),
+    cellOrEmpty(boardMap, '11'), cellOrEmpty(boardMap, '12'), cellOrEmpty(boardMap, '13'), cellOrEmpty(boardMap, '14'),
+    cellOrEmpty(boardMap, '15'), cellOrEmpty(boardMap, '16'), cellOrEmpty(boardMap, '17'), cellOrEmpty(boardMap, '18'),
+  ];
+}
+
+export function positionOf(boardMap, seat) {
+  return { board: fromMap(boardMap), turn: sideOfSeat(seat) };
+}
+
+export function initialFields() {
+  let b = toMap(initialBoard());
+  return {
+    board: b,
+    prevBoard: b,
+    lastMove: { at: '', runs: [] },
+    counts: { d: 2, l: 2 },
+    full: { d: toMap(filledBoard('d')), l: toMap(filledBoard('l')) },
+  };
+}
+
+export function moveUpdate(boardMap, currentTurn, moveCount, sq) {
+  let side = sideOfSeat(currentTurn);
+  let placed = applyMoveRaw(fromMap(boardMap), side, int(math.floor(sq)));
+  let afterCounts = counts(placed.board);
+  let isOver = next(placed.board, other(side)) == 'over';
+  let nextStatus = !isOver ? 'playing' : (afterCounts.d == afterCounts.l ? 'draw' : 'won');
+  let nextWinner = nextStatus == 'won' ? (afterCounts.d > afterCounts.l ? 'host' : 'guest') : '';
+  return {
+    board: toMap(placed.board),
+    prevBoard: boardMap,
+    lastMove: { at: squareKey(sq), runs: placed.runs },
+    counts: afterCounts,
+    currentTurn: otherSeat(currentTurn),
+    moveCount: moveCount + 1,
+    status: nextStatus,
+    winner: nextWinner,
+  };
+}
+
+export function passUpdate(boardMap, currentTurn, moveCount) {
+  return {
+    prevBoard: boardMap,
+    lastMove: { at: '', runs: [] },
+    currentTurn: otherSeat(currentTurn),
+    moveCount: moveCount + 1,
+  };
+}
+
+export function moveOps(id, boardMap, currentTurn, moveCount, sq) {
+  return [{ type: 'update', path: matchPath(id), data: moveUpdate(boardMap, currentTurn, moveCount, sq) }];
+}
+
+export function passOps(id, boardMap, currentTurn, moveCount) {
+  return [{ type: 'update', path: matchPath(id), data: passUpdate(boardMap, currentTurn, moveCount) }];
+}
+
+export function mustPass(status, boardMap, currentTurn) {
+  return status == 'playing' && next(fromMap(boardMap), sideOfSeat(currentTurn)) != 'move';
+}
+
+function verifyPlacementAfter(prevBoard, mover, sq, board, lastRuns, docCounts, status, winner) {
+  let side = sideOfSeat(mover);
+  let placed = applyMoveRaw(prevBoard, side, sq);
+  let expectedBoard = toMap(placed.board);
+  let expectedCounts = counts(placed.board);
+  let isOver = next(placed.board, other(side)) == 'over';
+  let expectedStatus = !isOver ? 'playing' : (expectedCounts.d == expectedCounts.l ? 'draw' : 'won');
+  let expectedWinner = expectedStatus == 'won' ? (expectedCounts.d > expectedCounts.l ? 'host' : 'guest') : '';
+  let baseOk = expectedBoard == board
+    && lastRuns is list
+    && placed.runs == lastRuns
+    && docCounts is map
+    && docCounts.get('d', -1) == expectedCounts.d
+    && docCounts.get('l', -1) == expectedCounts.l;
+  return baseOk && (status == 'resigned' || (expectedStatus == status && expectedWinner == winner));
+}
+
+function verifyPlacement(prevBoardMap, mover, board, lastAt, lastRuns, docCounts, status, winner) {
+  let sq = squareOfKey(lastAt);
+  let prevBoard = fromMap(prevBoardMap);
+  return sq >= 0
+    && isLegalRaw(prevBoard, sideOfSeat(mover), sq)
+    && verifyPlacementAfter(prevBoard, mover, sq, board, lastRuns, docCounts, status, winner);
+}
+
+export function verifyMove(moveCount, currentTurn, board, prevBoard, lastAt, lastRuns, docCounts, status, winner) {
+  let mover = otherSeat(currentTurn);
+  return moveCount == 0
+    ? true
+    : (lastAt == ''
+      ? (board == prevBoard && next(fromMap(prevBoard), sideOfSeat(mover)) == 'pass')
+      : verifyPlacement(prevBoard, mover, board, lastAt, lastRuns, docCounts, status, winner));
+}

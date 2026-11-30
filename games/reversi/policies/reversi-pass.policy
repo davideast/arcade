@@ -1,0 +1,34 @@
+use extension methods;
+
+// Pass transition invariants: auth, playing, turn authority, turn flip, moveCount + 1,
+// empty lastMove, prevBoard saved, and exact 4 changed fields.
+transition reversiPassCore {
+  require auth_present {
+    return input.auth != null;
+  }
+  require is_playing {
+    return before.status == 'playing';
+  }
+  require is_my_turn {
+    return (before.currentTurn == 'host' && input.uid == before.host)
+      || (before.currentTurn == 'guest' && input.uid == before.guest);
+  }
+  require turn_flipped {
+    return (before.currentTurn == 'host' && after.currentTurn == 'guest')
+      || (before.currentTurn == 'guest' && after.currentTurn == 'host');
+  }
+  require move_incremented {
+    return after.moveCount == before.moveCount + 1;
+  }
+  require pass_last_move {
+    return after.lastMove == {'at': '', 'runs': []};
+  }
+  require prev_board_saved {
+    return after.prevBoard == before.board;
+  }
+  require only_pass_fields_changed {
+    return after.diff(before).affectedKeys().hasOnly([
+      'prevBoard', 'lastMove', 'currentTurn', 'moveCount'
+    ]);
+  }
+}

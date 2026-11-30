@@ -1,0 +1,30 @@
+use extension methods;
+
+transition airHockeyRtdbGuestMallet {
+  require auth_present {
+    return input.auth != null;
+  }
+  require caller_is_guest {
+    return input.metaGuest == input.uid;
+  }
+  require no_delete {
+    return after != null;
+  }
+  require match_playing {
+    return input.metaStatus == 'playing';
+  }
+  require mallet_required {
+    return after.keys().hasAll(['x', 'y']);
+  }
+  require mallet_bounds {
+    return after.x is number
+      && after.x >= 4.5
+      && after.x <= 91.5
+      && after.y is number
+      && after.y >= 4.5
+      && after.y <= 59.5;
+  }
+  require closed_keys {
+    return after.keys().hasOnly(['x', 'y']);
+  }
+}

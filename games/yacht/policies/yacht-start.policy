@@ -1,0 +1,25 @@
+use extension methods;
+
+transition yachtStartCore {
+  require auth_present {
+    return input.auth != null;
+  }
+  require caller_is_host {
+    return input.uid == before.host;
+  }
+  require is_waiting {
+    return before.status == 'waiting';
+  }
+  require at_least_two_players {
+    return before.players.size() >= 2;
+  }
+  require status_playing {
+    return after.status == 'playing';
+  }
+  require initial_totals {
+    return after.totals == (before.players.size() == 2 ? [0, 0] : (before.players.size() == 3 ? [0, 0, 0] : [0, 0, 0, 0]));
+  }
+  require only_start_fields_changed {
+    return after.diff(before).affectedKeys().hasOnly(['status', 'nonces', 'scores', 'totals', 'lastAction']);
+  }
+}

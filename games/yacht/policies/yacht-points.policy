@@ -1,0 +1,11 @@
+function yachtPoints(cat, d) {
+  let faces = {'ones': 1, 'twos': 2, 'threes': 3, 'fours': 4, 'fives': 5, 'sixes': 6};
+  let sum = d[0] + d[1] + d[2] + d[3] + d[4];
+  return cat in faces ? faces[cat] * (5 - d.removeAll([faces[cat]]).size())
+    : cat == 'fullHouse' ? (d.toSet().size() == 2 && (5 - d.removeAll([d[0]]).size()) in [2, 3] ? sum : 0)
+    : cat == 'fourKind' ? ((5 - d.removeAll([d[0]]).size()) >= 4 ? 4 * d[0] : ((5 - d.removeAll([d[1]]).size()) >= 4 ? 4 * d[1] : 0))
+    : cat == 'littleStraight' ? (d.toSet() == [1, 2, 3, 4, 5].toSet() ? 30 : 0)
+    : cat == 'bigStraight' ? (d.toSet() == [2, 3, 4, 5, 6].toSet() ? 30 : 0)
+    : cat == 'choice' ? sum
+    : (cat == 'yacht' && d.toSet().size() == 1 ? 50 : 0);
+}

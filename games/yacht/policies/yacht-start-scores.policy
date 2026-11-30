@@ -1,0 +1,9 @@
+function yachtStartScores(n) {
+  let c = {
+    'ones': -1, 'twos': -1, 'threes': -1, 'fours': -1, 'fives': -1, 'sixes': -1,
+    'fullHouse': -1, 'fourKind': -1, 'littleStraight': -1, 'bigStraight': -1, 'choice': -1, 'yacht': -1
+  };
+  return n == 2 ? {'s0': c, 's1': c}
+    : n == 3 ? {'s0': c, 's1': c, 's2': c}
+    : {'s0': c, 's1': c, 's2': c, 's3': c};
+}

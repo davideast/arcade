@@ -1,0 +1,1604 @@
+{
+  "schemaVersion": 1,
+  "game": "battleship",
+  "sharedRuntimeImport": "@games/turn-net/policy-runtime",
+  "outputs": [
+    "games/battleship/battleship-policy.generated.rules",
+    "games/battleship/src/battleship-board-create.generated.d.mts",
+    "games/battleship/src/battleship-board-create.generated.mjs",
+    "games/battleship/src/battleship-board-read.generated.d.mts",
+    "games/battleship/src/battleship-board-read.generated.mjs",
+    "games/battleship/src/battleship-cancel.generated.d.mts",
+    "games/battleship/src/battleship-cancel.generated.mjs",
+    "games/battleship/src/battleship-create.generated.d.mts",
+    "games/battleship/src/battleship-create.generated.mjs",
+    "games/battleship/src/battleship-fleet-valid.generated.d.mts",
+    "games/battleship/src/battleship-fleet-valid.generated.mjs",
+    "games/battleship/src/battleship-join.generated.d.mts",
+    "games/battleship/src/battleship-join.generated.mjs",
+    "games/battleship/src/battleship-logic.generated.d.mts",
+    "games/battleship/src/battleship-logic.generated.mjs",
+    "games/battleship/src/battleship-ready.generated.d.mts",
+    "games/battleship/src/battleship-ready.generated.mjs",
+    "games/battleship/src/battleship-shot-create.generated.d.mts",
+    "games/battleship/src/battleship-shot-create.generated.mjs",
+    "games/battleship/src/battleship-shot-ref.generated.d.mts",
+    "games/battleship/src/battleship-shot-ref.generated.mjs",
+    "games/battleship/src/battleship-shot.generated.d.mts",
+    "games/battleship/src/battleship-shot.generated.mjs"
+  ],
+  "totals": {
+    "entries": 11,
+    "boundedModules": 1,
+    "functions": 1,
+    "policies": 9,
+    "jsModules": 11,
+    "jsRawBytes": 57376,
+    "jsGzipBytes": 15152,
+    "shapeConstructors": 0,
+    "staticShapeAllocs": 0,
+    "fastRecordAllocs": 13,
+    "dynamicRecordFallbacks": 0,
+    "fallibleRecordWraps": 13,
+    "rulesOutputs": 1,
+    "rtdbOutputs": 0,
+    "requirements": {
+      "firestore": {
+        "total": 62,
+        "lowered": 62,
+        "residual": 0,
+        "incompleteDerive": 0
+      },
+      "storage": {
+        "total": 0,
+        "lowered": 0,
+        "residual": 0,
+        "incompleteDerive": 0
+      },
+      "rtdb": {
+        "total": 0,
+        "lowered": 0,
+        "residual": 0,
+        "incompleteDerive": 0
+      }
+    },
+    "functionLowerings": {
+      "firestore": {
+        "total": 1,
+        "lowered": 1,
+        "residual": 0
+      },
+      "rtdb": {
+        "total": 0,
+        "lowered": 0,
+        "residual": 0
+      }
+    },
+    "maxTargetUnits": 343
+  },
+  "entries": [
+    {
+      "id": "battleship-logic",
+      "source": "games/battleship/policies/battleship-logic.policy",
+      "kind": "boundedModule",
+      "irKind": "module",
+      "expressionLimit": 1000000,
+      "sourceChars": {
+        "raw": 5337,
+        "significant": 4796,
+        "limit": 131072,
+        "rawLimit": 524288,
+        "utilizationPct": 3.66
+      },
+      "js": {
+        "output": "games/battleship/src/battleship-logic.generated.mjs",
+        "declarationOutput": "games/battleship/src/battleship-logic.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 9183,
+        "gzipBytes": 2233,
+        "exports": [
+          "collection",
+          "boardSize",
+          "fleet",
+          "fleetCells",
+          "shipNames",
+          "matchPath",
+          "shipCells",
+          "inBounds",
+          "canPlace",
+          "boardDoc",
+          "validFleet",
+          "createdMatch",
+          "joinOps",
+          "readyOps",
+          "shotId",
+          "shotUpdate",
+          "shotOps",
+          "shipAt"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 13,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 13
+        }
+      },
+      "lowerings": []
+    },
+    {
+      "id": "battleship-fleet-valid",
+      "source": "games/battleship/policies/battleship-fleet-valid.policy",
+      "kind": "function",
+      "irKind": "function",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 1077,
+        "significant": 1000,
+        "limit": 16384,
+        "rawLimit": 65536,
+        "utilizationPct": 6.1
+      },
+      "js": {
+        "output": "games/battleship/src/battleship-fleet-valid.generated.mjs",
+        "declarationOutput": "games/battleship/src/battleship-fleet-valid.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 2506,
+        "gzipBytes": 798,
+        "exports": [
+          "bsFleetValid"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "function",
+          "exportName": "bsFleetValid",
+          "outFile": "games/battleship/battleship-policy.generated.rules",
+          "emitted": true,
+          "lowerable": true,
+          "reason": "Lowerable to Firestore 2+modules function",
+          "diagnosticCodes": [
+            "LOWERED"
+          ],
+          "cost": {
+            "sourceUnits": 343,
+            "sourceLimit": 32768,
+            "targetUnits": 343,
+            "targetLimit": 1000,
+            "withinSourceBudget": true,
+            "withinTargetBudget": true,
+            "letUnits": 75,
+            "conditionUnits": 268
+          }
+        }
+      ]
+    },
+    {
+      "id": "battleship-create",
+      "source": "games/battleship/policies/battleship-create.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 1236,
+        "significant": 954,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 2.91
+      },
+      "js": {
+        "output": "games/battleship/src/battleship-create.generated.mjs",
+        "declarationOutput": "games/battleship/src/battleship-create.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 7628,
+        "gzipBytes": 1552,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "policy",
+          "transitionName": "battleshipCreateCore",
+          "exportName": "battleshipCreateCore",
+          "nodeKey": null,
+          "params": [],
+          "mode": "complete",
+          "outFile": "games/battleship/battleship-policy.generated.rules",
+          "emitted": true,
+          "total": 13,
+          "lowered": 13,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 17,
+          "rows": [
+            {
+              "requirement": "auth_present",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 20
+            },
+            {
+              "requirement": "keys_closed",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 17,
+              "targetUnits": 17,
+              "withinTargetBudget": true,
+              "predicateChars": 193
+            },
+            {
+              "requirement": "host_is_caller",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 46
+            },
+            {
+              "requirement": "guest_empty",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 33
+            },
+            {
+              "requirement": "status_waiting",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 41
+            },
+            {
+              "requirement": "turn_host",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 43
+            },
+            {
+              "requirement": "winner_empty",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 34
+            },
+            {
+              "requirement": "move_count_zero",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 36
+            },
+            {
+              "requirement": "host_ready_false",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 40
+            },
+            {
+              "requirement": "guest_ready_false",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 41
+            },
+            {
+              "requirement": "host_hits_zero",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 35
+            },
+            {
+              "requirement": "guest_hits_zero",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 36
+            },
+            {
+              "requirement": "last_shot_empty",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 36
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "battleship-join",
+      "source": "games/battleship/policies/battleship-join.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 650,
+        "significant": 517,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 1.58
+      },
+      "js": {
+        "output": "games/battleship/src/battleship-join.generated.mjs",
+        "declarationOutput": "games/battleship/src/battleship-join.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 4716,
+        "gzipBytes": 1259,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "policy",
+          "transitionName": "battleshipJoinCore",
+          "exportName": "battleshipJoinCore",
+          "nodeKey": null,
+          "params": [],
+          "mode": "complete",
+          "outFile": "games/battleship/battleship-policy.generated.rules",
+          "emitted": true,
+          "total": 7,
+          "lowered": 7,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 8,
+          "rows": [
+            {
+              "requirement": "auth_present",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 20
+            },
+            {
+              "requirement": "status_waiting",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 33
+            },
+            {
+              "requirement": "guest_empty",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 25
+            },
+            {
+              "requirement": "caller_not_host",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 38
+            },
+            {
+              "requirement": "guest_is_caller",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 47
+            },
+            {
+              "requirement": "status_placing",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 41
+            },
+            {
+              "requirement": "only_guest_and_status_changed",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 8,
+              "targetUnits": 8,
+              "withinTargetBudget": true,
+              "predicateChars": 85
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "battleship-cancel",
+      "source": "games/battleship/policies/battleship-cancel.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 312,
+        "significant": 232,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 0.71
+      },
+      "js": {
+        "output": "games/battleship/src/battleship-cancel.generated.mjs",
+        "declarationOutput": "games/battleship/src/battleship-cancel.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 2752,
+        "gzipBytes": 980,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "policy",
+          "transitionName": "battleshipCancelCore",
+          "exportName": "battleshipCancelCore",
+          "nodeKey": null,
+          "params": [],
+          "mode": "complete",
+          "outFile": "games/battleship/battleship-policy.generated.rules",
+          "emitted": true,
+          "total": 3,
+          "lowered": 3,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 5,
+          "rows": [
+            {
+              "requirement": "auth_present",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 20
+            },
+            {
+              "requirement": "status_waiting",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 33
+            },
+            {
+              "requirement": "caller_is_host",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 38
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "battleship-ready",
+      "source": "games/battleship/policies/battleship-ready.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 1081,
+        "significant": 810,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 2.47
+      },
+      "js": {
+        "output": "games/battleship/src/battleship-ready.generated.mjs",
+        "declarationOutput": "games/battleship/src/battleship-ready.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 5575,
+        "gzipBytes": 1452,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "policy",
+          "transitionName": "battleshipReadyCore",
+          "exportName": "battleshipReadyCore",
+          "nodeKey": null,
+          "params": [],
+          "mode": "complete",
+          "outFile": "games/battleship/battleship-policy.generated.rules",
+          "emitted": true,
+          "total": 7,
+          "lowered": 7,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 19,
+          "rows": [
+            {
+              "requirement": "auth_present",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 20
+            },
+            {
+              "requirement": "status_placing",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 33
+            },
+            {
+              "requirement": "caller_is_player",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 12,
+              "targetUnits": 12,
+              "withinTargetBudget": true,
+              "predicateChars": 81
+            },
+            {
+              "requirement": "seat_was_not_ready",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 13,
+              "targetUnits": 13,
+              "withinTargetBudget": true,
+              "predicateChars": 102
+            },
+            {
+              "requirement": "seat_now_ready",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 13,
+              "targetUnits": 13,
+              "withinTargetBudget": true,
+              "predicateChars": 117
+            },
+            {
+              "requirement": "next_status_matches_other",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 19,
+              "targetUnits": 19,
+              "withinTargetBudget": true,
+              "predicateChars": 151
+            },
+            {
+              "requirement": "only_ready_and_status_changed",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 17,
+              "targetUnits": 17,
+              "withinTargetBudget": true,
+              "predicateChars": 157
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "battleship-board-create",
+      "source": "games/battleship/policies/battleship-board-create.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 922,
+        "significant": 672,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 2.05
+      },
+      "js": {
+        "output": "games/battleship/src/battleship-board-create.generated.mjs",
+        "declarationOutput": "games/battleship/src/battleship-board-create.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 5573,
+        "gzipBytes": 1450,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "policy",
+          "transitionName": "battleshipBoardCreateCore",
+          "exportName": "battleshipBoardCreateCore",
+          "nodeKey": null,
+          "params": [
+            "db",
+            "id",
+            "uid"
+          ],
+          "mode": "complete",
+          "outFile": "games/battleship/battleship-policy.generated.rules",
+          "emitted": true,
+          "total": 8,
+          "lowered": 8,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 12,
+          "rows": [
+            {
+              "requirement": "auth_present",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 20
+            },
+            {
+              "requirement": "owner_matches_path",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 23
+            },
+            {
+              "requirement": "caller_in_match",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 12,
+              "targetUnits": 12,
+              "withinTargetBudget": true,
+              "predicateChars": 135
+            },
+            {
+              "requirement": "match_is_placing",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 73
+            },
+            {
+              "requirement": "board_keys_closed",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 7,
+              "targetUnits": 7,
+              "withinTargetBudget": true,
+              "predicateChars": 65
+            },
+            {
+              "requirement": "starts_count",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 11,
+              "targetUnits": 11,
+              "withinTargetBudget": true,
+              "predicateChars": 80
+            },
+            {
+              "requirement": "dirs_count",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 11,
+              "targetUnits": 11,
+              "withinTargetBudget": true,
+              "predicateChars": 76
+            },
+            {
+              "requirement": "cells_distinct",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 12,
+              "targetUnits": 12,
+              "withinTargetBudget": true,
+              "predicateChars": 87
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "battleship-board-read",
+      "source": "games/battleship/policies/battleship-board-read.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 395,
+        "significant": 221,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 0.67
+      },
+      "js": {
+        "output": "games/battleship/src/battleship-board-read.generated.mjs",
+        "declarationOutput": "games/battleship/src/battleship-board-read.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 2443,
+        "gzipBytes": 1005,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "policy",
+          "transitionName": "battleshipBoardReadCore",
+          "exportName": "battleshipBoardReadCore",
+          "nodeKey": null,
+          "params": [
+            "db",
+            "id",
+            "uid"
+          ],
+          "mode": "complete",
+          "outFile": "games/battleship/battleship-policy.generated.rules",
+          "emitted": true,
+          "total": 2,
+          "lowered": 2,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 13,
+          "rows": [
+            {
+              "requirement": "auth_present",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 20
+            },
+            {
+              "requirement": "owner_or_match_ended",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 13,
+              "targetUnits": 13,
+              "withinTargetBudget": true,
+              "predicateChars": 110
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "battleship-shot-create",
+      "source": "games/battleship/policies/battleship-shot-create.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 1338,
+        "significant": 1050,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 3.2
+      },
+      "js": {
+        "output": "games/battleship/src/battleship-shot-create.generated.mjs",
+        "declarationOutput": "games/battleship/src/battleship-shot-create.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 7718,
+        "gzipBytes": 1751,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "policy",
+          "transitionName": "battleshipShotCreateCore",
+          "exportName": "battleshipShotCreateCore",
+          "nodeKey": null,
+          "params": [
+            "db",
+            "id",
+            "shotId",
+            "prefix",
+            "cell",
+            "mBefore",
+            "defender"
+          ],
+          "mode": "complete",
+          "outFile": "games/battleship/battleship-policy.generated.rules",
+          "emitted": true,
+          "total": 12,
+          "lowered": 12,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 24,
+          "rows": [
+            {
+              "requirement": "auth_present",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 20
+            },
+            {
+              "requirement": "shot_id_length",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 18
+            },
+            {
+              "requirement": "match_playing",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 27
+            },
+            {
+              "requirement": "shooter_on_turn",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 24,
+              "targetUnits": 24,
+              "withinTargetBudget": true,
+              "predicateChars": 136
+            },
+            {
+              "requirement": "prefix_matches_seat",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 12,
+              "targetUnits": 12,
+              "withinTargetBudget": true,
+              "predicateChars": 53
+            },
+            {
+              "requirement": "cell_in_bounds",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 10,
+              "targetUnits": 10,
+              "withinTargetBudget": true,
+              "predicateChars": 23
+            },
+            {
+              "requirement": "shot_keys_closed",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 7,
+              "targetUnits": 7,
+              "withinTargetBudget": true,
+              "predicateChars": 59
+            },
+            {
+              "requirement": "shot_by_caller",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 44
+            },
+            {
+              "requirement": "shot_cell_matches",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 34
+            },
+            {
+              "requirement": "hit_matches_fleet",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 8,
+              "targetUnits": 8,
+              "withinTargetBudget": true,
+              "predicateChars": 117
+            },
+            {
+              "requirement": "match_after_last_shot",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 77
+            },
+            {
+              "requirement": "match_after_move_count",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 7,
+              "targetUnits": 7,
+              "withinTargetBudget": true,
+              "predicateChars": 93
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "battleship-shot",
+      "source": "games/battleship/policies/battleship-shot.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 1512,
+        "significant": 1081,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 3.3
+      },
+      "js": {
+        "output": "games/battleship/src/battleship-shot.generated.mjs",
+        "declarationOutput": "games/battleship/src/battleship-shot.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 6571,
+        "gzipBytes": 1612,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "policy",
+          "transitionName": "battleshipShotCore",
+          "exportName": "battleshipShotCore",
+          "nodeKey": null,
+          "params": [],
+          "mode": "complete",
+          "outFile": "games/battleship/battleship-policy.generated.rules",
+          "emitted": true,
+          "total": 8,
+          "lowered": 8,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 24,
+          "rows": [
+            {
+              "requirement": "auth_present",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 20
+            },
+            {
+              "requirement": "status_playing",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 33
+            },
+            {
+              "requirement": "is_my_turn",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 24,
+              "targetUnits": 24,
+              "withinTargetBudget": true,
+              "predicateChars": 160
+            },
+            {
+              "requirement": "turn_flipped",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 12,
+              "targetUnits": 12,
+              "withinTargetBudget": true,
+              "predicateChars": 93
+            },
+            {
+              "requirement": "move_incremented",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 7,
+              "targetUnits": 7,
+              "withinTargetBudget": true,
+              "predicateChars": 62
+            },
+            {
+              "requirement": "status_matches_hits",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 20,
+              "targetUnits": 20,
+              "withinTargetBudget": true,
+              "predicateChars": 164
+            },
+            {
+              "requirement": "winner_matches_hits",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 21,
+              "targetUnits": 21,
+              "withinTargetBudget": true,
+              "predicateChars": 177
+            },
+            {
+              "requirement": "only_shot_fields_changed",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 20,
+              "targetUnits": 20,
+              "withinTargetBudget": true,
+              "predicateChars": 252
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "battleship-shot-ref",
+      "source": "games/battleship/policies/battleship-shot-ref.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 508,
+        "significant": 316,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 0.96
+      },
+      "js": {
+        "output": "games/battleship/src/battleship-shot-ref.generated.mjs",
+        "declarationOutput": "games/battleship/src/battleship-shot-ref.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 2711,
+        "gzipBytes": 1060,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "policy",
+          "transitionName": "battleshipShotRefCore",
+          "exportName": "battleshipShotRefCore",
+          "nodeKey": null,
+          "params": [
+            "db",
+            "id"
+          ],
+          "mode": "complete",
+          "outFile": "games/battleship/battleship-policy.generated.rules",
+          "emitted": true,
+          "total": 2,
+          "lowered": 2,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 29,
+          "rows": [
+            {
+              "requirement": "shot_by_caller",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 121
+            },
+            {
+              "requirement": "hits_updated",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 29,
+              "targetUnits": 29,
+              "withinTargetBudget": true,
+              "predicateChars": 311
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+// Cross-document `draws/{i}` authorization over single-fetch `before`/`after` snapshots
+// (avoids naive 11-call `GET_COUNT` error). Explicit `n >= 0` prevents negative-index
+// `null` reads in `pyric-local-7.tgz` matching production Firestore `DENY`.
+function unoDrawsCreateCheck(before, after, n, uid, cardUid) {
+  let size = before.players.size();
+  return (uid == before.host
+      && before.status == 'dealing'
+      && after.status == 'playing'
+      && n >= 0
+      && n < size * 7
+      && cardUid == before.players[n % size])
+    || (after.lastAction == 'draw'
+      && before.players[before.turn] == uid
+      && cardUid == uid
+      && n >= before.drawIndex
+      && n < after.drawIndex);
+}

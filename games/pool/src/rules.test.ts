@@ -16,7 +16,7 @@ import { createdMatch, joinedMatch } from '@games/turn-net/transitions';
 import { COLLECTION, SOLIDS, STRIPES, groupBalls, groupOf, pool, shotUpdate, takeShot, verifyShot, type PoolDoc } from './logic.ts';
 import { OFF_TABLE, RACK, type Shot } from './physics.ts';
 
-const rules = await Bun.file(new URL('../../../app/firestore.rules', import.meta.url)).text();
+const rules = await Bun.file(process.env.ARCADE_FIRESTORE_RULES ?? new URL('../../../app/firestore.rules', import.meta.url)).text();
 
 type Db = ReturnType<typeof getFirestore>;
 type Data = Record<string, unknown>;

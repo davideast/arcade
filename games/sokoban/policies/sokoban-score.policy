@@ -1,0 +1,46 @@
+use extension methods;
+
+// Score-document invariants for `sokoban/{level}/scores/{uid}` (create and update).
+// Residuals left in thin `sokoban.rules`: canonical `object` path (`string()` unsupported
+// in transition policies) and `createdAt == request.time` (server timestamp).
+transition sokobanScoreCore {
+  require auth_present {
+    return input.auth != null;
+  }
+  require owner_auth {
+    return input.auth.uid == input.uid;
+  }
+  require valid_level {
+    return input.level in ['1', '2', '3', '4', '5', '7'];
+  }
+  require allowed_keys {
+    return after.keys().hasOnly(['uid', 'level', 'moves', 'pushes', 'solve', 'object', 'createdAt']);
+  }
+  require uid_matches_path {
+    return after.uid == input.uid;
+  }
+  require level_matches_path {
+    return after.level == input.level;
+  }
+  require moves_is_int {
+    return after.moves is int;
+  }
+  require pushes_is_int {
+    return after.pushes is int;
+  }
+  require moves_at_least_min {
+    return after.moves >= {'1': 33, '2': 16, '3': 41, '4': 23, '5': 25, '7': 26}.get(input.level, 9999);
+  }
+  require moves_within_max {
+    return after.moves <= 2000;
+  }
+  require pushes_at_least_min {
+    return after.pushes >= {'1': 8, '2': 3, '3': 13, '4': 7, '5': 6, '7': 6}.get(input.level, 9999);
+  }
+  require pushes_at_most_moves {
+    return after.pushes <= after.moves;
+  }
+  require solve_format {
+    return after.solve.matches('[A-Za-z0-9]{20}');
+  }
+}

@@ -1,0 +1,8 @@
+use extension methods;
+
+// Schema gate for `draws/{i}` creation (runs before single-fetch `get`/`getAfter`).
+transition unoDrawsCreateSchema {
+  require uid_field_only {
+    return after.keys().hasOnly(['uid']);
+  }
+}

@@ -1,0 +1,34 @@
+use extension methods;
+
+function poolSolids() {
+  return [1, 2, 3, 4, 5, 6, 7];
+}
+
+function poolStripes() {
+  return [9, 10, 11, 12, 13, 14, 15];
+}
+
+function poolOther(seat) {
+  return seat == 'host' ? 'guest' : 'host';
+}
+
+// Game-ending shot invariants when the 8-ball is pocketed.
+// Checks `before.potted` (not `after.potted`) so clearing the final group ball
+// alongside the 8 loses the match.
+transition poolFinishCheck {
+  require eight_pocketed {
+    let newly = after.potted.toSet().difference(before.potted.toSet());
+    return newly.hasAny([8]);
+  }
+  require status_won {
+    return after.status == 'won';
+  }
+  require winner_decided {
+    let seat = before.currentTurn;
+    let mineBalls = seat == 'host'
+      ? (after.hostGroup == 'solids' ? poolSolids() : (after.hostGroup == 'stripes' ? poolStripes() : []))
+      : (after.hostGroup == 'solids' ? poolStripes() : poolSolids());
+    let cleared = after.hostGroup != '' && before.potted.hasAll(mineBalls);
+    return after.winner == (cleared && after.scratch == false ? seat : poolOther(seat));
+  }
+}

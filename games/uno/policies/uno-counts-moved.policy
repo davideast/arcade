@@ -1,0 +1,9 @@
+// Verifies only seat `t`'s hand count moved by `delta` across 2-to-4 player seats.
+function unoCountsMovedCheck(beforeCounts, afterCounts, t, delta) {
+  return afterCounts.size() == beforeCounts.size()
+    && afterCounts[t] == beforeCounts[t] + delta
+    && (0 == t || afterCounts[0] == beforeCounts[0])
+    && (1 == t || afterCounts[1] == beforeCounts[1])
+    && (2 >= beforeCounts.size() || 2 == t || afterCounts[2] == beforeCounts[2])
+    && (3 >= beforeCounts.size() || 3 == t || afterCounts[3] == beforeCounts[3]);
+}

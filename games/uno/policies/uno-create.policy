@@ -1,0 +1,56 @@
+use extension methods;
+
+// Initial Uno match document invariants on create.
+// `signedIn()` (via `./uno-shared`) and `createdAt == request.time` stay in `uno.rules`.
+// Uno carries no `rematchOf` field (matches `packages/turn-net/rematch.rules`).
+transition unoCreateCore {
+  require allowed_keys {
+    return after.keys().hasOnly([
+      'host', 'players', 'counts', 'status', 'turn', 'direction',
+      'color', 'value', 'pending', 'drawIndex', 'lastCard', 'lastAction',
+      'moveCount', 'winner', 'createdAt'
+    ]);
+  }
+  require host_is_caller {
+    return after.host == input.uid;
+  }
+  require initial_players {
+    return after.players == [input.uid];
+  }
+  require initial_counts {
+    return after.counts == [0];
+  }
+  require initial_status {
+    return after.status == 'waiting';
+  }
+  require initial_turn {
+    return after.turn == 0;
+  }
+  require initial_direction {
+    return after.direction == 1;
+  }
+  require initial_color {
+    return after.color == '';
+  }
+  require initial_value {
+    return after.value == '';
+  }
+  require initial_pending {
+    return after.pending == 0;
+  }
+  require initial_draw_index {
+    return after.drawIndex == 0;
+  }
+  require initial_last_card {
+    return after.lastCard == -1;
+  }
+  require initial_last_action {
+    return after.lastAction == 'create';
+  }
+  require initial_move_count {
+    return after.moveCount == 0;
+  }
+  require initial_winner {
+    return after.winner == '';
+  }
+}

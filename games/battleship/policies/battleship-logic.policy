@@ -1,0 +1,210 @@
+use extension bounded;
+
+export function collection() {
+  return 'battleship';
+}
+
+export function boardSize() {
+  return 10;
+}
+
+export function fleet() {
+  return [5, 4, 3, 3, 2];
+}
+
+export function fleetCells() {
+  return bounded.fold(fleet(), 0, (acc, n) => acc + n, 5);
+}
+
+export function shipNames() {
+  return ['Carrier', 'Battleship', 'Cruiser', 'Submarine', 'Destroyer'];
+}
+
+export function matchPath(id) {
+  return collection() + '/' + id;
+}
+
+function isIntLike(n) {
+  return n is int || (n is float && n == 0);
+}
+
+export function shipCells(length, start, dir) {
+  let len = length is number ? (math.isNaN(length) || length <= 0 ? 0 : int(length)) : 0;
+  let step = dir == 'h' ? 1 : boardSize();
+  return len <= 0 ? [] : bounded.map(range(len), k => start + k * step, 256);
+}
+
+export function inBounds(length, start, dir) {
+  let okStart = isIntLike(start);
+  let s = okStart ? int(start) : -1;
+  let sz = boardSize();
+  let area = sz * sz;
+  return okStart && s >= 0 && s < area && length is number
+    ? (dir == 'h' ? (s % sz) + length - 1 < sz : s + (length - 1) * sz < area)
+    : false;
+}
+
+function occupiedCells(placed) {
+  let f = fleet();
+  let count = size(placed) < 5 ? size(placed) : 5;
+  return count <= 0
+    ? []
+    : bounded.flatMap(range(count), i => shipCells(f[i], placed[i].start, placed[i].dir), 5);
+}
+
+function canPlaceInBounds(placed, len, start, dir) {
+  let taken = occupiedCells(placed);
+  let cand = shipCells(len, start, dir);
+  return bounded.all(cand, c => !bounded.any(taken, t => t == c, 17), 5);
+}
+
+export function canPlace(placed, index, start, dir) {
+  let f = fleet();
+  let idx = isIntLike(index) ? int(index) : -1;
+  return idx >= 0 && idx < 5
+    ? (inBounds(f[idx], start, dir) ? canPlaceInBounds(placed, f[idx], start, dir) : false)
+    : false;
+}
+
+export function boardDoc(placements) {
+  return {
+    'starts': bounded.map(placements, p => p.start, 4096),
+    'dirs': bounded.map(placements, p => p.dir, 4096),
+    'cells': occupiedCells(placements)
+  };
+}
+
+function prefixPlacements(placements, count) {
+  return count <= 0 ? [] : placements[0:count];
+}
+
+export function validFleet(placements) {
+  return size(placements) == 5
+    && bounded.all(
+      range(5),
+      i => canPlace(prefixPlacements(placements, i), i, placements[i].start, placements[i].dir),
+      5
+    );
+}
+
+export function createdMatch(host) {
+  return {
+    'host': host,
+    'guest': '',
+    'currentTurn': 'host',
+    'status': 'waiting',
+    'winner': '',
+    'moveCount': 0,
+    'hostReady': false,
+    'guestReady': false,
+    'hostHits': 0,
+    'guestHits': 0,
+    'lastShot': ''
+  };
+}
+
+export function joinOps(id, uid) {
+  return [
+    {
+      'type': 'update',
+      'path': matchPath(id),
+      'data': { 'guest': uid, 'status': 'placing' }
+    }
+  ];
+}
+
+export function readyOps(id, ownerUid, otherReady, seat, placements) {
+  let mp = matchPath(id);
+  let nextStatus = otherReady ? 'playing' : 'placing';
+  let updateData = seat == 'host'
+    ? { 'hostReady': true, 'status': nextStatus }
+    : { 'guestReady': true, 'status': nextStatus };
+  return [
+    {
+      'type': 'set',
+      'path': mp + '/boards/' + ownerUid,
+      'data': boardDoc(placements)
+    },
+    {
+      'type': 'update',
+      'path': mp,
+      'data': updateData
+    }
+  ];
+}
+
+export function shotId(seat, cell) {
+  let prefix = seat == 'host' ? 'h' : 'g';
+  let norm = cell == 0 ? 0 : cell;
+  let raw = string(norm);
+  let padded = size(raw) == 0 ? '00' : (size(raw) == 1 ? '0' + raw : raw);
+  return prefix + padded;
+}
+
+export function shotUpdate(seat, prevHits, moveCount, cell, hit) {
+  let hits = prevHits + (hit ? 1 : 0);
+  let won = hits == fleetCells();
+  let nextTurn = seat == 'host' ? 'guest' : 'host';
+  let nextMoveCount = moveCount + 1;
+  let lastShot = shotId(seat, cell);
+  let nextStatus = won ? 'won' : 'playing';
+  let nextWinner = won ? seat : '';
+  return seat == 'host'
+    ? {
+        'hostHits': hits,
+        'currentTurn': nextTurn,
+        'moveCount': nextMoveCount,
+        'lastShot': lastShot,
+        'status': nextStatus,
+        'winner': nextWinner
+      }
+    : {
+        'guestHits': hits,
+        'currentTurn': nextTurn,
+        'moveCount': nextMoveCount,
+        'lastShot': lastShot,
+        'status': nextStatus,
+        'winner': nextWinner
+      };
+}
+
+export function shotOps(id, seat, shooterUid, prevHits, moveCount, cell, hit) {
+  let mp = matchPath(id);
+  let sid = shotId(seat, cell);
+  let updateData = shotUpdate(seat, prevHits, moveCount, cell, hit);
+  return [
+    {
+      'type': 'set',
+      'path': mp + '/shots/' + sid,
+      'data': { 'by': shooterUid, 'cell': cell, 'hit': hit }
+    },
+    {
+      'type': 'update',
+      'path': mp,
+      'data': updateData
+    }
+  ];
+}
+
+function sameValueZeroNum(a, b) {
+  return a == b
+    ? true
+    : (a is number && b is number ? math.isNaN(a) && math.isNaN(b) : false);
+}
+
+function sliceHas(cells, offset, count, target) {
+  let n = size(cells);
+  return bounded.any(
+    range(count),
+    k => offset + k < n ? sameValueZeroNum(cells[offset + k], target) : false,
+    5
+  );
+}
+
+export function shipAt(cells, cell) {
+  return sliceHas(cells, 0, 5, cell) ? 0
+    : (sliceHas(cells, 5, 4, cell) ? 1
+    : (sliceHas(cells, 9, 3, cell) ? 2
+    : (sliceHas(cells, 12, 3, cell) ? 3
+    : (sliceHas(cells, 15, 2, cell) ? 4 : -1))));
+}

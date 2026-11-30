@@ -36,8 +36,12 @@ import { replay } from './sokoban.ts';
 import { SOLUTIONS as FOUND } from './solutions.ts';
 import { levelById, objectPath, scorePath, solveWrites, verifyEntry, type ScoreFields, type SolveWrites, type Upload } from './logic.ts';
 
-const firestoreRules = await Bun.file(new URL('../../../app/firestore.rules', import.meta.url)).text();
-const storageRules = await Bun.file(new URL('../../../app/storage.rules', import.meta.url)).text();
+const firestoreRules = await Bun.file(
+  process.env.ARCADE_FIRESTORE_RULES ?? new URL('../../../app/firestore.rules', import.meta.url),
+).text();
+const storageRules = await Bun.file(
+  process.env.ARCADE_STORAGE_RULES ?? new URL('../../../app/storage.rules', import.meta.url),
+).text();
 
 type Data = Record<string, unknown>;
 type Db = ReturnType<typeof getFirestore>;

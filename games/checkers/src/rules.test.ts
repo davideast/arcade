@@ -15,7 +15,7 @@ import { createdMatch, joinedMatch } from '@games/turn-net/transitions';
 import { isPlayable, legalMoves, squareName, squareOf, type Move } from './checkers.ts';
 import { COLLECTION, checkers, moveUpdate, positionOf, sideOfSeat, verifyMove, type CheckersDoc } from './logic.ts';
 
-const rules = await Bun.file(new URL('../../../app/firestore.rules', import.meta.url)).text();
+const rules = await Bun.file(process.env.ARCADE_FIRESTORE_RULES ?? new URL('../../../app/firestore.rules', import.meta.url)).text();
 
 type Db = ReturnType<typeof getFirestore>;
 type Data = Record<string, unknown>;

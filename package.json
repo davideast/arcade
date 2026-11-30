@@ -12,6 +12,8 @@
     "rules:resolve": "bun run --cwd app rules:resolve",
     "rtdb:rules": "bun tools/rtdb-rules.ts",
     "lint": "bun run rules:resolve && bun tools/lint-rules.ts && bun tools/rtdb-rules.ts --check",
+    "policies:build": "bun scripts/compile-arcade-policies.mjs",
+    "policies:check": "bun scripts/compile-arcade-policies.mjs --check",
     "test": "bun run rules:resolve && bun test",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },

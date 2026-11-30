@@ -1,0 +1,412 @@
+use extension bounded;
+
+// Pure client logic for Uno (`cards.ts` + `logic.ts`) merged into a single
+// bounded module to share constants and card-encoding helpers without duplication.
+// Host-only seams (impure RNG sampling + unbounded rejection retry in `shuffledDeck`,
+// `Object.fromEntries` diff assembly, Map/Set flattening, and Firestore doc projection)
+// live in thin typed wrappers in `src/cards.ts` and `src/logic.ts`.
+
+function strNum(n) {
+  return string(n == 0 ? 0 : n);
+}
+
+function min2(a, b) {
+  return (math.isNaN(a) || math.isNaN(b)) ? (a + b) : (a <= b ? a : b);
+}
+
+function sameNum(a, b) {
+  return (math.isNaN(a) && math.isNaN(b)) || a == b;
+}
+
+function sameCounts(xs, ys) {
+  let len = size(xs);
+  return len != size(ys)
+    ? false
+    : (len <= 256 ? bounded.all(range(len), i => sameNum(xs[i], ys[i]), 256) : xs == ys);
+}
+
+function seatAfter(turn, direction, step, n) {
+  let raw = (turn + direction * step) % n;
+  return (raw + n) % n;
+}
+
+function frameAt(col, row) {
+  return [col * 16, 16 + row * 24, 16, 24];
+}
+
+function colorDeck(c) {
+  let vals = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 's', 'r', 'd'];
+  return bounded.append([c + '0'], bounded.flatMap(vals, v => [c + v, c + v], 12), 25);
+}
+
+function swapAt(xs, i, j) {
+  return i == j ? xs : replaceAt(replaceAt(xs, i, xs[j]), j, xs[i]);
+}
+
+function shuffleStep(d, k, r) {
+  let i = 107 - k;
+  let j = int(math.floor(float(r) * float(i + 1)));
+  return swapAt(d, i, j);
+}
+
+function makeDeckOp(prefix, idx, card) {
+  return { type: 'set', path: prefix + strNum(idx), data: { card: card } };
+}
+
+function makeDrawOp(prefix, idx, uid) {
+  return { type: 'set', path: prefix + strNum(idx), data: { uid: uid } };
+}
+
+function makeMatch(
+  host,
+  players,
+  counts,
+  status,
+  turn,
+  direction,
+  color,
+  value,
+  pending,
+  drawIndex,
+  lastCard,
+  lastAction,
+  moveCount,
+  winner
+) {
+  return {
+    host: host,
+    players: players,
+    counts: counts,
+    status: status,
+    turn: turn,
+    direction: direction,
+    color: color,
+    value: value,
+    pending: pending,
+    drawIndex: drawIndex,
+    lastCard: lastCard,
+    lastAction: lastAction,
+    moveCount: moveCount,
+    winner: winner
+  };
+}
+
+function diffEntry(pairs, key, changed, val) {
+  return changed ? bounded.append(pairs, [[key, val]], 14) : pairs;
+}
+
+function matchUpdateEntries(m, next) {
+  let p0 = diffEntry([], 'host', m.host != next.host, next.host);
+  let p1 = diffEntry(p0, 'players', m.players != next.players, next.players);
+  let p2 = diffEntry(p1, 'counts', !sameCounts(m.counts, next.counts), next.counts);
+  let p3 = diffEntry(p2, 'status', m.status != next.status, next.status);
+  let p4 = diffEntry(p3, 'turn', !sameNum(m.turn, next.turn), next.turn);
+  let p5 = diffEntry(p4, 'direction', !sameNum(m.direction, next.direction), next.direction);
+  let p6 = diffEntry(p5, 'color', m.color != next.color, next.color);
+  let p7 = diffEntry(p6, 'value', m.value != next.value, next.value);
+  let p8 = diffEntry(p7, 'pending', !sameNum(m.pending, next.pending), next.pending);
+  let p9 = diffEntry(p8, 'drawIndex', !sameNum(m.drawIndex, next.drawIndex), next.drawIndex);
+  let p10 = diffEntry(p9, 'lastCard', !sameNum(m.lastCard, next.lastCard), next.lastCard);
+  let p11 = diffEntry(p10, 'lastAction', true, next.lastAction);
+  let p12 = diffEntry(p11, 'moveCount', true, next.moveCount);
+  return diffEntry(p12, 'winner', m.winner != next.winner, next.winner);
+}
+
+function insertSortedInt(acc, x) {
+  let pos = bounded.count(acc, v => v <= x, 256);
+  let head = pos == 0 ? [] : acc[0:pos];
+  let tail = pos >= size(acc) ? [] : acc[pos:size(acc)];
+  return bounded.append(bounded.append(head, [x], 256), tail, 256);
+}
+
+export function colors() {
+  return ['r', 'o', 'p', 'g'];
+}
+
+export function colorNames() {
+  return { r: 'Red', o: 'Orange', p: 'Purple', g: 'Green' };
+}
+
+export function deckSize() {
+  return 108;
+}
+
+export function handSize() {
+  return 7;
+}
+
+export function maxPlayers() {
+  return 4;
+}
+
+export function collection() {
+  return 'uno';
+}
+
+export function colorOf(card) {
+  return size(card) == 0 ? '' : card[0:1];
+}
+
+export function valueOf(card) {
+  return size(card) <= 1 ? '' : card[1:size(card)];
+}
+
+export function isWild(card) {
+  return colorOf(card) == 'x';
+}
+
+export function fullDeck() {
+  let colored = bounded.flatMap(colors(), c => colorDeck(c), 4);
+  let wilds = ['xw', 'x+', 'xw', 'x+', 'xw', 'x+', 'xw', 'x+'];
+  return bounded.append(colored, wilds, 108);
+}
+
+export function shuffleDeck(rolls) {
+  return bounded.fold(range(107), fullDeck(), (d, k) => shuffleStep(d, k, rolls[k]), 107);
+}
+
+export function canPlay(card, color, value) {
+  return isWild(card) || colorOf(card) == color || valueOf(card) == value;
+}
+
+export function frameFor(card, chosen) {
+  return (card == 'xw' && chosen != '')
+    ? ('wild-' + chosen)
+    : ((card == 'x+' && chosen != '') ? ('wild4-' + chosen) : ('card-' + card));
+}
+
+// Static 63-key sprite sheet atlas (hits Tier-1 `_S0` static shape; 20 <= 63 <= 64).
+export function cardFrames() {
+  return {
+    'card-r0': frameAt(0, 0),
+    'card-r1': frameAt(1, 0),
+    'card-r2': frameAt(2, 0),
+    'card-r3': frameAt(3, 0),
+    'card-r4': frameAt(4, 0),
+    'card-r5': frameAt(5, 0),
+    'card-r6': frameAt(0, 4),
+    'card-r7': frameAt(1, 4),
+    'card-r8': frameAt(2, 4),
+    'card-r9': frameAt(3, 4),
+    'card-rs': frameAt(5, 4),
+    'card-rr': frameAt(0, 8),
+    'card-rd': frameAt(1, 8),
+    'wild4-r': frameAt(3, 8),
+    'wild-r': frameAt(5, 8),
+    'card-o0': frameAt(0, 1),
+    'card-o1': frameAt(1, 1),
+    'card-o2': frameAt(2, 1),
+    'card-o3': frameAt(3, 1),
+    'card-o4': frameAt(4, 1),
+    'card-o5': frameAt(5, 1),
+    'card-o6': frameAt(0, 5),
+    'card-o7': frameAt(1, 5),
+    'card-o8': frameAt(2, 5),
+    'card-o9': frameAt(3, 5),
+    'card-os': frameAt(5, 5),
+    'card-or': frameAt(0, 9),
+    'card-od': frameAt(1, 9),
+    'wild4-o': frameAt(3, 9),
+    'wild-o': frameAt(5, 9),
+    'card-p0': frameAt(0, 2),
+    'card-p1': frameAt(1, 2),
+    'card-p2': frameAt(2, 2),
+    'card-p3': frameAt(3, 2),
+    'card-p4': frameAt(4, 2),
+    'card-p5': frameAt(5, 2),
+    'card-p6': frameAt(0, 6),
+    'card-p7': frameAt(1, 6),
+    'card-p8': frameAt(2, 6),
+    'card-p9': frameAt(3, 6),
+    'card-ps': frameAt(5, 6),
+    'card-pr': frameAt(0, 10),
+    'card-pd': frameAt(1, 10),
+    'wild4-p': frameAt(3, 10),
+    'wild-p': frameAt(5, 10),
+    'card-g0': frameAt(0, 3),
+    'card-g1': frameAt(1, 3),
+    'card-g2': frameAt(2, 3),
+    'card-g3': frameAt(3, 3),
+    'card-g4': frameAt(4, 3),
+    'card-g5': frameAt(5, 3),
+    'card-g6': frameAt(0, 7),
+    'card-g7': frameAt(1, 7),
+    'card-g8': frameAt(2, 7),
+    'card-g9': frameAt(3, 7),
+    'card-gs': frameAt(5, 7),
+    'card-gr': frameAt(0, 11),
+    'card-gd': frameAt(1, 11),
+    'wild4-g': frameAt(3, 11),
+    'wild-g': frameAt(5, 11),
+    'card-back': frameAt(4, 4),
+    'card-xw': frameAt(4, 6),
+    'card-x+': frameAt(4, 7)
+  };
+}
+
+export function matchPath(id) {
+  return collection() + '/' + id;
+}
+
+export function createdMatch(host) {
+  return makeMatch(host, [host], [0], 'waiting', 0, 1, '', '', 0, 0, -1, 'create', 0, '');
+}
+
+export function joinOps(id, status, players, counts, uid) {
+  return (status != 'waiting' || uid in players || size(players) >= 4)
+    ? fail('That table is full or already started.')
+    : [{
+        type: 'update',
+        path: matchPath(id),
+        data: {
+          players: bounded.append(players, [uid], 4),
+          counts: bounded.append(counts, [0], 4096),
+          lastAction: 'join'
+        }
+      }];
+}
+
+export function startOps(id, playerCount) {
+  return playerCount < 2
+    ? fail('Uno needs at least two players.')
+    : [{
+        type: 'update',
+        path: matchPath(id),
+        data: { status: 'dealing', lastAction: 'start' }
+      }];
+}
+
+export function deckOpsChunk(id, cards, offset) {
+  let prefix = matchPath(id) + '/deck/';
+  return bounded.map(range(size(cards)), i => makeDeckOp(prefix, offset + i, cards[i]), 256);
+}
+
+export function dealOps(id, host, players, deck) {
+  let n = size(players);
+  let k = n * 7;
+  let top = deck[k];
+  let base = matchPath(id);
+  let drawPrefix = base + '/draws/';
+  let drawWrites = bounded.map(range(k), i => makeDrawOp(drawPrefix, i, players[i % n]), 256);
+  let openOp = { type: 'set', path: base + '/played/' + strNum(k), data: { by: host } };
+  let matchOp = {
+    type: 'update',
+    path: base,
+    data: {
+      status: 'playing',
+      counts: bounded.map(players, p => 7, 256),
+      turn: 0,
+      direction: 1,
+      color: colorOf(top),
+      value: valueOf(top),
+      pending: 0,
+      drawIndex: k + 1,
+      lastCard: k,
+      lastAction: 'deal'
+    }
+  };
+  return bounded.append(drawWrites, [openOp, matchOp], 258);
+}
+
+function applyValidPlay(m, index, card, chosen) {
+  let t = m.turn == 0 ? 0 : int(m.turn);
+  let v = valueOf(card);
+  let n = size(m.players);
+  let d = m.direction == 0 ? 0 : m.direction;
+  let dir = v == 'r' ? -d : m.direction;
+  let step = (v == 's' || (v == 'r' && n == 2)) ? 2 : 1;
+  let nextCount = m.counts[t] - 1;
+  let counts = replaceAt(m.counts, t, nextCount);
+  let won = nextCount == 0;
+  let nextTurn = won ? m.turn : seatAfter(t, dir, step, n);
+  let nextColor = isWild(card) ? chosen : colorOf(card);
+  let nextPending = v == 'd' ? 2 : (v == '+' ? 4 : 0);
+  let nextStatus = won ? 'won' : 'playing';
+  let nextWinner = won ? m.players[t] : '';
+  return makeMatch(
+    m.host,
+    m.players,
+    counts,
+    nextStatus,
+    nextTurn,
+    dir,
+    nextColor,
+    v,
+    nextPending,
+    m.drawIndex,
+    index,
+    'play',
+    m.moveCount + 1,
+    nextWinner
+  );
+}
+
+export function afterPlay(m, index, card, chosen) {
+  return m.pending > 0
+    ? fail('Draw your penalty cards first.')
+    : (!canPlay(card, m.color, m.value)
+        ? fail('That card does not match.')
+        : ((isWild(card) && chosen == '')
+            ? fail('Choose a color for the wild.')
+            : applyValidPlay(m, index, card, chosen)));
+}
+
+export function playOpsPlan(id, m, index, card, chosen) {
+  let next = afterPlay(m, index, card, chosen);
+  let t = m.turn == 0 ? 0 : int(m.turn);
+  let base = matchPath(id);
+  return {
+    setOp: { type: 'set', path: base + '/played/' + strNum(index), data: { by: m.players[t] } },
+    updatePath: base,
+    updateEntries: matchUpdateEntries(m, next)
+  };
+}
+
+export function afterDraw(m) {
+  let k = m.pending > 0 ? m.pending : 1;
+  let avail = min2(k, 108 - m.drawIndex);
+  let t = m.turn == 0 ? 0 : int(m.turn);
+  let d = m.direction == 0 ? 0 : int(m.direction);
+  let counts = replaceAt(m.counts, t, m.counts[t] + avail);
+  return makeMatch(
+    m.host,
+    m.players,
+    counts,
+    m.status,
+    seatAfter(t, d, 1, size(m.players)),
+    m.direction,
+    m.color,
+    m.value,
+    0,
+    m.drawIndex + avail,
+    m.lastCard,
+    avail > 0 ? 'draw' : 'pass',
+    m.moveCount + 1,
+    m.winner
+  );
+}
+
+export function drawOpsPlan(id, m) {
+  let next = afterDraw(m);
+  let t = m.turn == 0 ? 0 : int(m.turn);
+  let who = m.players[t];
+  let nDraws = next.drawIndex - m.drawIndex;
+  let cnt = nDraws > 0 ? int(nDraws) : 0;
+  let base = matchPath(id);
+  let prefix = base + '/draws/';
+  let setOps = bounded.map(range(cnt), k => makeDrawOp(prefix, m.drawIndex + k, who), 256);
+  return {
+    setOps: setOps,
+    updatePath: base,
+    updateEntries: matchUpdateEntries(m, next)
+  };
+}
+
+export function handIndexes(drawEntries, playedList, uid) {
+  let held = bounded.map(
+    bounded.select(drawEntries, e => e[1] == uid && !(e[0] in playedList), 256),
+    e => e[0],
+    256
+  );
+  return bounded.fold(held, [], (acc, x) => insertSortedInt(acc, x), 256);
+}

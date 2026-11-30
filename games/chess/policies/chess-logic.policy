@@ -1,0 +1,856 @@
+use extension bounded;
+
+// Pure Chess rules engine and match-document logic compiled to shared-runtime
+// ESM via `@pyric/rules`. Matches `games/chess/src/{chess,logic}.ts` (66e14d4)
+// verbatim: no 50-move or insufficient-material draw rules; exact move order;
+// canonical 64-key static BoardMap record shape (`_S0`).
+
+function otherColor(c) {
+  return c == 'w' ? 'b' : 'w';
+}
+
+function onBoard(r, c) {
+  return r >= 0 && r < 8 && c >= 0 && c < 8;
+}
+
+function isWhite(p) {
+  return p == 'wp' || p == 'wn' || p == 'wb' || p == 'wr' || p == 'wq' || p == 'wk';
+}
+
+function isBlack(p) {
+  return p == 'bp' || p == 'bn' || p == 'bb' || p == 'br' || p == 'bq' || p == 'bk';
+}
+
+function isEnemy(p, turn) {
+  return turn == 'w' ? isBlack(p) : isWhite(p);
+}
+
+function pieceColor(p) {
+  return isWhite(p) ? 'w' : 'b';
+}
+
+function pieceKind(p) {
+  return (p == 'wp' || p == 'bp') ? 'p'
+    : (p == 'wn' || p == 'bn') ? 'n'
+    : (p == 'wb' || p == 'bb') ? 'b'
+    : (p == 'wr' || p == 'br') ? 'r'
+    : (p == 'wq' || p == 'bq') ? 'q'
+    : (p == 'wk' || p == 'bk') ? 'k'
+    : '';
+}
+
+function movePromo(move) {
+  let p = move.get('promotion', '');
+  return p == null ? '' : p;
+}
+
+function squareNames() {
+  return [
+    'a8', 'b8', 'c8', 'd8', 'e8', 'f8', 'g8', 'h8',
+    'a7', 'b7', 'c7', 'd7', 'e7', 'f7', 'g7', 'h7',
+    'a6', 'b6', 'c6', 'd6', 'e6', 'f6', 'g6', 'h6',
+    'a5', 'b5', 'c5', 'd5', 'e5', 'f5', 'g5', 'h5',
+    'a4', 'b4', 'c4', 'd4', 'e4', 'f4', 'g4', 'h4',
+    'a3', 'b3', 'c3', 'd3', 'e3', 'f3', 'g3', 'h3',
+    'a2', 'b2', 'c2', 'd2', 'e2', 'f2', 'g2', 'h2',
+    'a1', 'b1', 'c1', 'd1', 'e1', 'f1', 'g1', 'h1',
+  ];
+}
+
+export function squareName(sq) {
+  let f = int(math.floor(sq)) % 8;
+  let r = 8 - int(math.floor(float(sq) / 8.0));
+  return 'abcdefgh'[f] + string(r);
+}
+
+export function squareOf(name) {
+  return (8 - int(name[1])) * 8 + locate('abcdefgh', name[0]);
+}
+
+function squareOfSafe(name) {
+  return size(name) < 2 ? -1 : squareOfDigit(name[0], name[1]);
+}
+
+function squareOfDigit(fileCh, rankCh) {
+  let d = rankCh == ' ' ? 0 : locate('0123456789', rankCh);
+  return d < 0 ? -1 : (8 - d) * 8 + locate('abcdefgh', fileCh);
+}
+
+export function initialPosition() {
+  return {
+    'board': [
+      'br', 'bn', 'bb', 'bq', 'bk', 'bb', 'bn', 'br',
+      'bp', 'bp', 'bp', 'bp', 'bp', 'bp', 'bp', 'bp',
+      '', '', '', '', '', '', '', '',
+      '', '', '', '', '', '', '', '',
+      '', '', '', '', '', '', '', '',
+      '', '', '', '', '', '', '', '',
+      'wp', 'wp', 'wp', 'wp', 'wp', 'wp', 'wp', 'wp',
+      'wr', 'wn', 'wb', 'wq', 'wk', 'wb', 'wn', 'wr',
+    ],
+    'turn': 'w',
+    'castling': 'KQkq',
+    'enPassant': -1,
+  };
+}
+
+// --- Direct short-circuiting 7-step attack ray DAG (ray1..ray7) ---
+
+function atIs(board, r, c, piece) {
+  return onBoard(r, c) && board[r * 8 + c] == piece;
+}
+
+function isTwo(p, p1, p2) {
+  return p == p1 || p == p2;
+}
+
+function ray7(board, r, c, dr, dc, p1, p2) {
+  let rr = r + dr;
+  let cc = c + dc;
+  return onBoard(rr, cc) && isTwo(board[rr * 8 + cc], p1, p2);
+}
+
+function ray6On(board, rr, cc, dr, dc, p1, p2) {
+  let p = board[rr * 8 + cc];
+  return p == '' ? ray7(board, rr, cc, dr, dc, p1, p2) : (p == p1 || p == p2);
+}
+function ray6(board, r, c, dr, dc, p1, p2) {
+  let rr = r + dr;
+  let cc = c + dc;
+  return onBoard(rr, cc) && ray6On(board, rr, cc, dr, dc, p1, p2);
+}
+
+function ray5On(board, rr, cc, dr, dc, p1, p2) {
+  let p = board[rr * 8 + cc];
+  return p == '' ? ray6(board, rr, cc, dr, dc, p1, p2) : (p == p1 || p == p2);
+}
+function ray5(board, r, c, dr, dc, p1, p2) {
+  let rr = r + dr;
+  let cc = c + dc;
+  return onBoard(rr, cc) && ray5On(board, rr, cc, dr, dc, p1, p2);
+}
+
+function ray4On(board, rr, cc, dr, dc, p1, p2) {
+  let p = board[rr * 8 + cc];
+  return p == '' ? ray5(board, rr, cc, dr, dc, p1, p2) : (p == p1 || p == p2);
+}
+function ray4(board, r, c, dr, dc, p1, p2) {
+  let rr = r + dr;
+  let cc = c + dc;
+  return onBoard(rr, cc) && ray4On(board, rr, cc, dr, dc, p1, p2);
+}
+
+function ray3On(board, rr, cc, dr, dc, p1, p2) {
+  let p = board[rr * 8 + cc];
+  return p == '' ? ray4(board, rr, cc, dr, dc, p1, p2) : (p == p1 || p == p2);
+}
+function ray3(board, r, c, dr, dc, p1, p2) {
+  let rr = r + dr;
+  let cc = c + dc;
+  return onBoard(rr, cc) && ray3On(board, rr, cc, dr, dc, p1, p2);
+}
+
+function ray2On(board, rr, cc, dr, dc, p1, p2) {
+  let p = board[rr * 8 + cc];
+  return p == '' ? ray3(board, rr, cc, dr, dc, p1, p2) : (p == p1 || p == p2);
+}
+function ray2(board, r, c, dr, dc, p1, p2) {
+  let rr = r + dr;
+  let cc = c + dc;
+  return onBoard(rr, cc) && ray2On(board, rr, cc, dr, dc, p1, p2);
+}
+
+function ray1On(board, rr, cc, dr, dc, p1, p2) {
+  let p = board[rr * 8 + cc];
+  return p == '' ? ray2(board, rr, cc, dr, dc, p1, p2) : (p == p1 || p == p2);
+}
+function ray1(board, r, c, dr, dc, p1, p2) {
+  let rr = r + dr;
+  let cc = c + dc;
+  return onBoard(rr, cc) && ray1On(board, rr, cc, dr, dc, p1, p2);
+}
+
+export function attacked(board, sq, by) {
+  let r = int(math.floor(float(sq) / 8.0));
+  let c = int(math.floor(sq)) % 8;
+  let pr = by == 'w' ? r + 1 : r - 1;
+  let ep = by == 'w' ? 'wp' : 'bp';
+  let en = by == 'w' ? 'wn' : 'bn';
+  let ek = by == 'w' ? 'wk' : 'bk';
+  let er = by == 'w' ? 'wr' : 'br';
+  let eb = by == 'w' ? 'wb' : 'bb';
+  let eq = by == 'w' ? 'wq' : 'bq';
+  return atIs(board, pr, c - 1, ep)
+    || atIs(board, pr, c + 1, ep)
+    || atIs(board, r - 2, c - 1, en)
+    || atIs(board, r - 2, c + 1, en)
+    || atIs(board, r - 1, c - 2, en)
+    || atIs(board, r - 1, c + 2, en)
+    || atIs(board, r + 1, c - 2, en)
+    || atIs(board, r + 1, c + 2, en)
+    || atIs(board, r + 2, c - 1, en)
+    || atIs(board, r + 2, c + 1, en)
+    || atIs(board, r - 1, c - 1, ek)
+    || atIs(board, r - 1, c, ek)
+    || atIs(board, r - 1, c + 1, ek)
+    || atIs(board, r, c - 1, ek)
+    || atIs(board, r, c + 1, ek)
+    || atIs(board, r + 1, c - 1, ek)
+    || atIs(board, r + 1, c, ek)
+    || atIs(board, r + 1, c + 1, ek)
+    || ray1(board, r, c, -1, 0, er, eq)
+    || ray1(board, r, c, 1, 0, er, eq)
+    || ray1(board, r, c, 0, -1, er, eq)
+    || ray1(board, r, c, 0, 1, er, eq)
+    || ray1(board, r, c, -1, -1, eb, eq)
+    || ray1(board, r, c, -1, 1, eb, eq)
+    || ray1(board, r, c, 1, -1, eb, eq)
+    || ray1(board, r, c, 1, 1, eb, eq);
+}
+
+export function inCheck(pos, color) {
+  let k = locate(pos.board, color == 'w' ? 'wk' : 'bk');
+  return k >= 0 && attacked(pos.board, k, otherColor(color));
+}
+
+// --- Zero-allocation virtual board attack check (vRay1..vRay7) ---
+
+function vAt(board, idx, from, to, epCap) {
+  return (idx == from || idx == epCap) ? '' : (idx == to ? 'O' : board[idx]);
+}
+
+function vAtIs(board, r, c, piece, from, to, epCap) {
+  return onBoard(r, c) && vAt(board, r * 8 + c, from, to, epCap) == piece;
+}
+
+function vRay7(board, r, c, dr, dc, p1, p2, from, to, epCap) {
+  let rr = r + dr;
+  let cc = c + dc;
+  return onBoard(rr, cc) && isTwo(vAt(board, rr * 8 + cc, from, to, epCap), p1, p2);
+}
+
+function vRay6On(board, rr, cc, dr, dc, p1, p2, from, to, epCap) {
+  let p = vAt(board, rr * 8 + cc, from, to, epCap);
+  return p == '' ? vRay7(board, rr, cc, dr, dc, p1, p2, from, to, epCap) : (p == p1 || p == p2);
+}
+function vRay6(board, r, c, dr, dc, p1, p2, from, to, epCap) {
+  let rr = r + dr;
+  let cc = c + dc;
+  return onBoard(rr, cc) && vRay6On(board, rr, cc, dr, dc, p1, p2, from, to, epCap);
+}
+
+function vRay5On(board, rr, cc, dr, dc, p1, p2, from, to, epCap) {
+  let p = vAt(board, rr * 8 + cc, from, to, epCap);
+  return p == '' ? vRay6(board, rr, cc, dr, dc, p1, p2, from, to, epCap) : (p == p1 || p == p2);
+}
+function vRay5(board, r, c, dr, dc, p1, p2, from, to, epCap) {
+  let rr = r + dr;
+  let cc = c + dc;
+  return onBoard(rr, cc) && vRay5On(board, rr, cc, dr, dc, p1, p2, from, to, epCap);
+}
+
+function vRay4On(board, rr, cc, dr, dc, p1, p2, from, to, epCap) {
+  let p = vAt(board, rr * 8 + cc, from, to, epCap);
+  return p == '' ? vRay5(board, rr, cc, dr, dc, p1, p2, from, to, epCap) : (p == p1 || p == p2);
+}
+function vRay4(board, r, c, dr, dc, p1, p2, from, to, epCap) {
+  let rr = r + dr;
+  let cc = c + dc;
+  return onBoard(rr, cc) && vRay4On(board, rr, cc, dr, dc, p1, p2, from, to, epCap);
+}
+
+function vRay3On(board, rr, cc, dr, dc, p1, p2, from, to, epCap) {
+  let p = vAt(board, rr * 8 + cc, from, to, epCap);
+  return p == '' ? vRay4(board, rr, cc, dr, dc, p1, p2, from, to, epCap) : (p == p1 || p == p2);
+}
+function vRay3(board, r, c, dr, dc, p1, p2, from, to, epCap) {
+  let rr = r + dr;
+  let cc = c + dc;
+  return onBoard(rr, cc) && vRay3On(board, rr, cc, dr, dc, p1, p2, from, to, epCap);
+}
+
+function vRay2On(board, rr, cc, dr, dc, p1, p2, from, to, epCap) {
+  let p = vAt(board, rr * 8 + cc, from, to, epCap);
+  return p == '' ? vRay3(board, rr, cc, dr, dc, p1, p2, from, to, epCap) : (p == p1 || p == p2);
+}
+function vRay2(board, r, c, dr, dc, p1, p2, from, to, epCap) {
+  let rr = r + dr;
+  let cc = c + dc;
+  return onBoard(rr, cc) && vRay2On(board, rr, cc, dr, dc, p1, p2, from, to, epCap);
+}
+
+function vRay1On(board, rr, cc, dr, dc, p1, p2, from, to, epCap) {
+  let p = vAt(board, rr * 8 + cc, from, to, epCap);
+  return p == '' ? vRay2(board, rr, cc, dr, dc, p1, p2, from, to, epCap) : (p == p1 || p == p2);
+}
+function vRay1(board, r, c, dr, dc, p1, p2, from, to, epCap) {
+  let rr = r + dr;
+  let cc = c + dc;
+  return onBoard(rr, cc) && vRay1On(board, rr, cc, dr, dc, p1, p2, from, to, epCap);
+}
+
+function attackedAfter(board, sq, by, from, to, epCap) {
+  let r = sq / 8;
+  let c = sq % 8;
+  let pr = by == 'w' ? r + 1 : r - 1;
+  let ep = by == 'w' ? 'wp' : 'bp';
+  let en = by == 'w' ? 'wn' : 'bn';
+  let ek = by == 'w' ? 'wk' : 'bk';
+  let er = by == 'w' ? 'wr' : 'br';
+  let eb = by == 'w' ? 'wb' : 'bb';
+  let eq = by == 'w' ? 'wq' : 'bq';
+  return vAtIs(board, pr, c - 1, ep, from, to, epCap)
+    || vAtIs(board, pr, c + 1, ep, from, to, epCap)
+    || vAtIs(board, r - 2, c - 1, en, from, to, epCap)
+    || vAtIs(board, r - 2, c + 1, en, from, to, epCap)
+    || vAtIs(board, r - 1, c - 2, en, from, to, epCap)
+    || vAtIs(board, r - 1, c + 2, en, from, to, epCap)
+    || vAtIs(board, r + 1, c - 2, en, from, to, epCap)
+    || vAtIs(board, r + 1, c + 2, en, from, to, epCap)
+    || vAtIs(board, r + 2, c - 1, en, from, to, epCap)
+    || vAtIs(board, r + 2, c + 1, en, from, to, epCap)
+    || vAtIs(board, r - 1, c - 1, ek, from, to, epCap)
+    || vAtIs(board, r - 1, c, ek, from, to, epCap)
+    || vAtIs(board, r - 1, c + 1, ek, from, to, epCap)
+    || vAtIs(board, r, c - 1, ek, from, to, epCap)
+    || vAtIs(board, r, c + 1, ek, from, to, epCap)
+    || vAtIs(board, r + 1, c - 1, ek, from, to, epCap)
+    || vAtIs(board, r + 1, c, ek, from, to, epCap)
+    || vAtIs(board, r + 1, c + 1, ek, from, to, epCap)
+    || vRay1(board, r, c, -1, 0, er, eq, from, to, epCap)
+    || vRay1(board, r, c, 1, 0, er, eq, from, to, epCap)
+    || vRay1(board, r, c, 0, -1, er, eq, from, to, epCap)
+    || vRay1(board, r, c, 0, 1, er, eq, from, to, epCap)
+    || vRay1(board, r, c, -1, -1, eb, eq, from, to, epCap)
+    || vRay1(board, r, c, -1, 1, eb, eq, from, to, epCap)
+    || vRay1(board, r, c, 1, -1, eb, eq, from, to, epCap)
+    || vRay1(board, r, c, 1, 1, eb, eq, from, to, epCap);
+}
+
+function isSafe(board, from, to, epCap, enemy, kingSq) {
+  return kingSq < 0 || !attackedAfter(board, kingSq, enemy, from, to, epCap);
+}
+
+// --- Move application ---
+
+function dropCorner(castling, sq) {
+  return sq == 63 ? omit(castling, 'K')
+    : sq == 56 ? omit(castling, 'Q')
+    : sq == 7 ? omit(castling, 'k')
+    : sq == 0 ? omit(castling, 'q')
+    : castling;
+}
+
+function applyCastleRook(board, from, to) {
+  let kingSide = to > from;
+  let rookFrom = kingSide ? from + 3 : from - 4;
+  let rookTo = kingSide ? from + 1 : from - 1;
+  return replaceAt(replaceAt(board, rookTo, board[rookFrom]), rookFrom, '');
+}
+
+export function applyMove(pos, move) {
+  let from = int(math.floor(move.from));
+  let to = int(math.floor(move.to));
+  let promo = movePromo(move);
+  let piece = pos.board[from];
+  let color = pieceColor(piece);
+  let kind = pieceKind(piece);
+  let b1 = replaceAt(pos.board, from, '');
+  let b2 = (kind == 'p' && to == pos.enPassant)
+    ? replaceAt(b1, to + (color == 'w' ? 8 : -8), '')
+    : b1;
+  let b3 = replaceAt(b2, to, promo != '' ? color + promo : piece);
+  let diff = to - from;
+  let b4 = (kind == 'k' && (diff == 2 || diff == -2))
+    ? applyCastleRook(b3, from, to)
+    : b3;
+  let c1 = kind == 'k'
+    ? (color == 'w' ? omit(omit(pos.castling, 'K'), 'Q') : omit(omit(pos.castling, 'k'), 'q'))
+    : pos.castling;
+  let c2 = dropCorner(dropCorner(c1, from), to);
+  let ep = (kind == 'p' && (diff == 16 || diff == -16)) ? (from + to) / 2 : -1;
+  return {
+    'board': b4,
+    'turn': otherColor(color),
+    'castling': c2,
+    'enPassant': ep,
+  };
+}
+
+// --- Short-circuiting 7-step sliding move generator (slide1..slide7) ---
+
+function slide7(board, turn, from, r, c, dr, dc, enemy, kingSq) {
+  let rr = r + dr;
+  let cc = c + dc;
+  return onBoard(rr, cc) ? slideEnd(board, turn, from, rr * 8 + cc, enemy, kingSq) : [];
+}
+
+function slideEnd(board, turn, from, to, enemy, kingSq) {
+  let t = board[to];
+  return (t == '' || isEnemy(t, turn)) && isSafe(board, from, to, -1, enemy, kingSq)
+    ? [{ 'from': from, 'to': to }]
+    : [];
+}
+
+function slide6On(board, turn, from, rr, cc, dr, dc, enemy, kingSq) {
+  let to = rr * 8 + cc;
+  let t = board[to];
+  return t == ''
+    ? (isSafe(board, from, to, -1, enemy, kingSq)
+        ? chain([{ 'from': from, 'to': to }], slide7(board, turn, from, rr, cc, dr, dc, enemy, kingSq))
+        : slide7(board, turn, from, rr, cc, dr, dc, enemy, kingSq))
+    : (isEnemy(t, turn) && isSafe(board, from, to, -1, enemy, kingSq) ? [{ 'from': from, 'to': to }] : []);
+}
+function slide6(board, turn, from, r, c, dr, dc, enemy, kingSq) {
+  let rr = r + dr;
+  let cc = c + dc;
+  return onBoard(rr, cc) ? slide6On(board, turn, from, rr, cc, dr, dc, enemy, kingSq) : [];
+}
+
+function slide5On(board, turn, from, rr, cc, dr, dc, enemy, kingSq) {
+  let to = rr * 8 + cc;
+  let t = board[to];
+  return t == ''
+    ? (isSafe(board, from, to, -1, enemy, kingSq)
+        ? chain([{ 'from': from, 'to': to }], slide6(board, turn, from, rr, cc, dr, dc, enemy, kingSq))
+        : slide6(board, turn, from, rr, cc, dr, dc, enemy, kingSq))
+    : (isEnemy(t, turn) && isSafe(board, from, to, -1, enemy, kingSq) ? [{ 'from': from, 'to': to }] : []);
+}
+function slide5(board, turn, from, r, c, dr, dc, enemy, kingSq) {
+  let rr = r + dr;
+  let cc = c + dc;
+  return onBoard(rr, cc) ? slide5On(board, turn, from, rr, cc, dr, dc, enemy, kingSq) : [];
+}
+
+function slide4On(board, turn, from, rr, cc, dr, dc, enemy, kingSq) {
+  let to = rr * 8 + cc;
+  let t = board[to];
+  return t == ''
+    ? (isSafe(board, from, to, -1, enemy, kingSq)
+        ? chain([{ 'from': from, 'to': to }], slide5(board, turn, from, rr, cc, dr, dc, enemy, kingSq))
+        : slide5(board, turn, from, rr, cc, dr, dc, enemy, kingSq))
+    : (isEnemy(t, turn) && isSafe(board, from, to, -1, enemy, kingSq) ? [{ 'from': from, 'to': to }] : []);
+}
+function slide4(board, turn, from, r, c, dr, dc, enemy, kingSq) {
+  let rr = r + dr;
+  let cc = c + dc;
+  return onBoard(rr, cc) ? slide4On(board, turn, from, rr, cc, dr, dc, enemy, kingSq) : [];
+}
+
+function slide3On(board, turn, from, rr, cc, dr, dc, enemy, kingSq) {
+  let to = rr * 8 + cc;
+  let t = board[to];
+  return t == ''
+    ? (isSafe(board, from, to, -1, enemy, kingSq)
+        ? chain([{ 'from': from, 'to': to }], slide4(board, turn, from, rr, cc, dr, dc, enemy, kingSq))
+        : slide4(board, turn, from, rr, cc, dr, dc, enemy, kingSq))
+    : (isEnemy(t, turn) && isSafe(board, from, to, -1, enemy, kingSq) ? [{ 'from': from, 'to': to }] : []);
+}
+function slide3(board, turn, from, r, c, dr, dc, enemy, kingSq) {
+  let rr = r + dr;
+  let cc = c + dc;
+  return onBoard(rr, cc) ? slide3On(board, turn, from, rr, cc, dr, dc, enemy, kingSq) : [];
+}
+
+function slide2On(board, turn, from, rr, cc, dr, dc, enemy, kingSq) {
+  let to = rr * 8 + cc;
+  let t = board[to];
+  return t == ''
+    ? (isSafe(board, from, to, -1, enemy, kingSq)
+        ? chain([{ 'from': from, 'to': to }], slide3(board, turn, from, rr, cc, dr, dc, enemy, kingSq))
+        : slide3(board, turn, from, rr, cc, dr, dc, enemy, kingSq))
+    : (isEnemy(t, turn) && isSafe(board, from, to, -1, enemy, kingSq) ? [{ 'from': from, 'to': to }] : []);
+}
+function slide2(board, turn, from, r, c, dr, dc, enemy, kingSq) {
+  let rr = r + dr;
+  let cc = c + dc;
+  return onBoard(rr, cc) ? slide2On(board, turn, from, rr, cc, dr, dc, enemy, kingSq) : [];
+}
+
+function slide1On(board, turn, from, rr, cc, dr, dc, enemy, kingSq) {
+  let to = rr * 8 + cc;
+  let t = board[to];
+  return t == ''
+    ? (isSafe(board, from, to, -1, enemy, kingSq)
+        ? chain([{ 'from': from, 'to': to }], slide2(board, turn, from, rr, cc, dr, dc, enemy, kingSq))
+        : slide2(board, turn, from, rr, cc, dr, dc, enemy, kingSq))
+    : (isEnemy(t, turn) && isSafe(board, from, to, -1, enemy, kingSq) ? [{ 'from': from, 'to': to }] : []);
+}
+function slide1(board, turn, from, r, c, dr, dc, enemy, kingSq) {
+  let rr = r + dr;
+  let cc = c + dc;
+  return onBoard(rr, cc) ? slide1On(board, turn, from, rr, cc, dr, dc, enemy, kingSq) : [];
+}
+
+// --- Per-piece legal move generators (exact `chess.ts` emission order) ---
+
+function pawnEmit(from, to, isPromo) {
+  return isPromo
+    ? [
+        { 'from': from, 'to': to, 'promotion': 'q' },
+        { 'from': from, 'to': to, 'promotion': 'r' },
+        { 'from': from, 'to': to, 'promotion': 'b' },
+        { 'from': from, 'to': to, 'promotion': 'n' },
+      ]
+    : [{ 'from': from, 'to': to }];
+}
+
+function pawnSafe(board, turn, from, to, epCap, enemy, kingSq) {
+  return epCap >= 0 && epCap == kingSq
+    ? !inCheck(
+        { 'board': replaceAt(replaceAt(replaceAt(board, from, ''), epCap, ''), to, turn + 'p'), 'turn': enemy, 'castling': '', 'enPassant': -1 },
+        turn
+      )
+    : isSafe(board, from, to, epCap, enemy, kingSq);
+}
+
+function pawnCap(board, turn, ep, from, rr, cc, enemy, kingSq) {
+  return onBoard(rr, cc) ? pawnCapOn(board, turn, ep, from, rr, rr * 8 + cc, enemy, kingSq) : [];
+}
+
+function pawnCapOn(board, turn, ep, from, rr, to, enemy, kingSq) {
+  let t = board[to];
+  let isEp = to == ep;
+  let epCap = isEp ? to + (turn == 'w' ? 8 : -8) : -1;
+  return ((t != '' && isEnemy(t, turn)) || isEp) && pawnSafe(board, turn, from, to, epCap, enemy, kingSq)
+    ? pawnEmit(from, to, rr == 0 || rr == 7)
+    : [];
+}
+
+function pawnPush(board, turn, from, r, c, dir, startRow, enemy, kingSq) {
+  let r1 = r + dir;
+  return onBoard(r1, c) && board[r1 * 8 + c] == ''
+    ? pawnPushOpen(board, from, r, c, r1, dir, startRow, enemy, kingSq)
+    : [];
+}
+
+function pawnPushOpen(board, from, r, c, r1, dir, startRow, enemy, kingSq) {
+  let to1 = r1 * 8 + c;
+  let m1 = isSafe(board, from, to1, -1, enemy, kingSq)
+    ? pawnEmit(from, to1, r1 == 0 || r1 == 7)
+    : [];
+  let r2 = r + dir * 2;
+  let to2 = r2 * 8 + c;
+  let m2 = (r == startRow && onBoard(r2, c) && board[to2] == '' && isSafe(board, from, to2, -1, enemy, kingSq))
+    ? [{ 'from': from, 'to': to2 }]
+    : [];
+  return size(m2) == 0 ? m1 : chain(m1, m2);
+}
+
+function pawnMoves(board, turn, ep, from, enemy, kingSq) {
+  let r = from / 8;
+  let c = from % 8;
+  let dir = turn == 'w' ? -1 : 1;
+  let startRow = turn == 'w' ? 6 : 1;
+  let pushes = pawnPush(board, turn, from, r, c, dir, startRow, enemy, kingSq);
+  let cL = pawnCap(board, turn, ep, from, r + dir, c - 1, enemy, kingSq);
+  let cR = pawnCap(board, turn, ep, from, r + dir, c + 1, enemy, kingSq);
+  let withL = size(cL) == 0 ? pushes : chain(pushes, cL);
+  return size(cR) == 0 ? withL : chain(withL, cR);
+}
+
+function stepMove(board, turn, from, rr, cc, enemy, kingSq) {
+  return onBoard(rr, cc) ? stepMoveOn(board, turn, from, rr * 8 + cc, enemy, kingSq) : [];
+}
+
+function stepMoveOn(board, turn, from, to, enemy, kingSq) {
+  let t = board[to];
+  return (t == '' || isEnemy(t, turn)) && isSafe(board, from, to, -1, enemy, kingSq)
+    ? [{ 'from': from, 'to': to }]
+    : [];
+}
+
+function knightMoves(board, turn, from, enemy, kingSq) {
+  let r = from / 8;
+  let c = from % 8;
+  let a = chain(
+    chain(stepMove(board, turn, from, r - 2, c - 1, enemy, kingSq), stepMove(board, turn, from, r - 2, c + 1, enemy, kingSq)),
+    chain(stepMove(board, turn, from, r - 1, c - 2, enemy, kingSq), stepMove(board, turn, from, r - 1, c + 2, enemy, kingSq))
+  );
+  let b = chain(
+    chain(stepMove(board, turn, from, r + 1, c - 2, enemy, kingSq), stepMove(board, turn, from, r + 1, c + 2, enemy, kingSq)),
+    chain(stepMove(board, turn, from, r + 2, c - 1, enemy, kingSq), stepMove(board, turn, from, r + 2, c + 1, enemy, kingSq))
+  );
+  return chain(a, b);
+}
+
+function kingStep(board, turn, from, rr, cc, enemy, altKing) {
+  return onBoard(rr, cc) ? kingStepOn(board, turn, from, rr * 8 + cc, enemy, altKing) : [];
+}
+
+function kingStepOn(board, turn, from, to, enemy, altKing) {
+  let t = board[to];
+  let newKingSq = altKing < 0 ? to : (to < altKing ? to : altKing);
+  return (t == '' || isEnemy(t, turn)) && !attackedAfter(board, newKingSq, enemy, from, to, -1)
+    ? [{ 'from': from, 'to': to }]
+    : [];
+}
+
+function kingMoves(board, turn, from, enemy) {
+  let r = from / 8;
+  let c = from % 8;
+  let altKing = locate(replaceAt(board, from, ''), turn == 'w' ? 'wk' : 'bk');
+  let a = chain(
+    chain(kingStep(board, turn, from, r - 1, c - 1, enemy, altKing), kingStep(board, turn, from, r - 1, c, enemy, altKing)),
+    chain(kingStep(board, turn, from, r - 1, c + 1, enemy, altKing), kingStep(board, turn, from, r, c - 1, enemy, altKing))
+  );
+  let b = chain(
+    chain(kingStep(board, turn, from, r, c + 1, enemy, altKing), kingStep(board, turn, from, r + 1, c - 1, enemy, altKing)),
+    chain(kingStep(board, turn, from, r + 1, c, enemy, altKing), kingStep(board, turn, from, r + 1, c + 1, enemy, altKing))
+  );
+  return chain(a, b);
+}
+
+function rookMoves(board, turn, from, enemy, kingSq) {
+  let r = from / 8;
+  let c = from % 8;
+  return chain(
+    chain(slide1(board, turn, from, r, c, -1, 0, enemy, kingSq), slide1(board, turn, from, r, c, 1, 0, enemy, kingSq)),
+    chain(slide1(board, turn, from, r, c, 0, -1, enemy, kingSq), slide1(board, turn, from, r, c, 0, 1, enemy, kingSq))
+  );
+}
+
+function bishopMoves(board, turn, from, enemy, kingSq) {
+  let r = from / 8;
+  let c = from % 8;
+  return chain(
+    chain(slide1(board, turn, from, r, c, -1, -1, enemy, kingSq), slide1(board, turn, from, r, c, -1, 1, enemy, kingSq)),
+    chain(slide1(board, turn, from, r, c, 1, -1, enemy, kingSq), slide1(board, turn, from, r, c, 1, 1, enemy, kingSq))
+  );
+}
+
+function queenMoves(board, turn, from, enemy, kingSq) {
+  return chain(rookMoves(board, turn, from, enemy, kingSq), bishopMoves(board, turn, from, enemy, kingSq));
+}
+
+function sqLegalMoves(board, turn, ep, from, enemy, kingSq) {
+  let p = board[from];
+  return p == ''
+    ? []
+    : (turn == 'w'
+        ? (p == 'wp' ? pawnMoves(board, 'w', ep, from, 'b', kingSq)
+          : p == 'wn' ? knightMoves(board, 'w', from, 'b', kingSq)
+          : p == 'wb' ? bishopMoves(board, 'w', from, 'b', kingSq)
+          : p == 'wr' ? rookMoves(board, 'w', from, 'b', kingSq)
+          : p == 'wq' ? queenMoves(board, 'w', from, 'b', kingSq)
+          : p == 'wk' ? kingMoves(board, 'w', from, 'b')
+          : [])
+        : (p == 'bp' ? pawnMoves(board, 'b', ep, from, 'w', kingSq)
+          : p == 'bn' ? knightMoves(board, 'b', from, 'w', kingSq)
+          : p == 'bb' ? bishopMoves(board, 'b', from, 'w', kingSq)
+          : p == 'br' ? rookMoves(board, 'b', from, 'w', kingSq)
+          : p == 'bq' ? queenMoves(board, 'b', from, 'w', kingSq)
+          : p == 'bk' ? kingMoves(board, 'b', from, 'w')
+          : []));
+}
+
+function castleMoves(pos, enemy) {
+  let b = pos.board;
+  let turn = pos.turn;
+  let home = turn == 'w' ? 60 : 4;
+  let myKing = turn == 'w' ? 'wk' : 'bk';
+  return b[home] == myKing && !attacked(b, home, enemy)
+    ? castleMovesOpen(pos, home, enemy)
+    : [];
+}
+
+function castleMovesOpen(pos, home, enemy) {
+  let b = pos.board;
+  let turn = pos.turn;
+  let myRook = turn == 'w' ? 'wr' : 'br';
+  let kFlag = turn == 'w' ? 'K' : 'k';
+  let qFlag = turn == 'w' ? 'Q' : 'q';
+  let kMove = { 'from': home, 'to': home + 2 };
+  let qMove = { 'from': home, 'to': home - 2 };
+  let ks = locate(pos.castling, kFlag) >= 0
+    && b[home + 1] == '' && b[home + 2] == '' && b[home + 3] == myRook
+    && !attacked(b, home + 1, enemy) && !attacked(b, home + 2, enemy)
+    && !inCheck(applyMove(pos, kMove), turn)
+    ? [kMove]
+    : [];
+  let qs = locate(pos.castling, qFlag) >= 0
+    && b[home - 1] == '' && b[home - 2] == '' && b[home - 3] == '' && b[home - 4] == myRook
+    && !attacked(b, home - 1, enemy) && !attacked(b, home - 2, enemy)
+    && !inCheck(applyMove(pos, qMove), turn)
+    ? [qMove]
+    : [];
+  return size(qs) == 0 ? ks : chain(ks, qs);
+}
+
+export function legalMoves(pos) {
+  let b = pos.board;
+  let turn = pos.turn;
+  let ep = pos.enPassant;
+  let enemy = otherColor(turn);
+  let kingSq = locate(b, turn == 'w' ? 'wk' : 'bk');
+  let base = bounded.flatMap(range(64), from => sqLegalMoves(b, turn, ep, from, enemy, kingSq), 64);
+  let castles = castleMoves(pos, enemy);
+  return size(castles) == 0 ? base : chain(base, castles);
+}
+
+export function isLegal(pos, move) {
+  let from = int(math.floor(move.from));
+  let to = int(math.floor(move.to));
+  return from >= 0 && from < 64 && to >= 0 && to < 64
+    && isLegalInBounds(pos, from, to, movePromo(move));
+}
+
+function isLegalInBounds(pos, from, to, promo) {
+  let b = pos.board;
+  let turn = pos.turn;
+  let enemy = otherColor(turn);
+  let kingSq = locate(b, turn == 'w' ? 'wk' : 'bk');
+  let home = turn == 'w' ? 60 : 4;
+  let base = sqLegalMoves(b, turn, pos.enPassant, from, enemy, kingSq);
+  let ms = from == home ? chain(base, castleMoves(pos, enemy)) : base;
+  return bounded.any(ms, m => m.to == to && movePromo(m) == promo, 32);
+}
+
+function hasAnyLegalMove(pos) {
+  let b = pos.board;
+  let turn = pos.turn;
+  let ep = pos.enPassant;
+  let enemy = otherColor(turn);
+  let kingSq = locate(b, turn == 'w' ? 'wk' : 'bk');
+  return bounded.any(range(64), from => size(sqLegalMoves(b, turn, ep, from, enemy, kingSq)) > 0, 64)
+    || size(castleMoves(pos, enemy)) > 0;
+}
+
+export function outcome(pos) {
+  return hasAnyLegalMove(pos)
+    ? 'playing'
+    : (inCheck(pos, pos.turn) ? 'checkmate' : 'stalemate');
+}
+
+// --- Match-document mapping & replay verification (`logic.ts`) ---
+
+export function colorOf(seat) {
+  return seat == 'host' ? 'w' : 'b';
+}
+
+export function toMap(board) {
+  return {
+    'a8': board[0], 'b8': board[1], 'c8': board[2], 'd8': board[3],
+    'e8': board[4], 'f8': board[5], 'g8': board[6], 'h8': board[7],
+    'a7': board[8], 'b7': board[9], 'c7': board[10], 'd7': board[11],
+    'e7': board[12], 'f7': board[13], 'g7': board[14], 'h7': board[15],
+    'a6': board[16], 'b6': board[17], 'c6': board[18], 'd6': board[19],
+    'e6': board[20], 'f6': board[21], 'g6': board[22], 'h6': board[23],
+    'a5': board[24], 'b5': board[25], 'c5': board[26], 'd5': board[27],
+    'e5': board[28], 'f5': board[29], 'g5': board[30], 'h5': board[31],
+    'a4': board[32], 'b4': board[33], 'c4': board[34], 'd4': board[35],
+    'e4': board[36], 'f4': board[37], 'g4': board[38], 'h4': board[39],
+    'a3': board[40], 'b3': board[41], 'c3': board[42], 'd3': board[43],
+    'e3': board[44], 'f3': board[45], 'g3': board[46], 'h3': board[47],
+    'a2': board[48], 'b2': board[49], 'c2': board[50], 'd2': board[51],
+    'e2': board[52], 'f2': board[53], 'g2': board[54], 'h2': board[55],
+    'a1': board[56], 'b1': board[57], 'c1': board[58], 'd1': board[59],
+    'e1': board[60], 'f1': board[61], 'g1': board[62], 'h1': board[63],
+  };
+}
+
+function sqOrEmpty(boardMap, key) {
+  let v = boardMap.get(key, '');
+  return v == null ? '' : v;
+}
+
+export function fromMap(boardMap) {
+  return [
+    sqOrEmpty(boardMap, 'a8'), sqOrEmpty(boardMap, 'b8'), sqOrEmpty(boardMap, 'c8'), sqOrEmpty(boardMap, 'd8'),
+    sqOrEmpty(boardMap, 'e8'), sqOrEmpty(boardMap, 'f8'), sqOrEmpty(boardMap, 'g8'), sqOrEmpty(boardMap, 'h8'),
+    sqOrEmpty(boardMap, 'a7'), sqOrEmpty(boardMap, 'b7'), sqOrEmpty(boardMap, 'c7'), sqOrEmpty(boardMap, 'd7'),
+    sqOrEmpty(boardMap, 'e7'), sqOrEmpty(boardMap, 'f7'), sqOrEmpty(boardMap, 'g7'), sqOrEmpty(boardMap, 'h7'),
+    sqOrEmpty(boardMap, 'a6'), sqOrEmpty(boardMap, 'b6'), sqOrEmpty(boardMap, 'c6'), sqOrEmpty(boardMap, 'd6'),
+    sqOrEmpty(boardMap, 'e6'), sqOrEmpty(boardMap, 'f6'), sqOrEmpty(boardMap, 'g6'), sqOrEmpty(boardMap, 'h6'),
+    sqOrEmpty(boardMap, 'a5'), sqOrEmpty(boardMap, 'b5'), sqOrEmpty(boardMap, 'c5'), sqOrEmpty(boardMap, 'd5'),
+    sqOrEmpty(boardMap, 'e5'), sqOrEmpty(boardMap, 'f5'), sqOrEmpty(boardMap, 'g5'), sqOrEmpty(boardMap, 'h5'),
+    sqOrEmpty(boardMap, 'a4'), sqOrEmpty(boardMap, 'b4'), sqOrEmpty(boardMap, 'c4'), sqOrEmpty(boardMap, 'd4'),
+    sqOrEmpty(boardMap, 'e4'), sqOrEmpty(boardMap, 'f4'), sqOrEmpty(boardMap, 'g4'), sqOrEmpty(boardMap, 'h4'),
+    sqOrEmpty(boardMap, 'a3'), sqOrEmpty(boardMap, 'b3'), sqOrEmpty(boardMap, 'c3'), sqOrEmpty(boardMap, 'd3'),
+    sqOrEmpty(boardMap, 'e3'), sqOrEmpty(boardMap, 'f3'), sqOrEmpty(boardMap, 'g3'), sqOrEmpty(boardMap, 'h3'),
+    sqOrEmpty(boardMap, 'a2'), sqOrEmpty(boardMap, 'b2'), sqOrEmpty(boardMap, 'c2'), sqOrEmpty(boardMap, 'd2'),
+    sqOrEmpty(boardMap, 'e2'), sqOrEmpty(boardMap, 'f2'), sqOrEmpty(boardMap, 'g2'), sqOrEmpty(boardMap, 'h2'),
+    sqOrEmpty(boardMap, 'a1'), sqOrEmpty(boardMap, 'b1'), sqOrEmpty(boardMap, 'c1'), sqOrEmpty(boardMap, 'd1'),
+    sqOrEmpty(boardMap, 'e1'), sqOrEmpty(boardMap, 'f1'), sqOrEmpty(boardMap, 'g1'), sqOrEmpty(boardMap, 'h1'),
+  ];
+}
+
+export function positionOf(board, castling, enPassant, currentTurn) {
+  return {
+    'board': fromMap(board),
+    'turn': colorOf(currentTurn),
+    'castling': castling,
+    'enPassant': enPassant == '' ? -1 : squareOfSafe(enPassant),
+  };
+}
+
+export function initialFields() {
+  let b = toMap(initialPosition().board);
+  return {
+    'board': b,
+    'castling': 'KQkq',
+    'enPassant': '',
+    'prevBoard': b,
+    'prevCastling': 'KQkq',
+    'prevEnPassant': '',
+    'lastMove': { 'from': '', 'to': '', 'promotion': '', 'extra': [] },
+  };
+}
+
+export function moveUpdate(board, castling, enPassant, currentTurn, moveCount, move) {
+  let before = positionOf(board, castling, enPassant, currentTurn);
+  let after = applyMove(before, move);
+  let nextMap = toMap(after.board);
+  let fromName = squareName(move.from);
+  let toName = squareName(move.to);
+  let extra = sorted(
+    bounded.select(
+      squareNames(),
+      sq => sq != fromName && sq != toName && board.get(sq, null) != nextMap[sq],
+      64
+    )
+  );
+  let result = outcome(after);
+  return {
+    'board': nextMap,
+    'castling': after.castling,
+    'enPassant': after.enPassant < 0 ? '' : squareName(after.enPassant),
+    'prevBoard': board,
+    'prevCastling': castling,
+    'prevEnPassant': enPassant,
+    'lastMove': {
+      'from': fromName,
+      'to': toName,
+      'promotion': movePromo(move),
+      'extra': extra,
+    },
+    'currentTurn': currentTurn == 'host' ? 'guest' : 'host',
+    'moveCount': moveCount + 1,
+    'status': result == 'checkmate' ? 'won' : (result == 'stalemate' ? 'draw' : 'playing'),
+    'winner': result == 'checkmate' ? currentTurn : '',
+  };
+}
+
+function verifyMoveNonZero(doc) {
+  let mover = doc.currentTurn == 'host' ? 'guest' : 'host';
+  let prev = positionOf(doc.prevBoard, doc.prevCastling, doc.prevEnPassant, mover);
+  let fromSq = squareOfSafe(doc.lastMove.from);
+  let toSq = squareOfSafe(doc.lastMove.to);
+  let promo = doc.lastMove.promotion;
+  let mv = promo != ''
+    ? { 'from': fromSq, 'to': toSq, 'promotion': promo }
+    : { 'from': fromSq, 'to': toSq };
+  return isLegal(prev, mv) && verifyMoveMatches(doc, mover, mv);
+}
+
+function verifyMoveMatches(doc, mover, mv) {
+  let expected = moveUpdate(doc.prevBoard, doc.prevCastling, doc.prevEnPassant, mover, doc.moveCount - 1, mv);
+  return expected.board == doc.board
+    && expected.castling == doc.castling
+    && expected.enPassant == doc.enPassant
+    && (doc.status == 'resigned' || (expected.status == doc.status && expected.winner == doc.winner));
+}
+
+export function verifyMove(doc) {
+  return doc.moveCount == 0 || verifyMoveNonZero(doc);
+}

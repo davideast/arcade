@@ -1,0 +1,54 @@
+use extension methods;
+
+transition airHockeyRtdbMeta {
+  require auth_present {
+    return input.auth != null;
+  }
+  require no_delete {
+    return after != null;
+  }
+  require valid_transition {
+    return (before == null
+        && input.uid == input.host
+        && after.status == 'playing'
+        && after.winner == '')
+      || (before.status == 'playing'
+        && (input.uid == input.host || before.guest == input.uid)
+        && before.guest is string
+        && after.guest is string
+        && after.guest == before.guest
+        && ((input.uid == input.host
+            && after.status == 'over'
+            && ((after.winner == 'host' && input.afterScore.host == 7)
+              || (after.winner == 'guest' && input.afterScore.guest == 7)))
+          || (after.status == 'forfeit'
+            && ((input.uid == input.host && after.winner == 'host' && input.presence.guest == false)
+              || (input.uid != input.host && after.winner == 'guest' && input.presence.host == false)))
+          || (after.status == 'resigned'
+            && ((input.uid == input.host && after.winner == 'guest')
+              || (input.uid != input.host && after.winner == 'host')))));
+  }
+  require required_fields {
+    return after.keys().hasAll(['guest', 'status', 'winner']);
+  }
+  require guest_non_empty {
+    return after.guest is string && after.guest != '';
+  }
+  require guest_not_host {
+    return after.guest is string && after.guest != input.host;
+  }
+  require status_enum {
+    return after.status == 'playing'
+      || after.status == 'over'
+      || after.status == 'forfeit'
+      || after.status == 'resigned';
+  }
+  require winner_enum {
+    return after.winner == ''
+      || after.winner == 'host'
+      || after.winner == 'guest';
+  }
+  require closed_keys {
+    return after.keys().hasOnly(['guest', 'status', 'winner']);
+  }
+}

@@ -1,0 +1,19 @@
+use extension methods;
+
+transition yachtNonceCore {
+  require auth_present {
+    return input.auth != null;
+  }
+  require is_playing {
+    return before.status == 'playing';
+  }
+  require commit_pending {
+    return before.commit != '';
+  }
+  require seat_not_on_turn {
+    return after.lastSeat != before.turn;
+  }
+  require only_nonce_fields_changed {
+    return after.diff(before).affectedKeys().hasOnly(['nonces', 'lastSeat', 'lastAction']);
+  }
+}

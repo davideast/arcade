@@ -1,0 +1,603 @@
+{
+  "schemaVersion": 1,
+  "game": "checkers",
+  "sharedRuntimeImport": "@games/turn-net/policy-runtime",
+  "outputs": [
+    "games/checkers/checkers-policy.generated.rules",
+    "games/checkers/src/checkers-create.generated.d.mts",
+    "games/checkers/src/checkers-create.generated.mjs",
+    "games/checkers/src/checkers-logic.generated.d.mts",
+    "games/checkers/src/checkers-logic.generated.mjs",
+    "games/checkers/src/checkers-move.generated.d.mts",
+    "games/checkers/src/checkers-move.generated.mjs",
+    "games/checkers/src/checkers-piece-move.generated.d.mts",
+    "games/checkers/src/checkers-piece-move.generated.mjs",
+    "games/checkers/src/checkers-single-hop.generated.d.mts",
+    "games/checkers/src/checkers-single-hop.generated.mjs"
+  ],
+  "totals": {
+    "entries": 5,
+    "boundedModules": 1,
+    "functions": 2,
+    "policies": 2,
+    "jsModules": 5,
+    "jsRawBytes": 30776,
+    "jsGzipBytes": 8710,
+    "shapeConstructors": 3,
+    "staticShapeAllocs": 3,
+    "fastRecordAllocs": 16,
+    "dynamicRecordFallbacks": 0,
+    "fallibleRecordWraps": 14,
+    "rulesOutputs": 1,
+    "rtdbOutputs": 0,
+    "requirements": {
+      "firestore": {
+        "total": 18,
+        "lowered": 18,
+        "residual": 0,
+        "incompleteDerive": 0
+      },
+      "storage": {
+        "total": 0,
+        "lowered": 0,
+        "residual": 0,
+        "incompleteDerive": 0
+      },
+      "rtdb": {
+        "total": 0,
+        "lowered": 0,
+        "residual": 0,
+        "incompleteDerive": 0
+      }
+    },
+    "functionLowerings": {
+      "firestore": {
+        "total": 2,
+        "lowered": 2,
+        "residual": 0
+      },
+      "rtdb": {
+        "total": 0,
+        "lowered": 0,
+        "residual": 0
+      }
+    },
+    "maxTargetUnits": 129
+  },
+  "entries": [
+    {
+      "id": "checkers-logic",
+      "source": "games/checkers/policies/checkers-logic.policy",
+      "kind": "boundedModule",
+      "irKind": "module",
+      "expressionLimit": 1000000,
+      "sourceChars": {
+        "raw": 10367,
+        "significant": 8800,
+        "limit": 131072,
+        "rawLimit": 524288,
+        "utilizationPct": 6.71
+      },
+      "js": {
+        "output": "games/checkers/src/checkers-logic.generated.mjs",
+        "declarationOutput": "games/checkers/src/checkers-logic.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 13759,
+        "gzipBytes": 3539,
+        "exports": [
+          "squareName",
+          "squareOf",
+          "isPlayable",
+          "sideOf",
+          "initialPosition",
+          "legalMoves",
+          "applyMove",
+          "isLegal",
+          "hasLost",
+          "sideOfSeat",
+          "toMap",
+          "fromMap",
+          "positionOf",
+          "initialFields",
+          "moveUpdate",
+          "verifyMove"
+        ],
+        "shapes": {
+          "shapeConstructors": 1,
+          "staticShapeAllocs": 1,
+          "fastRecordAllocs": 15,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 14
+        }
+      },
+      "lowerings": []
+    },
+    {
+      "id": "checkers-single-hop",
+      "source": "games/checkers/policies/checkers-single-hop.policy",
+      "kind": "function",
+      "irKind": "function",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 874,
+        "significant": 617,
+        "limit": 16384,
+        "rawLimit": 65536,
+        "utilizationPct": 3.77
+      },
+      "js": {
+        "output": "games/checkers/src/checkers-single-hop.generated.mjs",
+        "declarationOutput": "games/checkers/src/checkers-single-hop.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 2098,
+        "gzipBytes": 1047,
+        "exports": [
+          "checkersSingleHop"
+        ],
+        "shapes": {
+          "shapeConstructors": 1,
+          "staticShapeAllocs": 1,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "function",
+          "exportName": "checkersSingleHop",
+          "outFile": "games/checkers/checkers-policy.generated.rules",
+          "emitted": true,
+          "lowerable": true,
+          "reason": "Lowerable to Firestore 2+modules function",
+          "diagnosticCodes": [
+            "LOWERED"
+          ],
+          "cost": {
+            "sourceUnits": 129,
+            "sourceLimit": 32768,
+            "targetUnits": 129,
+            "targetLimit": 1000,
+            "withinSourceBudget": true,
+            "withinTargetBudget": true,
+            "letUnits": 66,
+            "conditionUnits": 63
+          }
+        }
+      ]
+    },
+    {
+      "id": "checkers-piece-move",
+      "source": "games/checkers/policies/checkers-piece-move.policy",
+      "kind": "function",
+      "irKind": "function",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 595,
+        "significant": 416,
+        "limit": 16384,
+        "rawLimit": 65536,
+        "utilizationPct": 2.54
+      },
+      "js": {
+        "output": "games/checkers/src/checkers-piece-move.generated.mjs",
+        "declarationOutput": "games/checkers/src/checkers-piece-move.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 1027,
+        "gzipBytes": 589,
+        "exports": [
+          "checkersPieceMove"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "function",
+          "exportName": "checkersPieceMove",
+          "outFile": "games/checkers/checkers-policy.generated.rules",
+          "emitted": true,
+          "lowerable": true,
+          "reason": "Lowerable to Firestore 2+modules function",
+          "diagnosticCodes": [
+            "LOWERED"
+          ],
+          "cost": {
+            "sourceUnits": 75,
+            "sourceLimit": 32768,
+            "targetUnits": 75,
+            "targetLimit": 1000,
+            "withinSourceBudget": true,
+            "withinTargetBudget": true,
+            "letUnits": 8,
+            "conditionUnits": 67
+          }
+        }
+      ]
+    },
+    {
+      "id": "checkers-create",
+      "source": "games/checkers/policies/checkers-create.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 1344,
+        "significant": 1029,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 3.14
+      },
+      "js": {
+        "output": "games/checkers/src/checkers-create.generated.mjs",
+        "declarationOutput": "games/checkers/src/checkers-create.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 6123,
+        "gzipBytes": 1802,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 1,
+          "staticShapeAllocs": 1,
+          "fastRecordAllocs": 1,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "policy",
+          "transitionName": "checkersCreateState",
+          "exportName": "checkersCreateState",
+          "nodeKey": null,
+          "params": [],
+          "mode": "complete",
+          "outFile": "games/checkers/checkers-policy.generated.rules",
+          "emitted": true,
+          "total": 7,
+          "lowered": 7,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 68,
+          "rows": [
+            {
+              "requirement": "allowed_keys",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 15,
+              "targetUnits": 15,
+              "withinTargetBudget": true,
+              "predicateChars": 163
+            },
+            {
+              "requirement": "initial_turn",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 43
+            },
+            {
+              "requirement": "initial_winner",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 34
+            },
+            {
+              "requirement": "initial_move_count",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 36
+            },
+            {
+              "requirement": "initial_board",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 68,
+              "withinTargetBudget": true,
+              "predicateChars": 375
+            },
+            {
+              "requirement": "initial_prev_board",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 62
+            },
+            {
+              "requirement": "initial_last_move",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 8,
+              "targetUnits": 8,
+              "withinTargetBudget": true,
+              "predicateChars": 62
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "checkers-move",
+      "source": "games/checkers/policies/checkers-move.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 1447,
+        "significant": 1158,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 3.53
+      },
+      "js": {
+        "output": "games/checkers/src/checkers-move.generated.mjs",
+        "declarationOutput": "games/checkers/src/checkers-move.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 7769,
+        "gzipBytes": 1733,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "policy",
+          "transitionName": "checkersMoveCore",
+          "exportName": "checkersMoveCore",
+          "nodeKey": null,
+          "params": [],
+          "mode": "complete",
+          "outFile": "games/checkers/checkers-policy.generated.rules",
+          "emitted": true,
+          "total": 11,
+          "lowered": 11,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 27,
+          "rows": [
+            {
+              "requirement": "auth_present",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 20
+            },
+            {
+              "requirement": "is_playing",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 33
+            },
+            {
+              "requirement": "is_my_turn",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 24,
+              "targetUnits": 24,
+              "withinTargetBudget": true,
+              "predicateChars": 160
+            },
+            {
+              "requirement": "turn_flipped",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 22,
+              "targetUnits": 22,
+              "withinTargetBudget": true,
+              "predicateChars": 170
+            },
+            {
+              "requirement": "move_incremented",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 7,
+              "targetUnits": 7,
+              "withinTargetBudget": true,
+              "predicateChars": 62
+            },
+            {
+              "requirement": "last_move_keys",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 7,
+              "targetUnits": 7,
+              "withinTargetBudget": true,
+              "predicateChars": 67
+            },
+            {
+              "requirement": "path_min_length",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 6,
+              "targetUnits": 6,
+              "withinTargetBudget": true,
+              "predicateChars": 47
+            },
+            {
+              "requirement": "captures_length_valid",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 27,
+              "targetUnits": 27,
+              "withinTargetBudget": true,
+              "predicateChars": 202
+            },
+            {
+              "requirement": "board_keys_closed",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 7,
+              "targetUnits": 7,
+              "withinTargetBudget": true,
+              "predicateChars": 70
+            },
+            {
+              "requirement": "prev_board_saved",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 54
+            },
+            {
+              "requirement": "winner_matches_status",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 13,
+              "targetUnits": 13,
+              "withinTargetBudget": true,
+              "predicateChars": 104
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

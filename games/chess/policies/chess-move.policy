@@ -1,0 +1,60 @@
+use extension methods;
+
+// Structural chess move transition invariants (non-overlapping with `chess.rules`
+// `onlyFieldsChanged` stdlib and the 3 lowered `function` helpers). Intentionally
+// does NOT check piece geometry, check, or mate claims — clients replay via `verifyMove()`.
+transition chessMoveCore {
+  require auth_present {
+    return input.auth != null;
+  }
+  require is_playing {
+    return before.status == 'playing';
+  }
+  require is_my_turn {
+    return (before.currentTurn == 'host' && input.uid == before.host)
+      || (before.currentTurn == 'guest' && input.uid == before.guest);
+  }
+  require turn_flipped {
+    return (before.currentTurn == 'host' && after.currentTurn == 'guest')
+      || (before.currentTurn == 'guest' && after.currentTurn == 'host');
+  }
+  require move_incremented {
+    return after.moveCount == before.moveCount + 1;
+  }
+  require last_move_keys {
+    return after.lastMove.keys().hasOnly(['from', 'to', 'promotion', 'extra']);
+  }
+  require move_distinct_squares {
+    return after.lastMove.from is string
+      && after.lastMove.to is string
+      && after.lastMove.from != after.lastMove.to;
+  }
+  require from_emptied {
+    return after.board.get(after.lastMove.from, '!') == '';
+  }
+  require piece_arrived {
+    let color = before.currentTurn == 'host' ? 'w' : 'b';
+    let piece = before.board.get(after.lastMove.from, '!b');
+    return after.board.get(after.lastMove.to, '!a') == (after.lastMove.promotion == '' ? piece : color + after.lastMove.promotion);
+  }
+  require board_keys_closed {
+    return after.board.keys().hasOnly(before.board.keys());
+  }
+  require board_diff_only_move_squares {
+    return after.board.diff(before.board).affectedKeys().hasOnly(
+      [after.lastMove.from, after.lastMove.to].concat(after.lastMove.extra)
+    );
+  }
+  require prev_board_preserved {
+    return after.prevBoard == before.board;
+  }
+  require prev_castling_preserved {
+    return after.prevCastling == before.castling;
+  }
+  require prev_en_passant_preserved {
+    return after.prevEnPassant == before.enPassant;
+  }
+  require winner_matches_status {
+    return after.winner == (after.status == 'won' ? before.currentTurn : '');
+  }
+}

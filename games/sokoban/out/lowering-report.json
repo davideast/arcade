@@ -1,0 +1,634 @@
+{
+  "schemaVersion": 1,
+  "game": "sokoban",
+  "sharedRuntimeImport": "@games/turn-net/policy-runtime",
+  "outputs": [
+    "games/sokoban/sokoban-policy.generated.rules",
+    "games/sokoban/sokoban-storage-policy.generated.rules",
+    "games/sokoban/src/sokoban-improve.generated.d.mts",
+    "games/sokoban/src/sokoban-improve.generated.mjs",
+    "games/sokoban/src/sokoban-score.generated.d.mts",
+    "games/sokoban/src/sokoban-score.generated.mjs",
+    "games/sokoban/src/sokoban-storage.generated.d.mts",
+    "games/sokoban/src/sokoban-storage.generated.mjs",
+    "games/sokoban/src/sokoban.generated.d.mts",
+    "games/sokoban/src/sokoban.generated.mjs"
+  ],
+  "totals": {
+    "entries": 4,
+    "boundedModules": 1,
+    "functions": 0,
+    "policies": 3,
+    "jsModules": 4,
+    "jsRawBytes": 57814,
+    "jsGzipBytes": 11845,
+    "shapeConstructors": 0,
+    "staticShapeAllocs": 0,
+    "fastRecordAllocs": 50,
+    "dynamicRecordFallbacks": 2,
+    "fallibleRecordWraps": 42,
+    "rulesOutputs": 2,
+    "rtdbOutputs": 0,
+    "requirements": {
+      "firestore": {
+        "total": 16,
+        "lowered": 16,
+        "residual": 0,
+        "incompleteDerive": 0
+      },
+      "storage": {
+        "total": 7,
+        "lowered": 7,
+        "residual": 0,
+        "incompleteDerive": 0
+      },
+      "rtdb": {
+        "total": 0,
+        "lowered": 0,
+        "residual": 0,
+        "incompleteDerive": 0
+      }
+    },
+    "functionLowerings": {
+      "firestore": {
+        "total": 0,
+        "lowered": 0,
+        "residual": 0
+      },
+      "rtdb": {
+        "total": 0,
+        "lowered": 0,
+        "residual": 0
+      }
+    },
+    "maxTargetUnits": 24
+  },
+  "entries": [
+    {
+      "id": "sokoban",
+      "source": "games/sokoban/policies/sokoban.policy",
+      "kind": "boundedModule",
+      "irKind": "module",
+      "expressionLimit": 1000000,
+      "sourceChars": {
+        "raw": 28213,
+        "significant": 24871,
+        "limit": 131072,
+        "rawLimit": 524288,
+        "utilizationPct": 18.98
+      },
+      "js": {
+        "output": "games/sokoban/src/sokoban.generated.mjs",
+        "declarationOutput": "games/sokoban/src/sokoban.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 41657,
+        "gzipBytes": 7581,
+        "exports": [
+          "collection",
+          "maxMoves",
+          "contentType",
+          "dirs",
+          "evalNode4",
+          "evalNode6",
+          "evalNode4P",
+          "evalNode6PB",
+          "evalNode6PO",
+          "parseLevel",
+          "neighbor",
+          "evalNode",
+          "step",
+          "isSolved",
+          "letter",
+          "countPushes",
+          "replayChunk",
+          "replay",
+          "scoresPath",
+          "scorePath",
+          "objectPath",
+          "buildSolveWrites",
+          "solveWrites",
+          "improves",
+          "compareRankKey",
+          "verifyReplayResult",
+          "verifyEntry"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 50,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 42
+        }
+      },
+      "lowerings": []
+    },
+    {
+      "id": "sokoban-score",
+      "source": "games/sokoban/policies/sokoban-score.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 1418,
+        "significant": 1057,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 3.23
+      },
+      "js": {
+        "output": "games/sokoban/src/sokoban-score.generated.mjs",
+        "declarationOutput": "games/sokoban/src/sokoban-score.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 7921,
+        "gzipBytes": 1751,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 2,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "policy",
+          "transitionName": "sokobanScoreCore",
+          "exportName": "sokobanScoreCore",
+          "nodeKey": null,
+          "params": [
+            "level",
+            "uid"
+          ],
+          "mode": "complete",
+          "outFile": "games/sokoban/sokoban-policy.generated.rules",
+          "emitted": true,
+          "total": 13,
+          "lowered": 13,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 20,
+          "rows": [
+            {
+              "requirement": "auth_present",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 20
+            },
+            {
+              "requirement": "owner_auth",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 6,
+              "targetUnits": 6,
+              "withinTargetBudget": true,
+              "predicateChars": 23
+            },
+            {
+              "requirement": "valid_level",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 10,
+              "targetUnits": 10,
+              "withinTargetBudget": true,
+              "predicateChars": 39
+            },
+            {
+              "requirement": "allowed_keys",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 11,
+              "targetUnits": 11,
+              "withinTargetBudget": true,
+              "predicateChars": 105
+            },
+            {
+              "requirement": "uid_matches_path",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 32
+            },
+            {
+              "requirement": "level_matches_path",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 36
+            },
+            {
+              "requirement": "moves_is_int",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 34
+            },
+            {
+              "requirement": "pushes_is_int",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 35
+            },
+            {
+              "requirement": "moves_at_least_min",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 20,
+              "targetUnits": 20,
+              "withinTargetBudget": true,
+              "predicateChars": 102
+            },
+            {
+              "requirement": "moves_within_max",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 35
+            },
+            {
+              "requirement": "pushes_at_least_min",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 20,
+              "targetUnits": 20,
+              "withinTargetBudget": true,
+              "predicateChars": 98
+            },
+            {
+              "requirement": "pushes_at_most_moves",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 59
+            },
+            {
+              "requirement": "solve_format",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 54
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sokoban-improve",
+      "source": "games/sokoban/policies/sokoban-improve.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 676,
+        "significant": 470,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 1.43
+      },
+      "js": {
+        "output": "games/sokoban/src/sokoban-improve.generated.mjs",
+        "declarationOutput": "games/sokoban/src/sokoban-improve.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 3468,
+        "gzipBytes": 1225,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "policy",
+          "transitionName": "sokobanScoreImproveCore",
+          "exportName": "sokobanScoreImproveCore",
+          "nodeKey": null,
+          "params": [],
+          "mode": "complete",
+          "outFile": "games/sokoban/sokoban-policy.generated.rules",
+          "emitted": true,
+          "total": 3,
+          "lowered": 3,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 24,
+          "rows": [
+            {
+              "requirement": "moves_not_worse",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 17,
+              "targetUnits": 17,
+              "withinTargetBudget": true,
+              "predicateChars": 124
+            },
+            {
+              "requirement": "strict_improvement",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 24,
+              "targetUnits": 24,
+              "withinTargetBudget": true,
+              "predicateChars": 180
+            },
+            {
+              "requirement": "only_score_fields_changed",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 11,
+              "targetUnits": 11,
+              "withinTargetBudget": true,
+              "predicateChars": 117
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sokoban-storage",
+      "source": "games/sokoban/policies/sokoban-storage.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 1002,
+        "significant": 541,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 1.65
+      },
+      "js": {
+        "output": "games/sokoban/src/sokoban-storage.generated.mjs",
+        "declarationOutput": "games/sokoban/src/sokoban-storage.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 4768,
+        "gzipBytes": 1288,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "storage",
+          "kind": "policy",
+          "transitionName": "sokobanStoragePolicy",
+          "exportName": "sokobanStoragePolicy",
+          "nodeKey": null,
+          "params": [
+            "uid",
+            "level"
+          ],
+          "mode": "mixed",
+          "outFile": "games/sokoban/sokoban-storage-policy.generated.rules",
+          "emitted": true,
+          "total": 7,
+          "lowered": 7,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 8,
+          "rows": [
+            {
+              "requirement": "auth_present",
+              "enforcement": "standalone and storage",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this Storage placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 20
+            },
+            {
+              "requirement": "owner_auth",
+              "enforcement": "standalone and storage",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this Storage placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 6,
+              "targetUnits": 6,
+              "withinTargetBudget": true,
+              "predicateChars": 23
+            },
+            {
+              "requirement": "content_type_plain",
+              "enforcement": "standalone and storage",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this Storage placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 44
+            },
+            {
+              "requirement": "size_within_limit",
+              "enforcement": "standalone and storage",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this Storage placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 29
+            },
+            {
+              "requirement": "metadata_keys",
+              "enforcement": "standalone and storage",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this Storage placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 8,
+              "targetUnits": 8,
+              "withinTargetBudget": true,
+              "predicateChars": 70
+            },
+            {
+              "requirement": "metadata_level",
+              "enforcement": "standalone and storage",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this Storage placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 6,
+              "targetUnits": 6,
+              "withinTargetBudget": true,
+              "predicateChars": 40
+            },
+            {
+              "requirement": "size_matches_score_moves",
+              "enforcement": "standalone and storage",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this Storage placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 6,
+              "targetUnits": 6,
+              "withinTargetBudget": true,
+              "predicateChars": 112
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

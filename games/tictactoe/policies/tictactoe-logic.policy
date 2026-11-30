@@ -1,0 +1,95 @@
+use extension bounded;
+
+// Pure Tic-Tac-Toe game logic compiled to shared-runtime ESM via `@pyric/rules`.
+
+export function cellName(index) {
+  let idx = int(math.floor(index));
+  let col = idx % 3;
+  let row = int(math.floor(float(index) / 3.0));
+  return 'c' + string(col) + 'r' + string(row);
+}
+
+export function cellNames() {
+  return bounded.map(range(9), i => cellName(i), 9);
+}
+
+export function lines() {
+  return [
+    [0, 1, 2], [3, 4, 5], [6, 7, 8],
+    [0, 3, 6], [1, 4, 7], [2, 5, 8],
+    [0, 4, 8], [2, 4, 6],
+  ];
+}
+
+export function initialBoard() {
+  return ['', '', '', '', '', '', '', '', ''];
+}
+
+export function legalMoves(board) {
+  return bounded.select(range(9), i => board[int(math.floor(i))] == '', 9);
+}
+
+export function applyMove(board, move, seat) {
+  let idx = int(math.floor(move));
+  return (idx < 0 || idx >= size(board) || board[idx] != '')
+    ? fail('Cell ' + cellName(idx) + ' is taken')
+    : replaceAt(board, idx, seat);
+}
+
+export function winner(board) {
+  return bounded.fold(
+    lines(),
+    '',
+    (acc, ln) => {
+      let m = board[int(math.floor(ln[0]))];
+      let hit = m != '' && m == board[int(math.floor(ln[1]))] && m == board[int(math.floor(ln[2]))];
+      return acc != '' ? acc : (hit ? m : '');
+    },
+    8
+  );
+}
+
+export function outcome(board) {
+  let w = winner(board);
+  let full = bounded.all(board, cell => cell != '', 9);
+  return w != ''
+    ? { 'status': 'won', 'winner': w }
+    : (full ? { 'status': 'draw' } : { 'status': 'playing' });
+}
+
+export function toFields(board, move) {
+  let boardMap = {
+    'c0r0': board[0],
+    'c1r0': board[1],
+    'c2r0': board[2],
+    'c0r1': board[3],
+    'c1r1': board[4],
+    'c2r1': board[5],
+    'c0r2': board[6],
+    'c1r2': board[7],
+    'c2r2': board[8],
+  };
+  return {
+    'board': boardMap,
+    'lastMove': move == null ? '' : cellName(move),
+  };
+}
+
+function cellOrEmpty(boardMap, key) {
+  let v = boardMap.get(key, '');
+  return v == null ? '' : v;
+}
+
+export function fromBoardMap(boardMap) {
+  return [
+    cellOrEmpty(boardMap, 'c0r0'),
+    cellOrEmpty(boardMap, 'c1r0'),
+    cellOrEmpty(boardMap, 'c2r0'),
+    cellOrEmpty(boardMap, 'c0r1'),
+    cellOrEmpty(boardMap, 'c1r1'),
+    cellOrEmpty(boardMap, 'c2r1'),
+    cellOrEmpty(boardMap, 'c0r2'),
+    cellOrEmpty(boardMap, 'c1r2'),
+    cellOrEmpty(boardMap, 'c2r2'),
+  ];
+}

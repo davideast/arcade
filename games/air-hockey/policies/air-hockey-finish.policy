@@ -1,0 +1,29 @@
+use extension methods;
+
+transition airHockeyFinishCore {
+  require auth_present {
+    return input.auth != null;
+  }
+  require match_playing {
+    return before.status == 'playing';
+  }
+  require caller_is_host {
+    return input.uid == before.host;
+  }
+  require status_won {
+    return after.status == 'won';
+  }
+  require score_keys {
+    return after.score.keys().hasOnly(['host', 'guest']);
+  }
+  require score_ints {
+    return after.score.host is int && after.score.guest is int;
+  }
+  require score_non_negative {
+    return after.score.host >= 0 && after.score.guest >= 0;
+  }
+  require winner_score_seven {
+    return (after.winner == 'host' && after.score.host == 7 && after.score.guest <= 6)
+      || (after.winner == 'guest' && after.score.guest == 7 && after.score.host <= 6);
+  }
+}

@@ -1,0 +1,9 @@
+// Verifies at least one disc flipped, board diff count equals total + 1,
+// and disc counts update by `changed` (evaluated once by caller).
+function reversiFlipsAndCounts(changed, total, afterCounts, beforeCounts, me, op) {
+  return total > 0
+    && changed == total + 1
+    && afterCounts.size() == 2
+    && afterCounts[me] == beforeCounts[me] + changed
+    && afterCounts[op] == beforeCounts[op] + 1 - changed;
+}

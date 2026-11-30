@@ -1,0 +1,11 @@
+// Direct 8-way win-line check for Tic-Tac-Toe (zero ternaries to avoid bugs/0038 under-counting).
+function ticTacToeHasLine(b, mark) {
+  return (b['c0r0'] == mark && b['c1r0'] == mark && b['c2r0'] == mark)
+    || (b['c0r1'] == mark && b['c1r1'] == mark && b['c2r1'] == mark)
+    || (b['c0r2'] == mark && b['c1r2'] == mark && b['c2r2'] == mark)
+    || (b['c0r0'] == mark && b['c0r1'] == mark && b['c0r2'] == mark)
+    || (b['c1r0'] == mark && b['c1r1'] == mark && b['c1r2'] == mark)
+    || (b['c2r0'] == mark && b['c2r1'] == mark && b['c2r2'] == mark)
+    || (b['c0r0'] == mark && b['c1r1'] == mark && b['c2r2'] == mark)
+    || (b['c2r0'] == mark && b['c1r1'] == mark && b['c0r2'] == mark);
+}

@@ -1,0 +1,260 @@
+use extension bounded;
+
+function stepDt() {
+  return 1.0 / 60.0;
+}
+
+export function otherSide(side) {
+  return side == "host" ? "guest" : "host";
+}
+
+export function malletBox(side) {
+  return side == "host"
+    ? { minX: 4.5, maxX: 91.5, minY: 68.5, maxY: 123.5 }
+    : { minX: 4.5, maxX: 91.5, minY: 4.5, maxY: 59.5 };
+}
+
+export function clamp(v, lo, hi) {
+  return v < lo ? lo : (v > hi ? hi : v);
+}
+
+export function clampMallet(side, p) {
+  let b = malletBox(side);
+  return { x: clamp(p.x, b.minX, b.maxX), y: clamp(p.y, b.minY, b.maxY) };
+}
+
+export function malletHome(side) {
+  return { x: 48, y: side == "host" ? 112 : 16 };
+}
+
+export function servedPuck(side) {
+  return { x: 48, y: side == "host" ? 96 : 32, vx: 0, vy: 0 };
+}
+
+export function initialWorld() {
+  return {
+    puck: { x: 48, y: 64, vx: 0, vy: 0 },
+    host: malletHome("host"),
+    guest: malletHome("guest"),
+    score: { host: 0, guest: 0 },
+    tick: 0
+  };
+}
+
+function inMouth(x) {
+  let fx = float(x);
+  return fx - 3.5 >= 32.0 && fx + 3.5 <= 64.0;
+}
+
+export function moveMallet(side, from, target, dt) {
+  let goal = clampMallet(side, target);
+  let fx = float(from.x);
+  let fy = float(from.y);
+  let dx = float(goal.x) - fx;
+  let dy = float(goal.y) - fy;
+  let dist = math.sqrt(dx * dx + dy * dy);
+  let reach = 240.0 * float(dt);
+  return dist <= reach
+    ? goal
+    : clampMallet(side, { x: fx + (dx / dist) * reach, y: fy + (dy / dist) * reach });
+}
+
+function capSpeed(p) {
+  let vx = float(p.vx);
+  let vy = float(p.vy);
+  let speed = math.sqrt(vx * vx + vy * vy);
+  return speed <= 180.0
+    ? p
+    : { x: p.x, y: p.y, vx: (vx / speed) * 180.0, vy: (vy / speed) * 180.0 };
+}
+
+function collideHit(puck, mallet, mvx, mvy, dx, dy, dist, reach) {
+  let mx = float(mallet.x);
+  let my = float(mallet.y);
+  let nx = dist == 0.0 ? 0.0 : dx / dist;
+  let ny = dist == 0.0 ? (my > 64.0 ? -1.0 : 1.0) : dy / dist;
+  let vx0 = float(puck.vx);
+  let vy0 = float(puck.vy);
+  let rvx = vx0 - float(mvx);
+  let rvy = vy0 - float(mvy);
+  let vn = rvx * nx + rvy * ny;
+  let k = (1.0 + 0.9) * vn;
+  let vx = vn < 0.0 ? vx0 - k * nx : vx0;
+  let vy = vn < 0.0 ? vy0 - k * ny : vy0;
+  return capSpeed({ x: mx + nx * reach, y: my + ny * reach, vx: vx, vy: vy });
+}
+
+export function collide(puck, mallet, mvx, mvy) {
+  let dx = float(puck.x) - float(mallet.x);
+  let dy = float(puck.y) - float(mallet.y);
+  let dist = math.sqrt(dx * dx + dy * dy);
+  let reach = 3.5 + 4.5;
+  return dist >= reach
+    ? puck
+    : collideHit(puck, mallet, mvx, mvy, dx, dy, dist, reach);
+}
+
+function walls(p) {
+  let px = float(p.x);
+  let py = float(p.y);
+  let pvx = float(p.vx);
+  let pvy = float(p.vy);
+  let x = px < 3.5 ? 3.5 : (px > 92.5 ? 92.5 : px);
+  let vx = px < 3.5
+    ? math.abs(pvx) * 0.9
+    : (px > 92.5 ? -math.abs(pvx) * 0.9 : pvx);
+  let mouth = inMouth(x);
+  let y = (!mouth && py < 3.5)
+    ? 3.5
+    : ((!mouth && py > 124.5) ? 124.5 : py);
+  let vy = (!mouth && py < 3.5)
+    ? math.abs(pvy) * 0.9
+    : ((!mouth && py > 124.5) ? -math.abs(pvy) * 0.9 : pvy);
+  return { x: x, y: y, vx: vx, vy: vy };
+}
+
+export function goalAt(p) {
+  let py = float(p.y);
+  return py < 0.0 ? "host" : (py > 128.0 ? "guest" : null);
+}
+
+export function winner(score) {
+  return score.host >= 7 ? "host" : (score.guest >= 7 ? "guest" : null);
+}
+
+function stepActive(world, hostTarget, guestTarget) {
+  let dt = stepDt();
+  let host = moveMallet("host", world.host, hostTarget, dt);
+  let guest = moveMallet("guest", world.guest, guestTarget, dt);
+  let pvx = float(world.puck.vx);
+  let pvy = float(world.puck.vy);
+  let moved = {
+    x: float(world.puck.x) + pvx * dt,
+    y: float(world.puck.y) + pvy * dt,
+    vx: pvx * 0.996,
+    vy: pvy * 0.996
+  };
+  let p1 = walls(moved);
+  let p2 = collide(
+    p1,
+    host,
+    (float(host.x) - float(world.host.x)) / dt,
+    (float(host.y) - float(world.host.y)) / dt
+  );
+  let p3 = collide(
+    p2,
+    guest,
+    (float(guest.x) - float(world.guest.x)) / dt,
+    (float(guest.y) - float(world.guest.y)) / dt
+  );
+  let puck = walls(p3);
+  let tick = world.tick + 1;
+  let goal = goalAt(puck);
+  let nextScore = goal == "host"
+    ? { host: world.score.host + 1, guest: world.score.guest }
+    : (goal == "guest" ? { host: world.score.host, guest: world.score.guest + 1 } : world.score);
+  let nextPuck = goal != null ? servedPuck(otherSide(goal)) : puck;
+  return {
+    world: {
+      puck: nextPuck,
+      host: host,
+      guest: guest,
+      score: nextScore,
+      tick: tick
+    },
+    goal: goal
+  };
+}
+
+export function step(world, hostTarget, guestTarget) {
+  return winner(world.score) != null
+    ? { world: world, goal: null }
+    : stepActive(world, hostTarget, guestTarget);
+}
+
+function round2Finite(s) {
+  let r = math.round(s);
+  return r == 0 ? (s < 0.0 ? -0.0 : (s == 0.0 ? s : 0.0)) : float(r) / 100.0;
+}
+
+export function round2(v) {
+  let s = float(v) * 100.0;
+  return (math.isNaN(s) || s >= 4503599627370496.0 || s <= -4503599627370496.0)
+    ? s / 100.0
+    : round2Finite(s);
+}
+
+export function plausibleMove(from, to, ticks) {
+  let ft = float(ticks);
+  let fx = float(from.x);
+  let fy = float(from.y);
+  let tx = float(to.x);
+  let ty = float(to.y);
+  let reach = (180.0 + 240.0) * stepDt() * ft + 1.0;
+  let dx = tx - fx;
+  let dy = ty - fy;
+  return ft <= 0.0
+    ? (fx == tx && fy == ty)
+    : (dx * dx + dy * dy <= reach * reach);
+}
+
+export function plausibleGoal(last, scorer, served, ticks) {
+  let ft = float(ticks);
+  let t = math.isNaN(ft) ? ft : (ft >= 1.0 ? ft : 1.0);
+  let reach = (180.0 + 240.0) * stepDt() * t + 1.0;
+  let lx = float(last.x);
+  let ly = float(last.y);
+  let toLine = scorer == "host" ? ly : 128.0 - ly;
+  let expected = servedPuck(otherSide(scorer));
+  let mouthX = clamp(lx, 32.0, 64.0);
+  let dx = lx - mouthX;
+  return toLine <= reach
+    && math.sqrt(dx * dx + toLine * toLine) <= reach + 3.5
+    && float(served.x) == float(expected.x)
+    && float(served.y) == float(expected.y)
+    && float(served.vx) == 0.0
+    && float(served.vy) == 0.0;
+}
+
+function autopilotDelta(side, puck, aim) {
+  let goalX = 48.0 + (float(aim) * 32.0) / 3.0;
+  let goalY = side == "host" ? 0.0 : 128.0;
+  return {
+    mine: true,
+    target: null,
+    dx: float(puck.x) - goalX,
+    dy: float(puck.y) - goalY
+  };
+}
+
+export function autopilotPrep(side, world, plan) {
+  let puck = world.puck;
+  let py = float(puck.y);
+  let mine = side == "host" ? py >= 64.0 : py < 64.0;
+  return !mine
+    ? {
+        mine: false,
+        target: clampMallet(side, { x: plan.guard, y: malletHome(side).y }),
+        dx: 0.0,
+        dy: 0.0
+      }
+    : autopilotDelta(side, puck, plan.aim);
+}
+
+export function autopilotAim(side, puck, mallet, dx, dy, goalDist, puckSpeed) {
+  let rawD = float(goalDist);
+  let d = (rawD == 0.0 || math.isNaN(rawD)) ? 1.0 : rawD;
+  let ux = float(dx) / d;
+  let uy = float(dy) / d;
+  let px = float(puck.x);
+  let py = float(puck.y);
+  let mx = float(mallet.x);
+  let my = float(mallet.y);
+  let along = (mx - px) * ux + (my - py) * uy;
+  let across = (mx - px) * (-uy) + (my - py) * ux;
+  return float(puckSpeed) > 60.0
+    ? clampMallet(side, { x: px + ux * 4.0, y: py + uy * 4.0 })
+    : ((along > 6.0 && math.abs(across) < 0.75)
+        ? clampMallet(side, { x: px - ux * 10.0, y: py - uy * 10.0 })
+        : clampMallet(side, { x: px + ux * 12.0, y: py + uy * 12.0 }));
+}

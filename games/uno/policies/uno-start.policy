@@ -1,0 +1,20 @@
+use extension methods;
+
+// Host transitioning a waiting Uno table into `dealing` (`status_waiting` first for factsOf).
+transition unoStartCore {
+  require status_waiting {
+    return before.status == 'waiting';
+  }
+  require caller_is_host {
+    return input.uid == before.host;
+  }
+  require enough_players {
+    return before.players.size() >= 2;
+  }
+  require status_dealing {
+    return after.status == 'dealing';
+  }
+  require start_fields_only {
+    return after.diff(before).affectedKeys().hasOnly(['status', 'lastAction']);
+  }
+}

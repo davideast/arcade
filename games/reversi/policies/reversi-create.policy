@@ -1,0 +1,63 @@
+use extension methods;
+
+// Initial match document invariants on create. `validCreate()` (lobby stdlib) and
+// `createdAt == request.time` stay in thin `reversi.rules`; `rematchOf` is optional via `hasOnly`.
+transition reversiCreateState {
+  require allowed_keys {
+    return after.keys().hasOnly([
+      'host', 'guest', 'currentTurn', 'status', 'winner', 'moveCount',
+      'board', 'prevBoard', 'lastMove', 'counts', 'full', 'createdAt', 'rematchOf'
+    ]);
+  }
+  require initial_turn {
+    return after.currentTurn == 'host';
+  }
+  require initial_winner {
+    return after.winner == '';
+  }
+  require initial_move_count {
+    return after.moveCount == 0;
+  }
+  require initial_board {
+    return after.board == {
+      '81': '', '82': '', '83': '', '84': '', '85': '', '86': '', '87': '', '88': '',
+      '71': '', '72': '', '73': '', '74': '', '75': '', '76': '', '77': '', '78': '',
+      '61': '', '62': '', '63': '', '64': '', '65': '', '66': '', '67': '', '68': '',
+      '51': '', '52': '', '53': '', '54': 'd', '55': 'l', '56': '', '57': '', '58': '',
+      '41': '', '42': '', '43': '', '44': 'l', '45': 'd', '46': '', '47': '', '48': '',
+      '31': '', '32': '', '33': '', '34': '', '35': '', '36': '', '37': '', '38': '',
+      '21': '', '22': '', '23': '', '24': '', '25': '', '26': '', '27': '', '28': '',
+      '11': '', '12': '', '13': '', '14': '', '15': '', '16': '', '17': '', '18': ''
+    };
+  }
+  require initial_prev_board {
+    return after.prevBoard == after.board;
+  }
+  require initial_last_move {
+    return after.lastMove == {'at': '', 'runs': []};
+  }
+  require initial_counts {
+    return after.counts == {'d': 2, 'l': 2};
+  }
+  require full_size {
+    return after.full.size() == 2;
+  }
+  require full_d_size {
+    return after.full.d.size() == 64;
+  }
+  require full_d_keys {
+    return after.full.d.keys().hasOnly(after.board.keys());
+  }
+  require full_d_values {
+    return after.full.d.values().hasOnly(['d']);
+  }
+  require full_l_size {
+    return after.full.l.size() == 64;
+  }
+  require full_l_keys {
+    return after.full.l.keys().hasOnly(after.board.keys());
+  }
+  require full_l_values {
+    return after.full.l.values().hasOnly(['l']);
+  }
+}

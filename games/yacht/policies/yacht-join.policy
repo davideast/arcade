@@ -1,0 +1,22 @@
+use extension methods;
+
+transition yachtJoinCore {
+  require auth_present {
+    return input.auth != null;
+  }
+  require is_waiting {
+    return before.status == 'waiting';
+  }
+  require not_already_seated {
+    return !(input.uid in before.players);
+  }
+  require table_has_room {
+    return before.players.size() < 4;
+  }
+  require appended_caller {
+    return after.players == before.players.concat([input.uid]);
+  }
+  require only_join_fields_changed {
+    return after.diff(before).affectedKeys().hasOnly(['players', 'lastAction']);
+  }
+}

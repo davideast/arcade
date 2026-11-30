@@ -2,9 +2,15 @@ rules_version = '2+modules';
 
 import { validCreate, validJoin, canCancel } from 'lobby';
 import { onlyFieldsChanged } from 'lifecycle';
-import { isMyTurn, turnFlipped } from 'turns';
-import { isPlaying, moveIncremented } from 'state';
 import { resignedBy } from 'results';
+import {
+  reversiCreateState,
+  reversiMoveCore,
+  reversiPassCore,
+  reversiPlacementCheck,
+  reversiFlipsAndCounts,
+  reversiResult,
+} from './reversi-policy.generated';
 
 // Reversi match rules. The host plays dark ('d') and moves first; the guest
 // plays light ('l'). The match document follows the stdlib convention (host,
@@ -31,19 +37,6 @@ import { resignedBy } from 'results';
 // game, which need a search; the clients replay each write from prevBoard and
 // flag a pass by a player who had a move, or a game ended with moves left.
 
-function reversiStartBoard() {
-  return {
-    '81': '', '82': '', '83': '', '84': '', '85': '', '86': '', '87': '', '88': '',
-    '71': '', '72': '', '73': '', '74': '', '75': '', '76': '', '77': '', '78': '',
-    '61': '', '62': '', '63': '', '64': '', '65': '', '66': '', '67': '', '68': '',
-    '51': '', '52': '', '53': '', '54': 'd', '55': 'l', '56': '', '57': '', '58': '',
-    '41': '', '42': '', '43': '', '44': 'l', '45': 'd', '46': '', '47': '', '48': '',
-    '31': '', '32': '', '33': '', '34': '', '35': '', '36': '', '37': '', '38': '',
-    '21': '', '22': '', '23': '', '24': '', '25': '', '26': '', '27': '', '28': '',
-    '11': '', '12': '', '13': '', '14': '', '15': '', '16': '', '17': '', '18': ''
-  };
-}
-
 // The squares from each square to the edge of the board in each of the
 // eight directions, in the order of runs[]: entry 8 * (key - 11) + d lists
 // them for direction d, each followed by '_', and ends with 'x', which is not
@@ -68,43 +61,10 @@ function reversiRun(b, theirs, flipped, line, n, me) {
     : -100;
 }
 
-// A move's directions flip `total` discs, at least one, and the board changes
-// on exactly the placed square and those discs.
-function reversiFlips(a, b, total) {
-  return total > 0 && a.diff(b).affectedKeys().size() == total + 1;
-}
-
-// `m` maps every square of `board` to `v`.
-function reversiFull(m, v, board) {
-  return m.size() == 64 && m.keys().hasOnly(board.keys()) && m.values().hasOnly([v]);
-}
-
-// The result a document claims agrees with its disc counts: play goes on
-// with no winner and a square left, a draw has equal counts, and a win goes
-// to the side with more discs.
-function reversiResult(d) {
-  return d.status == 'playing'
-    ? d.winner == '' && d.counts.d + d.counts.l < 64
-    : (d.status == 'draw'
-      ? d.winner == '' && d.counts.d == d.counts.l
-      : d.counts.d != d.counts.l && d.winner == (d.counts.d > d.counts.l ? 'host' : 'guest'));
-}
-
 export function reversiCreate() {
   return validCreate()
-    && request.resource.data.keys().hasOnly(['host', 'guest', 'currentTurn', 'status', 'winner', 'moveCount',
-         'board', 'prevBoard', 'lastMove', 'counts', 'full', 'createdAt', 'rematchOf'])
-    && request.resource.data.currentTurn == 'host'
-    && request.resource.data.winner == ''
-    && request.resource.data.moveCount == 0
-    && request.resource.data.createdAt == request.time
-    && request.resource.data.board == reversiStartBoard()
-    && request.resource.data.prevBoard == reversiStartBoard()
-    && request.resource.data.lastMove == {'at': '', 'runs': []}
-    && request.resource.data.counts == {'d': 2, 'l': 2}
-    && request.resource.data.full.size() == 2
-    && reversiFull(request.resource.data.full.d, 'd', request.resource.data.board)
-    && reversiFull(request.resource.data.full.l, 'l', request.resource.data.board);
+    && reversiCreateState()
+    && request.resource.data.createdAt == request.time;
 }
 
 export function reversiJoin() {
@@ -115,12 +75,11 @@ export function reversiCancel() {
   return canCancel();
 }
 
-// One disc placed by the player on turn. Each direction's reach is checked
-// against the board, the runs it brackets flip, and the board changes on
-// exactly the placed square and those runs: every flipped square held the
-// opponent's disc and holds the mover's. Since the changed squares are the
-// placed square and the flips, the counts change by the number of changed
-// squares. `status` and `winner` follow the claim, checked against the counts.
+// One disc placed by the player on turn. Ray checking (`reversiRays`,
+// `reversiRun`, `int(at)`, `diff/unchangedKeys/intersection`) stays here as
+// a thin residual; non-ray invariants delegate to `./reversi-policy.generated`
+// while keeping `reversiMove` at 10 `let` bindings and evaluating
+// `a.diff(b).affectedKeys().size()` once.
 export function reversiMove() {
   let b = resource.data.board;
   let a = request.resource.data.board;
@@ -132,36 +91,29 @@ export function reversiMove() {
   let i = 8 * (int(at) - 11);
   let theirs = b.diff(resource.data.full[op]).unchangedKeys();
   let flipped = theirs.intersection(a.diff(resource.data.full[me]).unchangedKeys());
-  return request.auth != null && isPlaying() && isMyTurn() && turnFlipped() && moveIncremented()
-    && request.resource.data.lastMove.keys().hasOnly(['at', 'runs'])
-    && r.size() == 8
-    && r.hasOnly([0, 1, 2, 3, 4, 5, 6, 7])
-    && b[at] == ''
-    && a[at] == me
-    && reversiFlips(a, b,
+  return reversiMoveCore()
+    && reversiPlacementCheck(b, a, at, me, r, request.resource.data.prevBoard)
+    && reversiFlipsAndCounts(
+      a.diff(b).affectedKeys().size(),
       reversiRun(b, theirs, flipped, rays[i].split('_'), r[0], me)
-      + reversiRun(b, theirs, flipped, rays[i + 1].split('_'), r[1], me)
-      + reversiRun(b, theirs, flipped, rays[i + 2].split('_'), r[2], me)
-      + reversiRun(b, theirs, flipped, rays[i + 3].split('_'), r[3], me)
-      + reversiRun(b, theirs, flipped, rays[i + 4].split('_'), r[4], me)
-      + reversiRun(b, theirs, flipped, rays[i + 5].split('_'), r[5], me)
-      + reversiRun(b, theirs, flipped, rays[i + 6].split('_'), r[6], me)
-      + reversiRun(b, theirs, flipped, rays[i + 7].split('_'), r[7], me))
-    && request.resource.data.prevBoard == b
-    && request.resource.data.counts.size() == 2
-    && request.resource.data.counts[me] == resource.data.counts[me] + a.diff(b).affectedKeys().size()
-    && request.resource.data.counts[op] == resource.data.counts[op] + 1 - a.diff(b).affectedKeys().size()
-    && reversiResult(request.resource.data)
-    && onlyFieldsChanged(['board', 'prevBoard', 'lastMove', 'counts', 'currentTurn', 'moveCount', 'status', 'winner']);
+        + reversiRun(b, theirs, flipped, rays[i + 1].split('_'), r[1], me)
+        + reversiRun(b, theirs, flipped, rays[i + 2].split('_'), r[2], me)
+        + reversiRun(b, theirs, flipped, rays[i + 3].split('_'), r[3], me)
+        + reversiRun(b, theirs, flipped, rays[i + 4].split('_'), r[4], me)
+        + reversiRun(b, theirs, flipped, rays[i + 5].split('_'), r[5], me)
+        + reversiRun(b, theirs, flipped, rays[i + 6].split('_'), r[6], me)
+        + reversiRun(b, theirs, flipped, rays[i + 7].split('_'), r[7], me),
+      request.resource.data.counts,
+      resource.data.counts,
+      me,
+      op)
+    && reversiResult(request.resource.data);
 }
 
 // A pass by the player on turn: the board stays, the turn goes over. Whether
 // the player had a move is for the replay.
 export function reversiPass() {
-  return request.auth != null && isPlaying() && isMyTurn() && turnFlipped() && moveIncremented()
-    && request.resource.data.lastMove == {'at': '', 'runs': []}
-    && request.resource.data.prevBoard == resource.data.board
-    && onlyFieldsChanged(['prevBoard', 'lastMove', 'currentTurn', 'moveCount']);
+  return reversiPassCore();
 }
 
 // The caller resigns their own seat; the other seat wins.

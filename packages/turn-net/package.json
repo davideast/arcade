@@ -5,7 +5,11 @@
   "exports": {
     ".": "./src/index.ts",
     "./types": "./src/types.ts",
-    "./transitions": "./src/transitions.ts"
+    "./transitions": "./src/transitions.ts",
+    "./policy-runtime": {
+      "types": "./src/arcade-shared-runtime.generated.d.mts",
+      "default": "./src/arcade-shared-runtime.generated.mjs"
+    }
   },
   "peerDependencies": { "firebase": "^12.12.0" }
 }

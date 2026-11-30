@@ -1,0 +1,13 @@
+// Mover owns the piece at `from`, lands on empty `to`, vacates `from`,
+// and either preserves the piece or crowns a man on the far row.
+function checkersPieceMove(beforeBoard, afterBoard, from, to, currentTurn) {
+  let dark = currentTurn == 'host';
+  let piece = beforeBoard[from];
+  return piece in (dark ? ['d', 'D'] : ['l', 'L'])
+    && beforeBoard[to] == ''
+    && afterBoard[from] == ''
+    && (afterBoard[to] == piece
+      || (piece == (dark ? 'd' : 'l')
+        && afterBoard[to] == (dark ? 'D' : 'L')
+        && to in (dark ? ['b8', 'd8', 'f8', 'h8'] : ['a1', 'c1', 'e1', 'g1'])));
+}

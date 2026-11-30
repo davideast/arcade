@@ -1,0 +1,7 @@
+// Direct cross-doc ownership check shared by `unoPlay` and `unoDeckRead`:
+// caller must be the player recorded in `uno/{id}/draws/{i}`.
+transition unoDrawerOwns {
+  require caller_drew_card {
+    return before.drawerUid == input.uid;
+  }
+}

@@ -1,0 +1,318 @@
+use extension bounded;
+
+// Pure American checkers engine and Firestore document adapter compiled to
+// shared-runtime ESM via `@pyric/rules`.
+
+function files() {
+  return ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
+}
+
+function rowOf(sq) {
+  return int(math.floor(float(sq) / 8.0));
+}
+
+function colOf(sq) {
+  return int(math.floor(sq)) % 8;
+}
+
+export function squareName(sq) {
+  return files()[colOf(sq)] + string(8 - rowOf(sq));
+}
+
+function squareOfSafe(name) {
+  let ok = name is string && size(name) >= 2;
+  let rankDigit = ok ? locate('0123456789', name[1]) : -1;
+  let fileIdx = ok ? locate('abcdefgh', name[0]) : -1;
+  return rankDigit >= 0 ? (8 - rankDigit) * 8 + fileIdx : -999;
+}
+
+export function squareOf(name) {
+  return squareOfSafe(name);
+}
+
+export function isPlayable(sq) {
+  return (rowOf(sq) + colOf(sq)) % 2 == 1;
+}
+
+export function sideOf(p) {
+  return p == '' ? '' : p.lower();
+}
+
+function isKing(p) {
+  return p == 'D' || p == 'L';
+}
+
+function other(s) {
+  return s == 'd' ? 'l' : 'd';
+}
+
+function lastRow(side) {
+  return side == 'd' ? 0 : 7;
+}
+
+function directions(piece) {
+  return isKing(piece)
+    ? [[-1, -1], [-1, 1], [1, -1], [1, 1]]
+    : (piece == 'd' ? [[-1, -1], [-1, 1]] : [[1, -1], [1, 1]]);
+}
+
+function initialCell(sq) {
+  let r = rowOf(sq);
+  return !isPlayable(sq) ? '' : (r < 3 ? 'l' : (r > 4 ? 'd' : ''));
+}
+
+export function initialPosition() {
+  return {
+    'board': bounded.map(range(64), sq => initialCell(sq), 64),
+    'turn': 'd',
+  };
+}
+
+// Zero-board-copy jump expansion: mid squares stay occupied throughout a turn
+// (guarded by `!(mid in captures)`), while `startSq` is vacated after the first
+// hop so a king can return to `startSq` in a 4-jump diamond loop.
+function tryJumpDir(board, startSq, from, piece, opp, path, captures, d) {
+  let r = rowOf(from);
+  let c = colOf(from);
+  let lr = r + 2 * d[0];
+  let lc = c + 2 * d[1];
+  let inBounds = lr >= 0 && lr <= 7 && lc >= 0 && lc <= 7;
+  let mid = (r + d[0]) * 8 + (c + d[1]);
+  let land = lr * 8 + lc;
+  let canJump = inBounds
+    && sideOf(board[mid]) == opp
+    && !(mid in captures)
+    && (board[land] == '' || land == startSq);
+  return canJump
+    ? [{
+        'done': false,
+        'from': land,
+        'path': bounded.append(path, [land], 10),
+        'captures': bounded.append(captures, [mid], 9),
+      }]
+    : [];
+}
+
+function expandDirJumps(board, startSq, from, piece, opp, path, captures) {
+  return bounded.flatMap(
+    directions(piece),
+    d => tryJumpDir(board, startSq, from, piece, opp, path, captures, d),
+    4
+  );
+}
+
+// A man reaching the far row via a jump is crowned and stops immediately.
+function expandJumpNode(board, startSq, piece, opp, side, node) {
+  let crowned = !isKing(piece) && rowOf(node.from) == lastRow(side);
+  let kids = (node.done || crowned)
+    ? []
+    : expandDirJumps(board, startSq, node.from, piece, opp, node.path, node.captures);
+  return node.done
+    ? [node]
+    : (size(kids) == 0
+      ? [{ 'done': true, 'from': node.from, 'path': node.path, 'captures': node.captures }]
+      : kids);
+}
+
+function toMove(nd) {
+  return { 'path': nd.path, 'captures': nd.captures };
+}
+
+// In-place frontier replacement preserves exact left-to-right pre-order DFS
+// leaf order. On any 8x8 board, max captures per move is 9 (3x3 same-parity
+// interior midpoints) and max maximal trails from a single piece is 16.
+function finishJumps(board, startSq, piece, opp, side, first) {
+  let initState = { 'active': true, 'items': first };
+  let doneState = bounded.fold(
+    range(9),
+    initState,
+    (acc, iter) => {
+      let nextItems = acc.active
+        ? bounded.flatMap(acc.items, nd1 => expandJumpNode(board, startSq, piece, opp, side, nd1), 32)
+        : acc.items;
+      let stillActive = acc.active && bounded.any(nextItems, nd2 => !nd2.done, 32);
+      return acc.active ? { 'active': stillActive, 'items': nextItems } : acc;
+    },
+    9
+  );
+  return bounded.map(doneState.items, nd3 => toMove(nd3), 32);
+}
+
+function jumpsFromSquare(board, sq, piece) {
+  let side = sideOf(piece);
+  let opp = other(side);
+  let first = expandDirJumps(board, sq, sq, piece, opp, [sq], []);
+  return size(first) == 0 ? [] : finishJumps(board, sq, piece, opp, side, first);
+}
+
+function tryStepDir(board, sq, d) {
+  let nr = rowOf(sq) + d[0];
+  let nc = colOf(sq) + d[1];
+  let inBounds = nr >= 0 && nr <= 7 && nc >= 0 && nc <= 7;
+  let dest = nr * 8 + nc;
+  return (inBounds && board[dest] == '')
+    ? [{ 'path': [sq, dest], 'captures': [] }]
+    : [];
+}
+
+function stepsFromSquare(board, sq, piece) {
+  return bounded.flatMap(
+    directions(piece),
+    d => tryStepDir(board, sq, d),
+    4
+  );
+}
+
+export function legalMoves(pos) {
+  let jumps = bounded.flatMap(
+    range(64),
+    sq => (pos.board[sq] != '' && sideOf(pos.board[sq]) == pos.turn)
+      ? jumpsFromSquare(pos.board, sq, pos.board[sq])
+      : [],
+    64
+  );
+  return size(jumps) > 0
+    ? jumps
+    : bounded.flatMap(
+        range(64),
+        sq2 => (pos.board[sq2] != '' && sideOf(pos.board[sq2]) == pos.turn)
+          ? stepsFromSquare(pos.board, sq2, pos.board[sq2])
+          : [],
+        64
+      );
+}
+
+export function applyMove(pos, move) {
+  let pathLen = size(move.path);
+  let from = int(math.floor(move.path[0]));
+  let to = int(math.floor(move.path[pathLen - 1]));
+  let rawPiece = pos.board[from];
+  let clearedFrom = replaceAt(pos.board, from, '');
+  let clearedCaps = bounded.fold(
+    move.captures,
+    clearedFrom,
+    (bAcc, csq) => replaceAt(bAcc, int(math.floor(csq)), ''),
+    64
+  );
+  let crowned = !isKing(rawPiece) && rowOf(to) == lastRow(pos.turn);
+  let finalPiece = crowned ? rawPiece.upper() : rawPiece;
+  // Write `to` last so a king looping back onto `from == to` remains placed.
+  let nextBoard = replaceAt(clearedCaps, to, finalPiece);
+  return { 'board': nextBoard, 'turn': other(pos.turn) };
+}
+
+function samePath(a, b) {
+  return size(a) == size(b)
+    && bounded.all(range(size(a)), i => a[i] == b[i], 10);
+}
+
+function sameCaptures(a, b) {
+  return size(a) == size(b)
+    && bounded.all(range(size(a)), j => a[j] == b[j], 9);
+}
+
+function sameMove(a, b) {
+  return samePath(a.path, b.path) && sameCaptures(a.captures, b.captures);
+}
+
+export function isLegal(pos, move) {
+  return bounded.any(legalMoves(pos), lm => sameMove(lm, move), 1024);
+}
+
+export function hasLost(pos) {
+  return size(legalMoves(pos)) == 0;
+}
+
+export function sideOfSeat(seat) {
+  return seat == 'host' ? 'd' : 'l';
+}
+
+// Canonical 32-key dark-square map (ascending sq order b8..g1); registers
+// static record shape `_S0(32)` shared across serialization and replay.
+export function toMap(board) {
+  return {
+    'b8': board[1], 'd8': board[3], 'f8': board[5], 'h8': board[7],
+    'a7': board[8], 'c7': board[10], 'e7': board[12], 'g7': board[14],
+    'b6': board[17], 'd6': board[19], 'f6': board[21], 'h6': board[23],
+    'a5': board[24], 'c5': board[26], 'e5': board[28], 'g5': board[30],
+    'b4': board[33], 'd4': board[35], 'f4': board[37], 'h4': board[39],
+    'a3': board[40], 'c3': board[42], 'e3': board[44], 'g3': board[46],
+    'b2': board[49], 'd2': board[51], 'f2': board[53], 'h2': board[55],
+    'a1': board[56], 'c1': board[58], 'e1': board[60], 'g1': board[62],
+  };
+}
+
+function cellOrEmpty(boardMap, key) {
+  let v = boardMap.get(key, '');
+  return v == null ? '' : v;
+}
+
+export function fromMap(boardMap) {
+  return [
+    '', cellOrEmpty(boardMap, 'b8'), '', cellOrEmpty(boardMap, 'd8'), '', cellOrEmpty(boardMap, 'f8'), '', cellOrEmpty(boardMap, 'h8'),
+    cellOrEmpty(boardMap, 'a7'), '', cellOrEmpty(boardMap, 'c7'), '', cellOrEmpty(boardMap, 'e7'), '', cellOrEmpty(boardMap, 'g7'), '',
+    '', cellOrEmpty(boardMap, 'b6'), '', cellOrEmpty(boardMap, 'd6'), '', cellOrEmpty(boardMap, 'f6'), '', cellOrEmpty(boardMap, 'h6'),
+    cellOrEmpty(boardMap, 'a5'), '', cellOrEmpty(boardMap, 'c5'), '', cellOrEmpty(boardMap, 'e5'), '', cellOrEmpty(boardMap, 'g5'), '',
+    '', cellOrEmpty(boardMap, 'b4'), '', cellOrEmpty(boardMap, 'd4'), '', cellOrEmpty(boardMap, 'f4'), '', cellOrEmpty(boardMap, 'h4'),
+    cellOrEmpty(boardMap, 'a3'), '', cellOrEmpty(boardMap, 'c3'), '', cellOrEmpty(boardMap, 'e3'), '', cellOrEmpty(boardMap, 'g3'), '',
+    '', cellOrEmpty(boardMap, 'b2'), '', cellOrEmpty(boardMap, 'd2'), '', cellOrEmpty(boardMap, 'f2'), '', cellOrEmpty(boardMap, 'h2'),
+    cellOrEmpty(boardMap, 'a1'), '', cellOrEmpty(boardMap, 'c1'), '', cellOrEmpty(boardMap, 'e1'), '', cellOrEmpty(boardMap, 'g1'), '',
+  ];
+}
+
+export function positionOf(boardMap, seat) {
+  return {
+    'board': fromMap(boardMap),
+    'turn': sideOfSeat(seat),
+  };
+}
+
+export function initialFields() {
+  let b = toMap(initialPosition().board);
+  return {
+    'board': b,
+    'prevBoard': b,
+    'lastMove': { 'path': [], 'captures': [] },
+  };
+}
+
+export function moveUpdate(board, currentTurn, moveCount, move) {
+  let next = currentTurn == 'host' ? 'guest' : 'host';
+  let after = applyMove(positionOf(board, currentTurn), move);
+  let lost = hasLost(after);
+  return {
+    'board': toMap(after.board),
+    'prevBoard': board,
+    'lastMove': {
+      'path': bounded.map(move.path, psq => squareName(psq), 64),
+      'captures': bounded.map(move.captures, csq => squareName(csq), 64),
+    },
+    'currentTurn': next,
+    'moveCount': moveCount + 1,
+    'status': lost ? 'won' : 'playing',
+    'winner': lost ? currentTurn : '',
+  };
+}
+
+function verifyNonZero(moveCount, currentTurn, lastMove, prevBoard, board, status, winner) {
+  let mover = currentTurn == 'host' ? 'guest' : 'host';
+  let shapeOk = size(lastMove.path) >= 2
+    && size(lastMove.path) <= 10
+    && size(lastMove.captures) <= 9;
+  let move = shapeOk
+    ? {
+        'path': bounded.map(lastMove.path, pn => squareOfSafe(pn), 10),
+        'captures': bounded.map(lastMove.captures, cn => squareOfSafe(cn), 9),
+      }
+    : { 'path': [], 'captures': [] };
+  let legal = shapeOk && isLegal(positionOf(prevBoard, mover), move);
+  let expected = legal ? moveUpdate(prevBoard, mover, moveCount - 1, move) : null;
+  let boardOk = legal && expected.board == board;
+  return boardOk && (status == 'resigned' || (expected.status == status && expected.winner == winner));
+}
+
+export function verifyMove(moveCount, currentTurn, lastMove, prevBoard, board, status, winner) {
+  return moveCount == 0
+    ? true
+    : verifyNonZero(moveCount, currentTurn, lastMove, prevBoard, board, status, winner);
+}

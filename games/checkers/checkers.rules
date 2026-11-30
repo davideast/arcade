@@ -2,60 +2,25 @@ rules_version = '2+modules';
 
 import { validCreate, validJoin, canCancel } from 'lobby';
 import { onlyFieldsChanged } from 'lifecycle';
-import { isMyTurn, turnFlipped } from 'turns';
-import { isPlaying, moveIncremented } from 'state';
 import { resignedBy } from 'results';
-import { file, rank } from 'geometry';
+import {
+  checkersCreateState,
+  checkersMoveCore,
+  checkersSingleHop,
+  checkersPieceMove,
+} from './checkers-policy.generated';
 
-// Checkers match rules. The host plays dark ('d', king 'D') and moves first;
-// the guest plays light ('l', king 'L'). The match document follows the stdlib
-// convention (host, guest, currentTurn, status, winner, moveCount) plus board
-// (the 32 playable squares by name), prevBoard, and lastMove {path, captures}.
-//
-// These rules check what one move can change, and the geometry of a single
-// step or jump. They don't check multi-jump geometry,
-// mandatory captures, or a win claim; the clients replay each move from
-// prevBoard and flag one that isn't legal checkers.
-
-function checkersStartBoard() {
-  return {
-    'b8': 'l', 'd8': 'l', 'f8': 'l', 'h8': 'l',
-    'a7': 'l', 'c7': 'l', 'e7': 'l', 'g7': 'l',
-    'b6': 'l', 'd6': 'l', 'f6': 'l', 'h6': 'l',
-    'a5': '', 'c5': '', 'e5': '', 'g5': '',
-    'b4': '', 'd4': '', 'f4': '', 'h4': '',
-    'a3': 'd', 'c3': 'd', 'e3': 'd', 'g3': 'd',
-    'b2': 'd', 'd2': 'd', 'f2': 'd', 'h2': 'd',
-    'a1': 'd', 'c1': 'd', 'e1': 'd', 'g1': 'd'
-  };
-}
-
-// One diagonal square. Comparing file and rank differences costs less than
-// testing each of the four neighbors with the geometry module's step().
-function ckStep(from, to) {
-  return (file(to) - file(from) == 1 || file(to) - file(from) == -1)
-    && (rank(to) - rank(from) == 1 || rank(to) - rank(from) == -1);
-}
-
-// Two diagonal squares, over the captured square between them.
-function ckJump(from, to, captured) {
-  return (file(to) - file(from) == 2 || file(to) - file(from) == -2)
-    && (rank(to) - rank(from) == 2 || rank(to) - rank(from) == -2)
-    && file(captured) * 2 == file(from) + file(to)
-    && rank(captured) * 2 == rank(from) + rank(to);
-}
+// Checkers match rules. Domain invariants (initial 32-square board/lastMove,
+// turn/count/path/captures/winner checks, single-hop diagonal geometry, and
+// piece/crowning transition checks) compile from `policies/*.policy` into
+// `./checkers-policy.generated.rules`. Stdlib lobby/lifecycle/results guards,
+// `createdAt == request.time`, and the list-indexed `board.diff(...)` endpoint
+// residual stay here without duplicating lowered predicates.
 
 export function checkersCreate() {
   return validCreate()
-    && request.resource.data.keys().hasOnly(['host', 'guest', 'currentTurn', 'status', 'winner', 'moveCount',
-         'board', 'prevBoard', 'lastMove', 'createdAt', 'rematchOf'])
-    && request.resource.data.currentTurn == 'host'
-    && request.resource.data.winner == ''
-    && request.resource.data.moveCount == 0
-    && request.resource.data.createdAt == request.time
-    && request.resource.data.board == checkersStartBoard()
-    && request.resource.data.prevBoard == checkersStartBoard()
-    && request.resource.data.lastMove == {'path': [], 'captures': []};
+    && checkersCreateState()
+    && request.resource.data.createdAt == request.time;
 }
 
 export function checkersJoin() {
@@ -66,34 +31,15 @@ export function checkersCancel() {
   return canCancel();
 }
 
-// One move by the player on turn: a step (two squares, no captures) or a run
-// of jumps (one capture per hop). A man is crowned only on the far row.
 export function checkersMove() {
-  let dark = resource.data.currentTurn == 'host';
   let path = request.resource.data.lastMove.path;
   let from = path[0];
   let to = path[path.size() - 1];
-  let piece = resource.data.board[from];
-  return request.auth != null && isPlaying() && isMyTurn() && turnFlipped() && moveIncremented()
-    && request.resource.data.lastMove.keys().hasOnly(['path', 'captures'])
-    && request.resource.data.lastMove.path.size() >= 2
-    && (request.resource.data.lastMove.captures.size() == request.resource.data.lastMove.path.size() - 1
-        || (request.resource.data.lastMove.captures.size() == 0 && request.resource.data.lastMove.path.size() == 2))
-    && (path.size() > 2
-        || (request.resource.data.lastMove.captures.size() == 0
-            ? ckStep(from, to)
-            : ckJump(from, to, request.resource.data.lastMove.captures[0])))
-    && piece in (dark ? ['d', 'D'] : ['l', 'L'])
-    && resource.data.board[to] == ''
-    && request.resource.data.board[from] == ''
-    && (request.resource.data.board[to] == piece
-        || (piece == (dark ? 'd' : 'l') && request.resource.data.board[to] == (dark ? 'D' : 'L')
-            && rank(to) == (dark ? 8 : 1)))
-    && request.resource.data.board.keys().hasOnly(resource.data.board.keys())
+  return checkersMoveCore()
+    && (path.size() > 2 || checkersSingleHop(from, to, request.resource.data.lastMove.captures))
+    && checkersPieceMove(resource.data.board, request.resource.data.board, from, to, resource.data.currentTurn)
     && request.resource.data.board.diff(resource.data.board).affectedKeys()
          .hasOnly([from, to].concat(request.resource.data.lastMove.captures))
-    && request.resource.data.prevBoard == resource.data.board
-    && request.resource.data.winner == (request.resource.data.status == 'won' ? resource.data.currentTurn : '')
     && onlyFieldsChanged(['board', 'prevBoard', 'lastMove', 'currentTurn', 'moveCount', 'status', 'winner']);
 }
 

@@ -1,0 +1,21 @@
+// Guarded card matching and post-play state computation for `unoPlay` (8 `let`s <= 10).
+// Preserves `let` bindings via `compileFunction` to keep static `EXPRESSION_BUDGET` low.
+function unoPlayCardCheck(card, before, after, uid) {
+  let ok = card is string && card.size() >= 2;
+  let c = ok ? card[0] : '';
+  let v = ok ? card[1] : '';
+  let wild = c == 'x';
+  let size = before.players.size();
+  let won = after.counts[before.turn] == 0;
+  let step = (v == 's' || (v == 'r' && size == 2)) ? 2 : 1;
+  let nextTurn = ((before.turn + after.direction * step) % size + size) % size;
+  return ok
+    && (wild || c == before.color || v == before.value)
+    && after.color == (wild ? after.color : c)
+    && after.value == v
+    && after.direction == (v == 'r' ? -before.direction : before.direction)
+    && after.turn == (won ? before.turn : nextTurn)
+    && after.pending == (v == 'd' ? 2 : (v == '+' ? 4 : 0))
+    && after.status == (won ? 'won' : 'playing')
+    && after.winner == (won ? uid : '');
+}

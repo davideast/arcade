@@ -1,0 +1,16 @@
+use extension methods;
+
+// Lexicographic (moves, pushes) best-score update invariant, replacing `counters/improvedBy`:
+// fewer moves, or equal moves with fewer pushes, modifying only score fields.
+transition sokobanScoreImproveCore {
+  require moves_not_worse {
+    return before.moves is number && after.moves is number && after.moves <= before.moves;
+  }
+  require strict_improvement {
+    return after.moves < before.moves
+      || (before.pushes is number && after.pushes is number && after.pushes < before.pushes);
+  }
+  require only_score_fields_changed {
+    return after.diff(before).affectedKeys().hasOnly(['moves', 'pushes', 'solve', 'object', 'createdAt']);
+  }
+}

@@ -1,0 +1,108 @@
+use extension methods;
+
+function poolSolids() {
+  return [1, 2, 3, 4, 5, 6, 7];
+}
+
+function poolStripes() {
+  return [9, 10, 11, 12, 13, 14, 15];
+}
+
+function poolOther(seat) {
+  return seat == 'host' ? 'guest' : 'host';
+}
+
+// Shared shot invariants for `poolShot` and `poolFinish`.
+// `onlyFieldsChanged([...])` stays in thin `pool.rules`; `turns` and `state`
+// stdlib imports are removed from `pool.rules` to avoid duplication and QUA-4.
+transition poolShotCore {
+  require auth_present {
+    return input.auth != null;
+  }
+  require is_playing {
+    return before.status == 'playing';
+  }
+  require is_my_turn {
+    return (before.currentTurn == 'host' && input.uid == before.host)
+      || (before.currentTurn == 'guest' && input.uid == before.guest);
+  }
+  require move_incremented {
+    return after.moveCount == before.moveCount + 1;
+  }
+  require prev_balls_recorded {
+    return after.prevBalls == before.balls;
+  }
+  require prev_potted_recorded {
+    return after.prevPotted == before.potted;
+  }
+  require potted_monotonic {
+    return after.potted.hasAll(before.potted);
+  }
+  require potted_no_duplicates {
+    let newly = after.potted.toSet().difference(before.potted.toSet());
+    return after.potted.size() == before.potted.size() + newly.size();
+  }
+  require potted_valid_balls {
+    return after.potted.hasOnly([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]);
+  }
+  require balls_is_list {
+    return after.balls is list;
+  }
+  require balls_size_32 {
+    return after.balls.size() == 32;
+  }
+  require scratch_is_bool {
+    return after.scratch is bool;
+  }
+  require shot_keys {
+    return after.shot.keys().hasOnly(['dx', 'dy', 'power']);
+  }
+  require shot_dx_int {
+    return after.shot.dx is int;
+  }
+  require shot_dy_int {
+    return after.shot.dy is int;
+  }
+  require shot_power_int {
+    return after.shot.power is int;
+  }
+  require shot_power_range {
+    return after.shot.power >= 1 && after.shot.power <= 100;
+  }
+  require shot_dx_range {
+    return after.shot.dx >= -1000 && after.shot.dx <= 1000;
+  }
+  require shot_dy_range {
+    return after.shot.dy >= -1000 && after.shot.dy <= 1000;
+  }
+  require shot_nonzero_dir {
+    return after.shot.dx != 0 || after.shot.dy != 0;
+  }
+  // Single-pass refactoring keeps expanded AST at ~75 nodes (under expand-ir's 256 cap).
+  require group_assigned {
+    let seat = before.currentTurn;
+    let newly = after.potted.toSet().difference(before.potted.toSet());
+    return after.hostGroup == (before.hostGroup != ''
+      ? before.hostGroup
+      : (after.scratch || newly.size() == 0
+        ? ''
+        : (newly.hasOnly(poolSolids())
+          ? (seat == 'host' ? 'solids' : 'stripes')
+          : (newly.hasOnly(poolStripes())
+            ? (seat == 'host' ? 'stripes' : 'solids')
+            : ''))));
+  }
+  // Reads `after.hostGroup` so a shooter claiming a group on an open table keeps the turn.
+  require turn_passed {
+    let seat = before.currentTurn;
+    let newly = after.potted.toSet().difference(before.potted.toSet());
+    let mineBalls = seat == 'host'
+      ? (after.hostGroup == 'solids' ? poolSolids() : (after.hostGroup == 'stripes' ? poolStripes() : []))
+      : (after.hostGroup == 'solids' ? poolStripes() : poolSolids());
+    let keep = after.scratch == false
+      && !newly.hasAny([8])
+      && after.hostGroup != ''
+      && newly.hasAny(mineBalls);
+    return after.currentTurn == (keep ? seat : poolOther(seat));
+  }
+}

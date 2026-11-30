@@ -1,0 +1,674 @@
+use extension bounded;
+
+// Pure Sokoban game rules, level parser, LURD replay verifier, and document/leaderboard
+// helpers compiled as a single boundedModule (shared by `src/sokoban.ts` and `src/logic.ts`).
+
+// --- Constants ---
+
+export function collection() {
+  return 'sokoban';
+}
+
+export function maxMoves() {
+  return 2000;
+}
+
+export function contentType() {
+  return 'text/plain';
+}
+
+export function dirs() {
+  return ['l', 'u', 'r', 'd'];
+}
+
+// --- Private Helpers ---
+
+function min2(a, b) {
+  return a < b ? a : b;
+}
+
+function strNum(n) {
+  return string(n == 0 ? 0 : n);
+}
+
+function removeAt(xs, idx) {
+  let n = size(xs);
+  let left = idx == 0 ? [] : xs[0:idx];
+  let right = idx + 1 >= n ? [] : xs[idx + 1:n];
+  return chain(left, right);
+}
+
+function setBoolAt(xs, idx, val) {
+  let n = size(xs);
+  let left = idx == 0 ? [] : xs[0:idx];
+  let right = idx + 1 >= n ? [] : xs[idx + 1:n];
+  return chain(chain(left, [val]), right);
+}
+
+function insertSorted(xs, v) {
+  let lo = bounded.select(xs, x => x <= v, 256);
+  let hi = bounded.select(xs, x => x > v, 256);
+  return chain(chain(lo, [v]), hi);
+}
+
+function sortInts(xs) {
+  return bounded.fold(xs, [], (acc, v) => insertSorted(acc, v), 256);
+}
+
+function indexOfInt(xs, target) {
+  let n = size(xs);
+  return bounded.fold(
+    range(min2(n, 256)),
+    -1,
+    (acc, i) => acc >= 0 ? acc : (xs[i] == target ? i : -1),
+    256
+  );
+}
+
+function moveBoxSorted(boxes, oldVal, newVal) {
+  let lo = bounded.select(boxes, b => b != oldVal && b < newVal, 256);
+  let hi = bounded.select(boxes, b => b != oldVal && b > newVal, 256);
+  return chain(chain(lo, [newVal]), hi);
+}
+
+function makeBoolList(total) {
+  let bands = total <= 0 ? 0 : (total + 255) / 256;
+  return bounded.flatMap(
+    range(bands),
+    b => bounded.map(range(min2(256, total - b * 256)), _ => false, 256),
+    16
+  );
+}
+
+function isValidTile(c) {
+  return c in ['#', '.', '$', '*', '@', '+', ' ', '-', '_'];
+}
+
+function parseCellActive(st, c, idx) {
+  let isPlayer = c == '@' || c == '+';
+  return isPlayer && st.player >= 0
+    ? { walls: st.walls, goals: st.goals, boxes: st.boxes, player: st.player, err: 'two_players', badChar: '' }
+    : !isValidTile(c)
+      ? { walls: st.walls, goals: st.goals, boxes: st.boxes, player: st.player, err: 'bad_char', badChar: c }
+      : {
+          walls: chain(st.walls, [c == '#']),
+          goals: (c == '.' || c == '*' || c == '+') ? chain(st.goals, [idx]) : st.goals,
+          boxes: (c == '$' || c == '*') ? chain(st.boxes, [idx]) : st.boxes,
+          player: isPlayer ? idx : st.player,
+          err: '',
+          badChar: ''
+        };
+}
+
+function parseRow(st, row, y, width) {
+  let rlen = size(row);
+  let base = y * width;
+  let rowInit = { walls: [], goals: st.goals, boxes: st.boxes, player: st.player, err: '', badChar: '' };
+  let r = bounded.fold(
+    range(width),
+    rowInit,
+    (acc, x) => acc.err != '' ? acc : parseCellActive(acc, x < rlen ? row[x] : ' ', base + x),
+    256
+  );
+  return r.err != ''
+    ? { walls: st.walls, goals: r.goals, boxes: r.boxes, player: r.player, err: r.err, badChar: r.badChar }
+    : { walls: chain(st.walls, r.walls), goals: r.goals, boxes: r.boxes, player: r.player, err: '', badChar: '' };
+}
+
+function tryVisit(walls, st, nxt) {
+  return nxt >= 0 && !walls[nxt] && !st.floor[nxt]
+    ? { floor: setBoolAt(st.floor, nxt, true), next: chain(st.next, [nxt]) }
+    : st;
+}
+
+function expandCell(w, h, walls, st, at) {
+  let x = at % w;
+  let y = at / w;
+  let s1 = x > 0 ? tryVisit(walls, st, at - 1) : st;
+  let s2 = y > 0 ? tryVisit(walls, s1, at - w) : s1;
+  let s3 = x + 1 < w ? tryVisit(walls, s2, at + 1) : s2;
+  return y + 1 < h ? tryVisit(walls, s3, at + w) : s3;
+}
+
+function floodWave(w, h, walls, st) {
+  let stepRes = bounded.fold(
+    st.frontier,
+    { floor: st.floor, next: [] },
+    (acc, at) => expandCell(w, h, walls, acc, at),
+    4096
+  );
+  return { floor: stepRes.floor, frontier: stepRes.next };
+}
+
+function floodBand(w, h, walls, st) {
+  return bounded.fold(
+    range(256),
+    st,
+    (acc, _) => size(acc.frontier) == 0 ? acc : floodWave(w, h, walls, acc),
+    256
+  );
+}
+
+function finishLevel(width, height, scanned) {
+  let total = width * height;
+  let initFloor = setBoolAt(makeBoolList(total), scanned.player, true);
+  let filled = bounded.fold(
+    range(16),
+    { floor: initFloor, frontier: [scanned.player] },
+    (acc, _) => size(acc.frontier) == 0 ? acc : floodBand(width, height, scanned.walls, acc),
+    16
+  );
+  return {
+    ok: true,
+    level: {
+      width: width,
+      height: height,
+      walls: scanned.walls,
+      goals: scanned.goals,
+      floor: filled.floor,
+      start: { player: scanned.player, boxes: scanned.boxes }
+    }
+  };
+}
+
+function isSolvedRaw(goals, boxes) {
+  let n = size(boxes);
+  let g = size(goals);
+  return n == g
+    ? boxes == goals
+    : (n > g ? false : bounded.all(range(min2(n, 256)), i => boxes[i] == goals[i], 256));
+}
+
+function stepFast(walls, boxes, to, beyond, walkBit) {
+  return walls[to]
+    ? 0
+    : (to in boxes
+      ? (beyond < 0 || walls[beyond] || (beyond in boxes) ? 0 : moveBoxSorted(boxes, to, beyond))
+      : walkBit);
+}
+
+function insert4(a, b, c, v) {
+  return v < b
+    ? (v < a ? [v, a, b, c] : [a, v, b, c])
+    : (v < c ? [a, b, v, c] : [a, b, c, v]);
+}
+
+function insert6(a, b, c, d, e, v) {
+  return v < b
+    ? (v < a ? [v, a, b, c, d, e] : [a, v, b, c, d, e])
+    : (v < d
+      ? (v < c ? [a, b, v, c, d, e] : [a, b, c, v, d, e])
+      : (v < e ? [a, b, c, d, v, e] : [a, b, c, d, e, v]));
+}
+
+function push4(walls, b0, b1, b2, b3, o, v, horiz) {
+  return v < 0 || walls[v] || (v >= b0 && v <= b3 && (v < b2 ? (v == b0 || v == b1) : (v == b2 || v == b3)))
+    ? 0
+    : (horiz
+      ? (o < b2
+        ? (o == b0 ? [v, b1, b2, b3] : [b0, v, b2, b3])
+        : (o == b2 ? [b0, b1, v, b3] : [b0, b1, b2, v]))
+      : (o < b2
+        ? (o == b0 ? insert4(b1, b2, b3, v) : insert4(b0, b2, b3, v))
+        : (o == b2 ? insert4(b0, b1, b3, v) : insert4(b0, b1, b2, v))));
+}
+
+function push6(walls, b0, b1, b2, b3, b4, b5, o, v, horiz) {
+  return v < 0 || walls[v] || (v >= b0 && v <= b5 && (v < b3 ? (v < b1 ? v == b0 : (v == b1 || v == b2)) : (v < b4 ? v == b3 : (v == b4 || v == b5))))
+    ? 0
+    : (horiz
+      ? (o < b3
+        ? (o == b0 ? [v, b1, b2, b3, b4, b5] : o == b1 ? [b0, v, b2, b3, b4, b5] : [b0, b1, v, b3, b4, b5])
+        : (o == b3 ? [b0, b1, b2, v, b4, b5] : o == b4 ? [b0, b1, b2, b3, v, b5] : [b0, b1, b2, b3, b4, v]))
+      : (o < b3
+        ? (o == b0 ? insert6(b1, b2, b3, b4, b5, v) : o == b1 ? insert6(b0, b2, b3, b4, b5, v) : insert6(b0, b1, b3, b4, b5, v))
+        : (o == b3 ? insert6(b0, b1, b2, b4, b5, v) : o == b4 ? insert6(b0, b1, b2, b3, b5, v) : insert6(b0, b1, b2, b3, b4, v))));
+}
+
+export function evalNode4(w, h, walls, goals, p, b0, b1, b2, b3) {
+  let x = p % w;
+  let y = p / w;
+  let tl = p - 1;
+  let tu = p - w;
+  let tr = p + 1;
+  let td = p + w;
+  let l = x < 1 || walls[tl] ? 0 : (tl >= b0 && tl <= b3 && (tl < b2 ? (tl == b0 || tl == b1) : (tl == b2 || tl == b3)) ? push4(walls, b0, b1, b2, b3, tl, x > 1 ? p - 2 : -1, true) : 2);
+  let u = y < 1 || walls[tu] ? 0 : (tu >= b0 && tu <= b3 && (tu < b2 ? (tu == b0 || tu == b1) : (tu == b2 || tu == b3)) ? push4(walls, b0, b1, b2, b3, tu, y > 1 ? tu - w : -1, false) : 4);
+  let r = x + 1 >= w || walls[tr] ? 0 : (tr >= b0 && tr <= b3 && (tr < b2 ? (tr == b0 || tr == b1) : (tr == b2 || tr == b3)) ? push4(walls, b0, b1, b2, b3, tr, x + 2 < w ? p + 2 : -1, true) : 8);
+  let d = y + 1 >= h || walls[td] ? 0 : (td >= b0 && td <= b3 && (td < b2 ? (td == b0 || td == b1) : (td == b2 || td == b3)) ? push4(walls, b0, b1, b2, b3, td, y + 2 < h ? td + w : -1, false) : 16);
+  let solved = b0 == goals[0] && b1 == goals[1] && b2 == goals[2] && b3 == goals[3];
+  return l is int && u is int && r is int && d is int
+    ? (solved ? 1 : 0) + l + u + r + d
+    : [solved, l, u, r, d];
+}
+
+export function evalNode6(w, h, walls, goals, p, b0, b1, b2, b3, b4, b5) {
+  let x = p % w;
+  let y = p / w;
+  let tl = p - 1;
+  let tu = p - w;
+  let tr = p + 1;
+  let td = p + w;
+  let l = x < 1 || walls[tl] ? 0 : (tl >= b0 && tl <= b5 && (tl < b3 ? (tl < b1 ? tl == b0 : (tl == b1 || tl == b2)) : (tl < b4 ? tl == b3 : (tl == b4 || tl == b5))) ? push6(walls, b0, b1, b2, b3, b4, b5, tl, x > 1 ? p - 2 : -1, true) : 2);
+  let u = y < 1 || walls[tu] ? 0 : (tu >= b0 && tu <= b5 && (tu < b3 ? (tu < b1 ? tu == b0 : (tu == b1 || tu == b2)) : (tu < b4 ? tu == b3 : (tu == b4 || tu == b5))) ? push6(walls, b0, b1, b2, b3, b4, b5, tu, y > 1 ? tu - w : -1, false) : 4);
+  let r = x + 1 >= w || walls[tr] ? 0 : (tr >= b0 && tr <= b5 && (tr < b3 ? (tr < b1 ? tr == b0 : (tr == b1 || tr == b2)) : (tr < b4 ? tr == b3 : (tr == b4 || tr == b5))) ? push6(walls, b0, b1, b2, b3, b4, b5, tr, x + 2 < w ? p + 2 : -1, true) : 8);
+  let d = y + 1 >= h || walls[td] ? 0 : (td >= b0 && td <= b5 && (td < b3 ? (td < b1 ? td == b0 : (td == b1 || td == b2)) : (td < b4 ? td == b3 : (td == b4 || td == b5))) ? push6(walls, b0, b1, b2, b3, b4, b5, td, y + 2 < h ? td + w : -1, false) : 16);
+  let solved = b0 == goals[0] && b1 == goals[1] && b2 == goals[2] && b3 == goals[3] && b4 == goals[4] && b5 == goals[5];
+  return l is int && u is int && r is int && d is int
+    ? (solved ? 1 : 0) + l + u + r + d
+    : [solved, l, u, r, d];
+}
+
+// Base-64 packed evaluators for grids with w * h <= 64 (every box cell in 0..63).
+// Multipliers 0.015625 (2^-6), 0.000244140625 (2^-12), and 0.000003814697265625 (2^-18)
+// are exact IEEE-754 binary64 powers of two, and all packed 24/36/44-bit values lie well
+// below 2^53 - 1, so float64 unpacking/packing is bit-exact with zero list allocation on
+// 0-push (0..31) and 1-push (meta + packed * 256, meta in 32..143) states. Multi-push
+// states return [solved, l, u, r, d] with push slots encoded as packed + 64 (>= 64).
+
+function pk4(a, b, c, d) {
+  return a + b * 64.0 + c * 4096.0 + d * 262144.0 + 64.0;
+}
+
+function ins4p(a, b, c, v) {
+  return v < b
+    ? (v < a ? pk4(v, a, b, c) : pk4(a, v, b, c))
+    : (v < c ? pk4(a, b, v, c) : pk4(a, b, c, v));
+}
+
+function push4p(walls, b0, b1, b2, b3, o, v, vi, horiz) {
+  return vi < 0 || walls[vi] || (v >= b0 && v <= b3 && (v < b2 ? (v == b0 || v == b1) : (v == b2 || v == b3)))
+    ? 0.0
+    : (horiz
+      ? (o < b2
+        ? (o == b0 ? pk4(v, b1, b2, b3) : pk4(b0, v, b2, b3))
+        : (o == b2 ? pk4(b0, b1, v, b3) : pk4(b0, b1, b2, v)))
+      : (o < b2
+        ? (o == b0 ? ins4p(b1, b2, b3, v) : ins4p(b0, b2, b3, v))
+        : (o == b2 ? ins4p(b0, b1, b3, v) : ins4p(b0, b1, b2, v))));
+}
+
+export function evalNode4P(w, h, walls, pg, p, pb) {
+  let fpb = float(pb);
+  let b3 = math.floor(fpb * 0.000003814697265625);
+  let r2 = fpb - b3 * 262144.0;
+  let b2 = math.floor(r2 * 0.000244140625);
+  let r1 = r2 - b2 * 4096.0;
+  let b1 = math.floor(r1 * 0.015625);
+  let b0 = r1 - b1 * 64.0;
+  let fp = float(p);
+  let fw = float(w);
+  let fh = float(h);
+  let fy = math.floor(fp / fw);
+  let fx = fp - fy * fw;
+  let tl = fp - 1.0;
+  let tu = fp - fw;
+  let tr = fp + 1.0;
+  let td = fp + fw;
+  let tui = p - w;
+  let tdi = p + w;
+  let l = fx < 1.0 || walls[p - 1] ? 0.0 : (tl < b0 || tl > b3 ? 2.0 : ((tl < b2 ? (tl == b0 || tl == b1) : (tl == b2 || tl == b3)) ? push4p(walls, b0, b1, b2, b3, tl, fp - 2.0, fx > 1.0 ? p - 2 : -1, true) : 2.0));
+  let u = fy < 1.0 || walls[tui] ? 0.0 : (tu < b0 || tu > b3 ? 4.0 : ((tu < b2 ? (tu == b0 || tu == b1) : (tu == b2 || tu == b3)) ? push4p(walls, b0, b1, b2, b3, tu, tu - fw, fy > 1.0 ? tui - w : -1, false) : 4.0));
+  let r = fx + 1.0 >= fw || walls[p + 1] ? 0.0 : (tr < b0 || tr > b3 ? 8.0 : ((tr < b2 ? (tr == b0 || tr == b1) : (tr == b2 || tr == b3)) ? push4p(walls, b0, b1, b2, b3, tr, fp + 2.0, fx + 2.0 < fw ? p + 2 : -1, true) : 8.0));
+  let d = fy + 1.0 >= fh || walls[tdi] ? 0.0 : (td < b0 || td > b3 ? 16.0 : ((td < b2 ? (td == b0 || td == b1) : (td == b2 || td == b3)) ? push4p(walls, b0, b1, b2, b3, td, td + fw, fy + 2.0 < fh ? tdi + w : -1, false) : 16.0));
+  let s = fpb == float(pg) ? 1.0 : 0.0;
+  return l < 32.0
+    ? (u < 32.0
+      ? (r < 32.0
+        ? (d < 32.0 ? s + l + u + r + d : (s + l + u + r + 128.0) + (d - 64.0) * 256.0)
+        : (d < 32.0 ? (s + l + u + d + 96.0) + (r - 64.0) * 256.0 : [s == 1.0, l, u, r, d]))
+      : (r < 32.0 && d < 32.0 ? (s + l + r + d + 64.0) + (u - 64.0) * 256.0 : [s == 1.0, l, u, r, d]))
+    : (u < 32.0 && r < 32.0 && d < 32.0 ? (s + u + r + d + 32.0) + (l - 64.0) * 256.0 : [s == 1.0, l, u, r, d]);
+}
+
+function pk6(a, b, c, d, e, f) {
+  return a + b * 64.0 + c * 4096.0 + d * 262144.0 + e * 16777216.0 + f * 1073741824.0 + 64.0;
+}
+
+function ins6p(a, b, c, d, e, v) {
+  return v < b
+    ? (v < a ? pk6(v, a, b, c, d, e) : pk6(a, v, b, c, d, e))
+    : (v < d
+      ? (v < c ? pk6(a, b, v, c, d, e) : pk6(a, b, c, v, d, e))
+      : (v < e ? pk6(a, b, c, d, v, e) : pk6(a, b, c, d, e, v)));
+}
+
+function push6Sorted(b0, b1, b2, b3, b4, b5, o, v, horiz) {
+  return v >= b0 && v <= b5 && (v < b3 ? (v < b1 ? v == b0 : (v == b1 || v == b2)) : (v < b4 ? v == b3 : (v == b4 || v == b5)))
+    ? 0.0
+    : (horiz
+      ? (o < b3
+        ? (o == b0 ? pk6(v, b1, b2, b3, b4, b5) : o == b1 ? pk6(b0, v, b2, b3, b4, b5) : pk6(b0, b1, v, b3, b4, b5))
+        : (o == b3 ? pk6(b0, b1, b2, v, b4, b5) : o == b4 ? pk6(b0, b1, b2, b3, v, b5) : pk6(b0, b1, b2, b3, b4, v)))
+      : (o < b3
+        ? (o == b0 ? ins6p(b1, b2, b3, b4, b5, v) : o == b1 ? ins6p(b0, b2, b3, b4, b5, v) : ins6p(b0, b1, b3, b4, b5, v))
+        : (o == b3 ? ins6p(b0, b1, b2, b4, b5, v) : o == b4 ? ins6p(b0, b1, b2, b3, b5, v) : ins6p(b0, b1, b2, b3, b4, v))));
+}
+
+// Precondition: caller verified w >= 3, h >= 3, w * h <= 64, solid perimeter walls, and !walls[p].
+// Boxes and goals are split into two 18-bit packed integers (0..262143) so inputs stay in 32-bit int range.
+export function evalNode6PB(w, walls, gLo, gHi, p, bLo, bHi) {
+  let fl = float(bLo);
+  let fh = float(bHi);
+  let b2 = math.floor(fl * 0.000244140625);
+  let r0 = fl - b2 * 4096.0;
+  let b1 = math.floor(r0 * 0.015625);
+  let b0 = r0 - b1 * 64.0;
+  let b5 = math.floor(fh * 0.000244140625);
+  let r1 = fh - b5 * 4096.0;
+  let b4 = math.floor(r1 * 0.015625);
+  let b3 = r1 - b4 * 64.0;
+  let fp = float(p);
+  let fw = float(w);
+  let tl = fp - 1.0;
+  let tu = fp - fw;
+  let tr = fp + 1.0;
+  let td = fp + fw;
+  let tui = p - w;
+  let tdi = p + w;
+  let l = walls[p - 1] ? 0.0 : (tl < b0 || tl > b5 ? 2.0 : ((tl < b3 ? (tl < b1 ? tl == b0 : (tl == b1 || tl == b2)) : (tl < b4 ? tl == b3 : (tl == b4 || tl == b5))) ? (walls[p - 2] ? 0.0 : push6Sorted(b0, b1, b2, b3, b4, b5, tl, fp - 2.0, true)) : 2.0));
+  let u = walls[tui] ? 0.0 : (tu < b0 || tu > b5 ? 4.0 : ((tu < b3 ? (tu < b1 ? tu == b0 : (tu == b1 || tu == b2)) : (tu < b4 ? tu == b3 : (tu == b4 || tu == b5))) ? (walls[tui - w] ? 0.0 : push6Sorted(b0, b1, b2, b3, b4, b5, tu, tu - fw, false)) : 4.0));
+  let r = walls[p + 1] ? 0.0 : (tr < b0 || tr > b5 ? 8.0 : ((tr < b3 ? (tr < b1 ? tr == b0 : (tr == b1 || tr == b2)) : (tr < b4 ? tr == b3 : (tr == b4 || tr == b5))) ? (walls[p + 2] ? 0.0 : push6Sorted(b0, b1, b2, b3, b4, b5, tr, fp + 2.0, true)) : 8.0));
+  let d = walls[tdi] ? 0.0 : (td < b0 || td > b5 ? 16.0 : ((td < b3 ? (td < b1 ? td == b0 : (td == b1 || td == b2)) : (td < b4 ? td == b3 : (td == b4 || td == b5))) ? (walls[tdi + w] ? 0.0 : push6Sorted(b0, b1, b2, b3, b4, b5, td, td + fw, false)) : 16.0));
+  let s = bLo == gLo && bHi == gHi ? 1.0 : 0.0;
+  return l < 32.0
+    ? (u < 32.0
+      ? (r < 32.0
+        ? (d < 32.0 ? s + l + u + r + d : (s + l + u + r + 128.0) + (d - 64.0) * 256.0)
+        : (d < 32.0 ? (s + l + u + d + 96.0) + (r - 64.0) * 256.0 : [s == 1.0, l, u, r, d]))
+      : (r < 32.0 && d < 32.0 ? (s + l + r + d + 64.0) + (u - 64.0) * 256.0 : [s == 1.0, l, u, r, d]))
+    : (u < 32.0 && r < 32.0 && d < 32.0 ? (s + u + r + d + 32.0) + (l - 64.0) * 256.0 : [s == 1.0, l, u, r, d]);
+}
+
+// Precondition: caller verified w >= 3, h >= 3, w * h <= 64, solid perimeter walls, zero
+// interior walls, and !walls[p]. Packs (p, w, h) into `whp = p + w * 64 + h * 4096`.
+export function evalNode6PO(whp, gLo, gHi, bLo, bHi) {
+  let fm = float(whp);
+  let fh = math.floor(fm * 0.000244140625);
+  let rm = fm - fh * 4096.0;
+  let fw = math.floor(rm * 0.015625);
+  let fp = rm - fw * 64.0;
+  let fy = math.floor(fp / fw);
+  let fx = fp - fy * fw;
+  let fl = float(bLo);
+  let fbh = float(bHi);
+  let b2 = math.floor(fl * 0.000244140625);
+  let r0 = fl - b2 * 4096.0;
+  let b1 = math.floor(r0 * 0.015625);
+  let b0 = r0 - b1 * 64.0;
+  let b5 = math.floor(fbh * 0.000244140625);
+  let r1 = fbh - b5 * 4096.0;
+  let b4 = math.floor(r1 * 0.015625);
+  let b3 = r1 - b4 * 64.0;
+  let tl = fp - 1.0;
+  let tu = fp - fw;
+  let tr = fp + 1.0;
+  let td = fp + fw;
+  let l = fx <= 1.0 ? 0.0 : (tl < b0 || tl > b5 ? 2.0 : ((tl < b3 ? (tl < b1 ? tl == b0 : (tl == b1 || tl == b2)) : (tl < b4 ? tl == b3 : (tl == b4 || tl == b5))) ? (fx <= 2.0 ? 0.0 : push6Sorted(b0, b1, b2, b3, b4, b5, tl, fp - 2.0, true)) : 2.0));
+  let u = fy <= 1.0 ? 0.0 : (tu < b0 || tu > b5 ? 4.0 : ((tu < b3 ? (tu < b1 ? tu == b0 : (tu == b1 || tu == b2)) : (tu < b4 ? tu == b3 : (tu == b4 || tu == b5))) ? (fy <= 2.0 ? 0.0 : push6Sorted(b0, b1, b2, b3, b4, b5, tu, tu - fw, false)) : 4.0));
+  let r = fx + 2.0 >= fw ? 0.0 : (tr < b0 || tr > b5 ? 8.0 : ((tr < b3 ? (tr < b1 ? tr == b0 : (tr == b1 || tr == b2)) : (tr < b4 ? tr == b3 : (tr == b4 || tr == b5))) ? (fx + 3.0 >= fw ? 0.0 : push6Sorted(b0, b1, b2, b3, b4, b5, tr, fp + 2.0, true)) : 8.0));
+  let d = fy + 2.0 >= fh ? 0.0 : (td < b0 || td > b5 ? 16.0 : ((td < b3 ? (td < b1 ? td == b0 : (td == b1 || td == b2)) : (td < b4 ? td == b3 : (td == b4 || td == b5))) ? (fy + 3.0 >= fh ? 0.0 : push6Sorted(b0, b1, b2, b3, b4, b5, td, td + fw, false)) : 16.0));
+  let s = bLo == gLo && bHi == gHi ? 1.0 : 0.0;
+  return l < 32.0
+    ? (u < 32.0
+      ? (r < 32.0
+        ? (d < 32.0 ? s + l + u + r + d : (s + l + u + r + 128.0) + (d - 64.0) * 256.0)
+        : (d < 32.0 ? (s + l + u + d + 96.0) + (r - 64.0) * 256.0 : [s == 1.0, l, u, r, d]))
+      : (r < 32.0 && d < 32.0 ? (s + l + r + d + 64.0) + (u - 64.0) * 256.0 : [s == 1.0, l, u, r, d]))
+    : (u < 32.0 && r < 32.0 && d < 32.0 ? (s + u + r + d + 32.0) + (l - 64.0) * 256.0 : [s == 1.0, l, u, r, d]);
+}
+
+function evalNodeGen(w, h, walls, goals, player, boxes) {
+  let x = player % w;
+  let y = player / w;
+  let solved = isSolvedRaw(goals, boxes);
+  let l = x > 0 ? stepFast(walls, boxes, player - 1, x > 1 ? player - 2 : -1, 2) : 0;
+  let u = y > 0 ? stepFast(walls, boxes, player - w, y > 1 ? player - w - w : -1, 4) : 0;
+  let r = x + 1 < w ? stepFast(walls, boxes, player + 1, x + 2 < w ? player + 2 : -1, 8) : 0;
+  let d = y + 1 < h ? stepFast(walls, boxes, player + w, y + 2 < h ? player + w + w : -1, 16) : 0;
+  return l is int && u is int && r is int && d is int
+    ? (solved ? 1 : 0) + l + u + r + d
+    : [solved, l, u, r, d];
+}
+
+function stepPushGeneral(walls, boxes, w, h, to, d, boxIdx) {
+  let beyond = neighbor(w, h, to, d);
+  return beyond < 0 || walls[beyond] || (beyond in boxes)
+    ? null
+    : {
+        position: {
+          player: to,
+          boxes: sortInts(chain(removeAt(boxes, boxIdx), [beyond]))
+        },
+        pushed: true
+      };
+}
+
+function stepPushReplay(walls, boxes, w, h, to, d, boxIdx, alreadySorted) {
+  let beyond = neighbor(w, h, to, d);
+  return beyond < 0 || walls[beyond] || (beyond in boxes)
+    ? null
+    : {
+        player: to,
+        boxes: alreadySorted
+          ? insertSorted(removeAt(boxes, boxIdx), beyond)
+          : sortInts(chain(removeAt(boxes, boxIdx), [beyond])),
+        pushed: true
+      };
+}
+
+function replayApplyStep(level, st, c, d, moveNum) {
+  let w = level.width;
+  let h = level.height;
+  let to = neighbor(w, h, st.pos.player, d);
+  let wantPush = c != d;
+  return to < 0 || level.walls[to]
+    ? { ok: false, pos: st.pos, pushes: st.pushes, idx: st.idx, sorted: st.sorted, reason: 'move ' + string(moveNum) + ' walks into a wall or a blocked box', at: st.idx }
+    : replayAfterWall(level, st, to, d, wantPush, moveNum);
+}
+
+function replayAfterWall(level, st, to, d, wantPush, moveNum) {
+  let boxIdx = indexOfInt(st.pos.boxes, to);
+  return boxIdx < 0
+    ? (wantPush
+        ? { ok: false, pos: st.pos, pushes: st.pushes, idx: st.idx, sorted: st.sorted, reason: 'move ' + string(moveNum) + ' is written as a push but moves no box', at: st.idx }
+        : { ok: true, pos: { player: to, boxes: st.pos.boxes }, pushes: st.pushes, idx: st.idx + 1, sorted: st.sorted, reason: '', at: 0 })
+    : replayAfterPush(level, st, to, d, boxIdx, wantPush, moveNum);
+}
+
+function replayAfterPush(level, st, to, d, boxIdx, wantPush, moveNum) {
+  let pushed = stepPushReplay(level.walls, st.pos.boxes, level.width, level.height, to, d, boxIdx, st.sorted);
+  return pushed == null
+    ? { ok: false, pos: st.pos, pushes: st.pushes, idx: st.idx, sorted: st.sorted, reason: 'move ' + string(moveNum) + ' walks into a wall or a blocked box', at: st.idx }
+    : (!wantPush
+        ? { ok: false, pos: st.pos, pushes: st.pushes, idx: st.idx, sorted: st.sorted, reason: 'move ' + string(moveNum) + ' pushes a box but is written as a walk', at: st.idx }
+        : { ok: true, pos: { player: pushed.player, boxes: pushed.boxes }, pushes: st.pushes + 1, idx: st.idx + 1, sorted: true, reason: '', at: 0 });
+}
+
+function replayOne(level, st, c) {
+  let d = c.lower();
+  let moveNum = st.idx + 1;
+  return !(d in ['l', 'u', 'r', 'd'])
+    ? { ok: false, pos: st.pos, pushes: st.pushes, idx: st.idx, sorted: st.sorted, reason: 'move ' + string(moveNum) + ' is not a LURD letter', at: st.idx }
+    : isSolvedRaw(level.goals, st.pos.boxes)
+      ? { ok: false, pos: st.pos, pushes: st.pushes, idx: st.idx, sorted: st.sorted, reason: 'move ' + string(moveNum) + ' comes after the level is solved', at: st.idx }
+      : replayApplyStep(level, st, c, d, moveNum);
+}
+
+// --- Grid & Play Exports ---
+
+export function parseLevel(rows) {
+  let height = size(rows);
+  let width = bounded.fold(rows, 0, (acc, r) => size(r) > acc ? size(r) : acc, 256);
+  let init = { walls: [], goals: [], boxes: [], player: -1, err: '', badChar: '' };
+  let scanned = bounded.fold(
+    range(height),
+    init,
+    (acc, y) => acc.err != '' ? acc : parseRow(acc, rows[y], y, width),
+    256
+  );
+  return height == 0
+    ? { ok: false, err: 'empty', badChar: '' }
+    : scanned.err != ''
+      ? { ok: false, err: scanned.err, badChar: scanned.badChar }
+      : scanned.player < 0
+        ? { ok: false, err: 'no_player', badChar: '' }
+        : (size(scanned.boxes) == 0 || size(scanned.boxes) != size(scanned.goals))
+          ? { ok: false, err: 'box_goal_mismatch', badChar: '' }
+          : finishLevel(width, height, scanned);
+}
+
+export function neighbor(width, height, at, d) {
+  let x = at % width;
+  let y = at >= 0 ? at / width : int(math.floor(float(at) / float(width)));
+  let nx = d == 'l' ? x - 1 : (d == 'r' ? x + 1 : x);
+  let ny = d == 'l' || d == 'r' ? y : (d == 'u' ? y - 1 : y + 1);
+  return nx < 0 || ny < 0 || nx >= width || ny >= height ? -1 : ny * width + nx;
+}
+
+// Fused 5-in-1 state evaluator for BFS solver hot path:
+// returns either a walk-only bitmask int (bit 0 = solved, bits 1..4 = walkable l/u/r/d)
+// or [solved, l, u, r, d] when at least one direction pushes a box (each slot is
+// 0 for blocked, walk bit 2/4/8/16 for walk, or sorted int[] `newBoxes` for push).
+export function evalNode(w, h, walls, goals, player, boxes) {
+  let total = w * h;
+  let n = size(boxes);
+  return !(w > 0 && h > 0 && size(walls) >= total && player >= 0 && player < total)
+    ? (isSolvedRaw(goals, boxes) ? 1 : 0)
+    : (n == 6 && size(goals) == 6
+      ? evalNode6(w, h, walls, goals, player, boxes[0], boxes[1], boxes[2], boxes[3], boxes[4], boxes[5])
+      : (n == 4 && size(goals) == 4
+        ? evalNode4(w, h, walls, goals, player, boxes[0], boxes[1], boxes[2], boxes[3])
+        : evalNodeGen(w, h, walls, goals, player, boxes)));
+}
+
+function stepAfterWall(level, pos, to, d) {
+  let boxIdx = indexOfInt(pos.boxes, to);
+  return boxIdx < 0
+    ? { position: { player: to, boxes: pos.boxes }, pushed: false }
+    : stepPushGeneral(level.walls, pos.boxes, level.width, level.height, to, d, boxIdx);
+}
+
+export function step(level, pos, d) {
+  let to = neighbor(level.width, level.height, pos.player, d);
+  return to < 0 || level.walls[to]
+    ? null
+    : stepAfterWall(level, pos, to, d);
+}
+
+export function isSolved(level, pos) {
+  return isSolvedRaw(level.goals, pos.boxes);
+}
+
+export function letter(d, pushed) {
+  return pushed ? d.upper() : d;
+}
+
+export function countPushes(moves) {
+  return size(moves.replace('[^A-Z]', ''));
+}
+
+export function replayChunk(level, startPos, startPushes, startIdx, alreadySorted, moves) {
+  let init = { ok: true, pos: startPos, pushes: startPushes, idx: startIdx, sorted: alreadySorted, reason: '', at: 0 };
+  return bounded.fold(
+    moves.split(''),
+    init,
+    (st, c) => !st.ok ? st : replayOne(level, st, c),
+    2048
+  );
+}
+
+export function replay(level, moves) {
+  let st = replayChunk(level, level.start, 0, 0, false, moves);
+  return !st.ok
+    ? { ok: false, reason: st.reason, at: st.at }
+    : !isSolvedRaw(level.goals, st.pos.boxes)
+      ? { ok: false, reason: 'the moves do not solve the level', at: size(moves) }
+      : { ok: true, moves: size(moves), pushes: st.pushes, position: st.pos };
+}
+
+// --- Document & Leaderboard Exports ---
+
+export function scoresPath(level) {
+  return 'sokoban/' + level + '/scores';
+}
+
+export function scorePath(level, uid) {
+  return 'sokoban/' + level + '/scores/' + uid;
+}
+
+export function objectPath(uid, level, solve, moves, pushes) {
+  return 'sokoban/' + uid + '/' + level + '/' + solve + '-' + strNum(moves) + '-' + strNum(pushes) + '.txt';
+}
+
+export function buildSolveWrites(uid, level, solve, moveCount, pushes, text) {
+  let obj = objectPath(uid, level, solve, moveCount, pushes);
+  return {
+    score: {
+      path: scorePath(level, uid),
+      data: {
+        uid: uid,
+        level: level,
+        moves: moveCount,
+        pushes: pushes,
+        solve: solve,
+        object: obj
+      }
+    },
+    upload: {
+      path: obj,
+      text: text,
+      contentType: 'text/plain',
+      customMetadata: {
+        level: level,
+        moves: strNum(moveCount),
+        pushes: strNum(pushes)
+      }
+    }
+  };
+}
+
+export function solveWrites(uid, level, solve, moves) {
+  return buildSolveWrites(uid, level, solve, size(moves), countPushes(moves), moves);
+}
+
+export function improves(best, next) {
+  return best == null
+    ? true
+    : (next.moves < best.moves || (next.moves == best.moves && next.pushes < best.pushes));
+}
+
+export function compareRankKey(aMoves, aPushes, aMillis, bMoves, bPushes, bMillis) {
+  let dm = aMoves < bMoves ? -1 : (aMoves > bMoves ? 1 : 0);
+  let dp = aPushes < bPushes ? -1 : (aPushes > bPushes ? 1 : 0);
+  let dt = aMillis < bMillis ? -1 : (aMillis > bMillis ? 1 : 0);
+  return dm != 0 ? dm : (dp != 0 ? dp : dt);
+}
+
+export function verifyReplayResult(entry, result, metadata) {
+  let expectedObj = objectPath(entry.uid, entry.level, entry.solve, entry.moves, entry.pushes);
+  let metaBad = metadata != null && (
+    metadata.get('level', null) != entry.level
+    || metadata.get('moves', null) != strNum(entry.moves)
+    || metadata.get('pushes', null) != strNum(entry.pushes)
+  );
+  return !result.ok
+    ? { ok: false, reason: result.reason }
+    : result.moves != entry.moves
+      ? { ok: false, reason: 'claims ' + strNum(entry.moves) + ' moves, the list has ' + strNum(result.moves) }
+      : result.pushes != entry.pushes
+        ? { ok: false, reason: 'claims ' + strNum(entry.pushes) + ' pushes, the list has ' + strNum(result.pushes) }
+        : entry.object != expectedObj
+          ? { ok: false, reason: 'names an object that is not its own' }
+          : metaBad
+            ? { ok: false, reason: 'object metadata does not match the claim' }
+            : { ok: true };
+}
+
+export function verifyEntry(level, entry, text, metadata) {
+  return level == null
+    ? { ok: false, reason: 'level ' + entry.level + ' does not exist' }
+    : text == null
+      ? { ok: false, reason: 'no move list' }
+      : verifyReplayResult(entry, replay(level, text), metadata);
+}

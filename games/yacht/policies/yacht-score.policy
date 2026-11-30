@@ -1,0 +1,37 @@
+use extension methods;
+
+transition yachtScoreCore {
+  require auth_present {
+    return input.auth != null;
+  }
+  require is_playing {
+    return before.status == 'playing';
+  }
+  require no_pending_commit {
+    return before.commit == '';
+  }
+  require rolled_at_least_once {
+    return before.rolls > 0;
+  }
+  require move_incremented {
+    return after.moveCount == before.moveCount + 1;
+  }
+  require rolls_reset {
+    return after.rolls == 0;
+  }
+  require turn_progressed {
+    return before.moveCount + 1 == 12 * before.players.size()
+      ? after.turn == before.turn
+      : after.turn == (before.turn + 1) % before.players.size();
+  }
+  require non_final_stays_playing {
+    return before.moveCount + 1 == 12 * before.players.size()
+      || (after.status == 'playing' && after.winner == -1);
+  }
+  require only_score_fields_changed {
+    return after.diff(before).affectedKeys().hasOnly([
+      'scores', 'totals', 'turn', 'rolls', 'moveCount', 'lastCategory',
+      'lastAction', 'status', 'winner'
+    ]);
+  }
+}

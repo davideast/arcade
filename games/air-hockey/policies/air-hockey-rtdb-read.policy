@@ -1,0 +1,8 @@
+transition airHockeyRtdbRead {
+  require auth_present {
+    return input.auth != null;
+  }
+  require caller_is_player {
+    return input.uid == input.host || before.meta.guest == input.uid;
+  }
+}

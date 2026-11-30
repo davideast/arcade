@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test';
 import { runHarness, type Cheat } from '@games/harness';
 import { ticTacToe } from './logic.ts';
 
-const rules = await Bun.file(new URL('../../../app/firestore.rules', import.meta.url)).text();
+const rules = await Bun.file(process.env.ARCADE_FIRESTORE_RULES ?? new URL('../../../app/firestore.rules', import.meta.url)).text();
 
 /** Cheats beyond the shared placement cheats. */
 const cheats: Cheat[] = [

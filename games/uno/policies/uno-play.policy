@@ -1,0 +1,23 @@
+use extension methods;
+
+// Top-level play transition constraints (`status_playing` first for static factsOf pruning).
+transition unoPlayCore {
+  require status_playing {
+    return before.status == 'playing';
+  }
+  require no_pending_penalty {
+    return before.pending == 0;
+  }
+  require valid_color {
+    return after.color in ['r', 'o', 'p', 'g'];
+  }
+  require move_incremented {
+    return after.moveCount == before.moveCount + 1;
+  }
+  require play_fields_only {
+    return after.diff(before).affectedKeys().hasOnly([
+      'counts', 'direction', 'turn', 'color',
+      'value', 'pending', 'lastCard', 'lastAction', 'moveCount', 'status', 'winner'
+    ]);
+  }
+}

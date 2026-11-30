@@ -1,0 +1,1977 @@
+{
+  "schemaVersion": 1,
+  "game": "uno",
+  "sharedRuntimeImport": "@games/turn-net/policy-runtime",
+  "outputs": [
+    "games/uno/src/uno-cancel.generated.d.mts",
+    "games/uno/src/uno-cancel.generated.mjs",
+    "games/uno/src/uno-counts-moved.generated.d.mts",
+    "games/uno/src/uno-counts-moved.generated.mjs",
+    "games/uno/src/uno-create.generated.d.mts",
+    "games/uno/src/uno-create.generated.mjs",
+    "games/uno/src/uno-deal-top-matches.generated.d.mts",
+    "games/uno/src/uno-deal-top-matches.generated.mjs",
+    "games/uno/src/uno-deal.generated.d.mts",
+    "games/uno/src/uno-deal.generated.mjs",
+    "games/uno/src/uno-deck-create.generated.d.mts",
+    "games/uno/src/uno-deck-create.generated.mjs",
+    "games/uno/src/uno-draw-computed.generated.d.mts",
+    "games/uno/src/uno-draw-computed.generated.mjs",
+    "games/uno/src/uno-draw.generated.d.mts",
+    "games/uno/src/uno-draw.generated.mjs",
+    "games/uno/src/uno-drawer-owns.generated.d.mts",
+    "games/uno/src/uno-drawer-owns.generated.mjs",
+    "games/uno/src/uno-draws-create-check.generated.d.mts",
+    "games/uno/src/uno-draws-create-check.generated.mjs",
+    "games/uno/src/uno-draws-create-schema.generated.d.mts",
+    "games/uno/src/uno-draws-create-schema.generated.mjs",
+    "games/uno/src/uno-join.generated.d.mts",
+    "games/uno/src/uno-join.generated.mjs",
+    "games/uno/src/uno-play-card-check.generated.d.mts",
+    "games/uno/src/uno-play-card-check.generated.mjs",
+    "games/uno/src/uno-play.generated.d.mts",
+    "games/uno/src/uno-play.generated.mjs",
+    "games/uno/src/uno-played-create-check.generated.d.mts",
+    "games/uno/src/uno-played-create-check.generated.mjs",
+    "games/uno/src/uno-played-create-schema.generated.d.mts",
+    "games/uno/src/uno-played-create-schema.generated.mjs",
+    "games/uno/src/uno-signed-in.generated.d.mts",
+    "games/uno/src/uno-signed-in.generated.mjs",
+    "games/uno/src/uno-start.generated.d.mts",
+    "games/uno/src/uno-start.generated.mjs",
+    "games/uno/src/uno.generated.d.mts",
+    "games/uno/src/uno.generated.mjs",
+    "games/uno/uno-policy.generated.rules"
+  ],
+  "totals": {
+    "entries": 19,
+    "boundedModules": 1,
+    "functions": 6,
+    "policies": 12,
+    "jsModules": 19,
+    "jsRawBytes": 71450,
+    "jsGzipBytes": 22150,
+    "shapeConstructors": 1,
+    "staticShapeAllocs": 1,
+    "fastRecordAllocs": 18,
+    "dynamicRecordFallbacks": 0,
+    "fallibleRecordWraps": 17,
+    "rulesOutputs": 1,
+    "rtdbOutputs": 0,
+    "requirements": {
+      "firestore": {
+        "total": 57,
+        "lowered": 57,
+        "residual": 0,
+        "incompleteDerive": 0
+      },
+      "storage": {
+        "total": 0,
+        "lowered": 0,
+        "residual": 0,
+        "incompleteDerive": 0
+      },
+      "rtdb": {
+        "total": 0,
+        "lowered": 0,
+        "residual": 0,
+        "incompleteDerive": 0
+      }
+    },
+    "functionLowerings": {
+      "firestore": {
+        "total": 6,
+        "lowered": 6,
+        "residual": 0
+      },
+      "rtdb": {
+        "total": 0,
+        "lowered": 0,
+        "residual": 0
+      }
+    },
+    "maxTargetUnits": 180
+  },
+  "entries": [
+    {
+      "id": "uno",
+      "source": "games/uno/policies/uno.policy",
+      "kind": "boundedModule",
+      "irKind": "module",
+      "expressionLimit": 1000000,
+      "sourceChars": {
+        "raw": 11648,
+        "significant": 10152,
+        "limit": 131072,
+        "rawLimit": 524288,
+        "utilizationPct": 7.75
+      },
+      "js": {
+        "output": "games/uno/src/uno.generated.mjs",
+        "declarationOutput": "games/uno/src/uno.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 19119,
+        "gzipBytes": 4610,
+        "exports": [
+          "colors",
+          "colorNames",
+          "deckSize",
+          "handSize",
+          "maxPlayers",
+          "collection",
+          "colorOf",
+          "valueOf",
+          "isWild",
+          "fullDeck",
+          "shuffleDeck",
+          "canPlay",
+          "frameFor",
+          "cardFrames",
+          "matchPath",
+          "createdMatch",
+          "joinOps",
+          "startOps",
+          "deckOpsChunk",
+          "dealOps",
+          "afterPlay",
+          "playOpsPlan",
+          "afterDraw",
+          "drawOpsPlan",
+          "handIndexes"
+        ],
+        "shapes": {
+          "shapeConstructors": 1,
+          "staticShapeAllocs": 1,
+          "fastRecordAllocs": 18,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 17
+        }
+      },
+      "lowerings": []
+    },
+    {
+      "id": "uno-deal-top-matches",
+      "source": "games/uno/policies/uno-deal-top-matches.policy",
+      "kind": "function",
+      "irKind": "function",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 431,
+        "significant": 183,
+        "limit": 16384,
+        "rawLimit": 65536,
+        "utilizationPct": 1.12
+      },
+      "js": {
+        "output": "games/uno/src/uno-deal-top-matches.generated.mjs",
+        "declarationOutput": "games/uno/src/uno-deal-top-matches.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 796,
+        "gzipBytes": 502,
+        "exports": [
+          "unoDealTopMatches"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "function",
+          "exportName": "unoDealTopMatches",
+          "outFile": "games/uno/uno-policy.generated.rules",
+          "emitted": true,
+          "lowerable": true,
+          "reason": "Lowerable to Firestore 2+modules function",
+          "diagnosticCodes": [
+            "LOWERED"
+          ],
+          "cost": {
+            "sourceUnits": 39,
+            "sourceLimit": 32768,
+            "targetUnits": 39,
+            "targetLimit": 1000,
+            "withinSourceBudget": true,
+            "withinTargetBudget": true,
+            "letUnits": 28,
+            "conditionUnits": 11
+          }
+        }
+      ]
+    },
+    {
+      "id": "uno-counts-moved",
+      "source": "games/uno/policies/uno-counts-moved.policy",
+      "kind": "function",
+      "irKind": "function",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 523,
+        "significant": 416,
+        "limit": 16384,
+        "rawLimit": 65536,
+        "utilizationPct": 2.54
+      },
+      "js": {
+        "output": "games/uno/src/uno-counts-moved.generated.mjs",
+        "declarationOutput": "games/uno/src/uno-counts-moved.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 1041,
+        "gzipBytes": 533,
+        "exports": [
+          "unoCountsMovedCheck"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "function",
+          "exportName": "unoCountsMovedCheck",
+          "outFile": "games/uno/uno-policy.generated.rules",
+          "emitted": true,
+          "lowerable": true,
+          "reason": "Lowerable to Firestore 2+modules function",
+          "diagnosticCodes": [
+            "LOWERED"
+          ],
+          "cost": {
+            "sourceUnits": 84,
+            "sourceLimit": 32768,
+            "targetUnits": 84,
+            "targetLimit": 1000,
+            "withinSourceBudget": true,
+            "withinTargetBudget": true,
+            "letUnits": 0,
+            "conditionUnits": 84
+          }
+        }
+      ]
+    },
+    {
+      "id": "uno-play-card-check",
+      "source": "games/uno/policies/uno-play-card-check.policy",
+      "kind": "function",
+      "irKind": "function",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 1000,
+        "significant": 770,
+        "limit": 16384,
+        "rawLimit": 65536,
+        "utilizationPct": 4.7
+      },
+      "js": {
+        "output": "games/uno/src/uno-play-card-check.generated.mjs",
+        "declarationOutput": "games/uno/src/uno-play-card-check.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 1850,
+        "gzipBytes": 809,
+        "exports": [
+          "unoPlayCardCheck"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "function",
+          "exportName": "unoPlayCardCheck",
+          "outFile": "games/uno/uno-policy.generated.rules",
+          "emitted": true,
+          "lowerable": true,
+          "reason": "Lowerable to Firestore 2+modules function",
+          "diagnosticCodes": [
+            "LOWERED"
+          ],
+          "cost": {
+            "sourceUnits": 180,
+            "sourceLimit": 32768,
+            "targetUnits": 180,
+            "targetLimit": 1000,
+            "withinSourceBudget": true,
+            "withinTargetBudget": true,
+            "letUnits": 77,
+            "conditionUnits": 103
+          }
+        }
+      ]
+    },
+    {
+      "id": "uno-draw-computed",
+      "source": "games/uno/policies/uno-draw-computed.policy",
+      "kind": "function",
+      "irKind": "function",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 868,
+        "significant": 660,
+        "limit": 16384,
+        "rawLimit": 65536,
+        "utilizationPct": 4.03
+      },
+      "js": {
+        "output": "games/uno/src/uno-draw-computed.generated.mjs",
+        "declarationOutput": "games/uno/src/uno-draw-computed.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 1629,
+        "gzipBytes": 732,
+        "exports": [
+          "unoDrawComputed"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "function",
+          "exportName": "unoDrawComputed",
+          "outFile": "games/uno/uno-policy.generated.rules",
+          "emitted": true,
+          "lowerable": true,
+          "reason": "Lowerable to Firestore 2+modules function",
+          "diagnosticCodes": [
+            "LOWERED"
+          ],
+          "cost": {
+            "sourceUnits": 162,
+            "sourceLimit": 32768,
+            "targetUnits": 162,
+            "targetLimit": 1000,
+            "withinSourceBudget": true,
+            "withinTargetBudget": true,
+            "letUnits": 39,
+            "conditionUnits": 123
+          }
+        }
+      ]
+    },
+    {
+      "id": "uno-draws-create-check",
+      "source": "games/uno/policies/uno-draws-create-check.policy",
+      "kind": "function",
+      "irKind": "function",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 703,
+        "significant": 387,
+        "limit": 16384,
+        "rawLimit": 65536,
+        "utilizationPct": 2.36
+      },
+      "js": {
+        "output": "games/uno/src/uno-draws-create-check.generated.mjs",
+        "declarationOutput": "games/uno/src/uno-draws-create-check.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 1157,
+        "gzipBytes": 619,
+        "exports": [
+          "unoDrawsCreateCheck"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "function",
+          "exportName": "unoDrawsCreateCheck",
+          "outFile": "games/uno/uno-policy.generated.rules",
+          "emitted": true,
+          "lowerable": true,
+          "reason": "Lowerable to Firestore 2+modules function",
+          "diagnosticCodes": [
+            "LOWERED"
+          ],
+          "cost": {
+            "sourceUnits": 74,
+            "sourceLimit": 32768,
+            "targetUnits": 74,
+            "targetLimit": 1000,
+            "withinSourceBudget": true,
+            "withinTargetBudget": true,
+            "letUnits": 4,
+            "conditionUnits": 70
+          }
+        }
+      ]
+    },
+    {
+      "id": "uno-played-create-check",
+      "source": "games/uno/policies/uno-played-create-check.policy",
+      "kind": "function",
+      "irKind": "function",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 524,
+        "significant": 314,
+        "limit": 16384,
+        "rawLimit": 65536,
+        "utilizationPct": 1.92
+      },
+      "js": {
+        "output": "games/uno/src/uno-played-create-check.generated.mjs",
+        "declarationOutput": "games/uno/src/uno-played-create-check.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 1018,
+        "gzipBytes": 571,
+        "exports": [
+          "unoPlayedCreateCheck"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "function",
+          "exportName": "unoPlayedCreateCheck",
+          "outFile": "games/uno/uno-policy.generated.rules",
+          "emitted": true,
+          "lowerable": true,
+          "reason": "Lowerable to Firestore 2+modules function",
+          "diagnosticCodes": [
+            "LOWERED"
+          ],
+          "cost": {
+            "sourceUnits": 55,
+            "sourceLimit": 32768,
+            "targetUnits": 55,
+            "targetLimit": 1000,
+            "withinSourceBudget": true,
+            "withinTargetBudget": true,
+            "letUnits": 0,
+            "conditionUnits": 55
+          }
+        }
+      ]
+    },
+    {
+      "id": "uno-signed-in",
+      "source": "games/uno/policies/uno-signed-in.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 165,
+        "significant": 83,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 0.25
+      },
+      "js": {
+        "output": "games/uno/src/uno-signed-in.generated.mjs",
+        "declarationOutput": "games/uno/src/uno-signed-in.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 1812,
+        "gzipBytes": 842,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "policy",
+          "transitionName": "unoSignedInCore",
+          "exportName": "unoSignedInCore",
+          "nodeKey": null,
+          "params": [],
+          "mode": "complete",
+          "outFile": "games/uno/uno-policy.generated.rules",
+          "emitted": true,
+          "total": 1,
+          "lowered": 1,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 4,
+          "rows": [
+            {
+              "requirement": "authenticated",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 20
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uno-create",
+      "source": "games/uno/policies/uno-create.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 1449,
+        "significant": 1082,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 3.3
+      },
+      "js": {
+        "output": "games/uno/src/uno-create.generated.mjs",
+        "declarationOutput": "games/uno/src/uno-create.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 8558,
+        "gzipBytes": 1624,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "policy",
+          "transitionName": "unoCreateCore",
+          "exportName": "unoCreateCore",
+          "nodeKey": null,
+          "params": [],
+          "mode": "complete",
+          "outFile": "games/uno/uno-policy.generated.rules",
+          "emitted": true,
+          "total": 15,
+          "lowered": 15,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 19,
+          "rows": [
+            {
+              "requirement": "allowed_keys",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 19,
+              "targetUnits": 19,
+              "withinTargetBudget": true,
+              "predicateChars": 202
+            },
+            {
+              "requirement": "host_is_caller",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 46
+            },
+            {
+              "requirement": "initial_players",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 6,
+              "targetUnits": 6,
+              "withinTargetBudget": true,
+              "predicateChars": 51
+            },
+            {
+              "requirement": "initial_counts",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 35
+            },
+            {
+              "requirement": "initial_status",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 41
+            },
+            {
+              "requirement": "initial_turn",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 31
+            },
+            {
+              "requirement": "initial_direction",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 36
+            },
+            {
+              "requirement": "initial_color",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 33
+            },
+            {
+              "requirement": "initial_value",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 33
+            },
+            {
+              "requirement": "initial_pending",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 34
+            },
+            {
+              "requirement": "initial_draw_index",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 36
+            },
+            {
+              "requirement": "initial_last_card",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 36
+            },
+            {
+              "requirement": "initial_last_action",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 44
+            },
+            {
+              "requirement": "initial_move_count",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 36
+            },
+            {
+              "requirement": "initial_winner",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 34
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uno-join",
+      "source": "games/uno/policies/uno-join.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 665,
+        "significant": 524,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 1.6
+      },
+      "js": {
+        "output": "games/uno/src/uno-join.generated.mjs",
+        "declarationOutput": "games/uno/src/uno-join.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 4483,
+        "gzipBytes": 1314,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "policy",
+          "transitionName": "unoJoinCore",
+          "exportName": "unoJoinCore",
+          "nodeKey": null,
+          "params": [],
+          "mode": "complete",
+          "outFile": "games/uno/uno-policy.generated.rules",
+          "emitted": true,
+          "total": 6,
+          "lowered": 6,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 9,
+          "rows": [
+            {
+              "requirement": "status_waiting",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 33
+            },
+            {
+              "requirement": "not_already_seated",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 6,
+              "targetUnits": 6,
+              "withinTargetBudget": true,
+              "predicateChars": 44
+            },
+            {
+              "requirement": "room_for_player",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 32
+            },
+            {
+              "requirement": "player_appended",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 9,
+              "targetUnits": 9,
+              "withinTargetBudget": true,
+              "predicateChars": 81
+            },
+            {
+              "requirement": "count_appended",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 8,
+              "targetUnits": 8,
+              "withinTargetBudget": true,
+              "predicateChars": 64
+            },
+            {
+              "requirement": "join_fields_only",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 9,
+              "targetUnits": 9,
+              "withinTargetBudget": true,
+              "predicateChars": 101
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uno-start",
+      "source": "games/uno/policies/uno-start.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 538,
+        "significant": 401,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 1.22
+      },
+      "js": {
+        "output": "games/uno/src/uno-start.generated.mjs",
+        "declarationOutput": "games/uno/src/uno-start.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 3826,
+        "gzipBytes": 1189,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "policy",
+          "transitionName": "unoStartCore",
+          "exportName": "unoStartCore",
+          "nodeKey": null,
+          "params": [],
+          "mode": "complete",
+          "outFile": "games/uno/uno-policy.generated.rules",
+          "emitted": true,
+          "total": 5,
+          "lowered": 5,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 8,
+          "rows": [
+            {
+              "requirement": "status_waiting",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 33
+            },
+            {
+              "requirement": "caller_is_host",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 38
+            },
+            {
+              "requirement": "enough_players",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 33
+            },
+            {
+              "requirement": "status_dealing",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 41
+            },
+            {
+              "requirement": "start_fields_only",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 8,
+              "targetUnits": 8,
+              "withinTargetBudget": true,
+              "predicateChars": 90
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uno-deal",
+      "source": "games/uno/policies/uno-deal.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 1243,
+        "significant": 946,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 2.89
+      },
+      "js": {
+        "output": "games/uno/src/uno-deal.generated.mjs",
+        "declarationOutput": "games/uno/src/uno-deal.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 6948,
+        "gzipBytes": 1601,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "policy",
+          "transitionName": "unoDealCore",
+          "exportName": "unoDealCore",
+          "nodeKey": null,
+          "params": [],
+          "mode": "complete",
+          "outFile": "games/uno/uno-policy.generated.rules",
+          "emitted": true,
+          "total": 11,
+          "lowered": 11,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 16,
+          "rows": [
+            {
+              "requirement": "status_dealing",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 33
+            },
+            {
+              "requirement": "caller_is_host",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 38
+            },
+            {
+              "requirement": "status_playing",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 41
+            },
+            {
+              "requirement": "draw_index_after_deal",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 10,
+              "targetUnits": 10,
+              "withinTargetBudget": true,
+              "predicateChars": 71
+            },
+            {
+              "requirement": "last_card_is_opening",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 8,
+              "targetUnits": 8,
+              "withinTargetBudget": true,
+              "predicateChars": 66
+            },
+            {
+              "requirement": "counts_match_players",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 7,
+              "targetUnits": 7,
+              "withinTargetBudget": true,
+              "predicateChars": 67
+            },
+            {
+              "requirement": "every_seat_dealt_seven",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 7,
+              "targetUnits": 7,
+              "withinTargetBudget": true,
+              "predicateChars": 51
+            },
+            {
+              "requirement": "opening_turn_zero",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 31
+            },
+            {
+              "requirement": "opening_direction_forward",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 36
+            },
+            {
+              "requirement": "opening_pending_zero",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 34
+            },
+            {
+              "requirement": "deal_fields_only",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 16,
+              "targetUnits": 16,
+              "withinTargetBudget": true,
+              "predicateChars": 175
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uno-play",
+      "source": "games/uno/policies/uno-play.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 669,
+        "significant": 517,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 1.58
+      },
+      "js": {
+        "output": "games/uno/src/uno-play.generated.mjs",
+        "declarationOutput": "games/uno/src/uno-play.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 4061,
+        "gzipBytes": 1289,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "policy",
+          "transitionName": "unoPlayCore",
+          "exportName": "unoPlayCore",
+          "nodeKey": null,
+          "params": [],
+          "mode": "complete",
+          "outFile": "games/uno/uno-policy.generated.rules",
+          "emitted": true,
+          "total": 5,
+          "lowered": 5,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 17,
+          "rows": [
+            {
+              "requirement": "status_playing",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 33
+            },
+            {
+              "requirement": "no_pending_penalty",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 26
+            },
+            {
+              "requirement": "valid_color",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 8,
+              "targetUnits": 8,
+              "withinTargetBudget": true,
+              "predicateChars": 51
+            },
+            {
+              "requirement": "move_incremented",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 7,
+              "targetUnits": 7,
+              "withinTargetBudget": true,
+              "predicateChars": 62
+            },
+            {
+              "requirement": "play_fields_only",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 17,
+              "targetUnits": 17,
+              "withinTargetBudget": true,
+              "predicateChars": 185
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uno-drawer-owns",
+      "source": "games/uno/policies/uno-drawer-owns.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 242,
+        "significant": 95,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 0.29
+      },
+      "js": {
+        "output": "games/uno/src/uno-drawer-owns.generated.mjs",
+        "declarationOutput": "games/uno/src/uno-drawer-owns.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 1844,
+        "gzipBytes": 857,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "policy",
+          "transitionName": "unoDrawerOwns",
+          "exportName": "unoDrawerOwns",
+          "nodeKey": null,
+          "params": [
+            "db",
+            "id",
+            "i"
+          ],
+          "mode": "complete",
+          "outFile": "games/uno/uno-policy.generated.rules",
+          "emitted": true,
+          "total": 1,
+          "lowered": 1,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 5,
+          "rows": [
+            {
+              "requirement": "caller_drew_card",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 81
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uno-draw",
+      "source": "games/uno/policies/uno-draw.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 648,
+        "significant": 395,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 1.21
+      },
+      "js": {
+        "output": "games/uno/src/uno-draw.generated.mjs",
+        "declarationOutput": "games/uno/src/uno-draw.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 3476,
+        "gzipBytes": 1168,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "policy",
+          "transitionName": "unoDrawCore",
+          "exportName": "unoDrawCore",
+          "nodeKey": null,
+          "params": [],
+          "mode": "complete",
+          "outFile": "games/uno/uno-policy.generated.rules",
+          "emitted": true,
+          "total": 4,
+          "lowered": 4,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 12,
+          "rows": [
+            {
+              "requirement": "status_playing",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 33
+            },
+            {
+              "requirement": "pending_cleared",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 34
+            },
+            {
+              "requirement": "move_incremented",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 7,
+              "targetUnits": 7,
+              "withinTargetBudget": true,
+              "predicateChars": 62
+            },
+            {
+              "requirement": "draw_fields_only",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 12,
+              "targetUnits": 12,
+              "withinTargetBudget": true,
+              "predicateChars": 135
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uno-cancel",
+      "source": "games/uno/policies/uno-cancel.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 205,
+        "significant": 150,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 0.46
+      },
+      "js": {
+        "output": "games/uno/src/uno-cancel.generated.mjs",
+        "declarationOutput": "games/uno/src/uno-cancel.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 2286,
+        "gzipBytes": 912,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "policy",
+          "transitionName": "unoCancelCore",
+          "exportName": "unoCancelCore",
+          "nodeKey": null,
+          "params": [],
+          "mode": "complete",
+          "outFile": "games/uno/uno-policy.generated.rules",
+          "emitted": true,
+          "total": 2,
+          "lowered": 2,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 5,
+          "rows": [
+            {
+              "requirement": "caller_is_host",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 38
+            },
+            {
+              "requirement": "status_waiting",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 33
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uno-deck-create",
+      "source": "games/uno/policies/uno-deck-create.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 542,
+        "significant": 332,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 1.01
+      },
+      "js": {
+        "output": "games/uno/src/uno-deck-create.generated.mjs",
+        "declarationOutput": "games/uno/src/uno-deck-create.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 3367,
+        "gzipBytes": 1145,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "policy",
+          "transitionName": "unoDeckCreateCore",
+          "exportName": "unoDeckCreateCore",
+          "nodeKey": null,
+          "params": [
+            "db",
+            "id",
+            "n"
+          ],
+          "mode": "complete",
+          "outFile": "games/uno/uno-policy.generated.rules",
+          "emitted": true,
+          "total": 4,
+          "lowered": 4,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 10,
+          "rows": [
+            {
+              "requirement": "caller_is_host",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 71
+            },
+            {
+              "requirement": "status_dealing",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 66
+            },
+            {
+              "requirement": "card_index_in_range",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 10,
+              "targetUnits": 10,
+              "withinTargetBudget": true,
+              "predicateChars": 17
+            },
+            {
+              "requirement": "card_field_only",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 46
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uno-draws-create-schema",
+      "source": "games/uno/policies/uno-draws-create-schema.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 218,
+        "significant": 123,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 0.38
+      },
+      "js": {
+        "output": "games/uno/src/uno-draws-create-schema.generated.mjs",
+        "declarationOutput": "games/uno/src/uno-draws-create-schema.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 1855,
+        "gzipBytes": 873,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "policy",
+          "transitionName": "unoDrawsCreateSchema",
+          "exportName": "unoDrawsCreateSchema",
+          "nodeKey": null,
+          "params": [],
+          "mode": "complete",
+          "outFile": "games/uno/uno-policy.generated.rules",
+          "emitted": true,
+          "total": 1,
+          "lowered": 1,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 5,
+          "rows": [
+            {
+              "requirement": "uid_field_only",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 45
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uno-played-create-schema",
+      "source": "games/uno/policies/uno-played-create-schema.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 290,
+        "significant": 177,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 0.54
+      },
+      "js": {
+        "output": "games/uno/src/uno-played-create-schema.generated.mjs",
+        "declarationOutput": "games/uno/src/uno-played-create-schema.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 2324,
+        "gzipBytes": 960,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "policy",
+          "transitionName": "unoPlayedCreateSchema",
+          "exportName": "unoPlayedCreateSchema",
+          "nodeKey": null,
+          "params": [],
+          "mode": "complete",
+          "outFile": "games/uno/uno-policy.generated.rules",
+          "emitted": true,
+          "total": 2,
+          "lowered": 2,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 5,
+          "rows": [
+            {
+              "requirement": "by_field_only",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 44
+            },
+            {
+              "requirement": "by_is_caller",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 44
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1729 @@
+{
+  "schemaVersion": 1,
+  "game": "air-hockey",
+  "sharedRuntimeImport": "@games/turn-net/policy-runtime",
+  "outputs": [
+    "games/air-hockey/airhockey-policy.generated.rules",
+    "games/air-hockey/src/air-hockey-create.generated.d.mts",
+    "games/air-hockey/src/air-hockey-create.generated.mjs",
+    "games/air-hockey/src/air-hockey-finish.generated.d.mts",
+    "games/air-hockey/src/air-hockey-finish.generated.mjs",
+    "games/air-hockey/src/air-hockey-forfeit.generated.d.mts",
+    "games/air-hockey/src/air-hockey-forfeit.generated.mjs",
+    "games/air-hockey/src/air-hockey-logic.generated.d.mts",
+    "games/air-hockey/src/air-hockey-logic.generated.mjs",
+    "games/air-hockey/src/air-hockey-physics.generated.d.mts",
+    "games/air-hockey/src/air-hockey-physics.generated.mjs",
+    "games/air-hockey/src/air-hockey-rtdb-frame.generated.d.mts",
+    "games/air-hockey/src/air-hockey-rtdb-frame.generated.mjs",
+    "games/air-hockey/src/air-hockey-rtdb-guest-mallet.generated.d.mts",
+    "games/air-hockey/src/air-hockey-rtdb-guest-mallet.generated.mjs",
+    "games/air-hockey/src/air-hockey-rtdb-lowered.generated.ts",
+    "games/air-hockey/src/air-hockey-rtdb-meta.generated.d.mts",
+    "games/air-hockey/src/air-hockey-rtdb-meta.generated.mjs",
+    "games/air-hockey/src/air-hockey-rtdb-presence.generated.d.mts",
+    "games/air-hockey/src/air-hockey-rtdb-presence.generated.mjs",
+    "games/air-hockey/src/air-hockey-rtdb-read.generated.d.mts",
+    "games/air-hockey/src/air-hockey-rtdb-read.generated.mjs",
+    "games/air-hockey/src/air-hockey-rtdb-score.generated.d.mts",
+    "games/air-hockey/src/air-hockey-rtdb-score.generated.mjs"
+  ],
+  "totals": {
+    "entries": 11,
+    "boundedModules": 2,
+    "functions": 0,
+    "policies": 9,
+    "jsModules": 11,
+    "jsRawBytes": 76422,
+    "jsGzipBytes": 18094,
+    "shapeConstructors": 0,
+    "staticShapeAllocs": 0,
+    "fastRecordAllocs": 53,
+    "dynamicRecordFallbacks": 0,
+    "fallibleRecordWraps": 44,
+    "rulesOutputs": 1,
+    "rtdbOutputs": 1,
+    "requirements": {
+      "firestore": {
+        "total": 22,
+        "lowered": 22,
+        "residual": 0,
+        "incompleteDerive": 0
+      },
+      "storage": {
+        "total": 0,
+        "lowered": 0,
+        "residual": 0,
+        "incompleteDerive": 0
+      },
+      "rtdb": {
+        "total": 50,
+        "lowered": 43,
+        "residual": 7,
+        "incompleteDerive": 0
+      }
+    },
+    "functionLowerings": {
+      "firestore": {
+        "total": 0,
+        "lowered": 0,
+        "residual": 0
+      },
+      "rtdb": {
+        "total": 0,
+        "lowered": 0,
+        "residual": 0
+      }
+    },
+    "maxTargetUnits": 178
+  },
+  "entries": [
+    {
+      "id": "air-hockey-physics",
+      "source": "games/air-hockey/policies/air-hockey-physics.policy",
+      "kind": "boundedModule",
+      "irKind": "module",
+      "expressionLimit": 1000000,
+      "sourceChars": {
+        "raw": 7340,
+        "significant": 6776,
+        "limit": 131072,
+        "rawLimit": 524288,
+        "utilizationPct": 5.17
+      },
+      "js": {
+        "output": "games/air-hockey/src/air-hockey-physics.generated.mjs",
+        "declarationOutput": "games/air-hockey/src/air-hockey-physics.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 11867,
+        "gzipBytes": 2847,
+        "exports": [
+          "otherSide",
+          "malletBox",
+          "clamp",
+          "clampMallet",
+          "malletHome",
+          "servedPuck",
+          "initialWorld",
+          "moveMallet",
+          "collide",
+          "goalAt",
+          "winner",
+          "step",
+          "round2",
+          "plausibleMove",
+          "plausibleGoal",
+          "autopilotPrep",
+          "autopilotAim"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 24,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 20
+        }
+      },
+      "lowerings": []
+    },
+    {
+      "id": "air-hockey-logic",
+      "source": "games/air-hockey/policies/air-hockey-logic.policy",
+      "kind": "boundedModule",
+      "irKind": "module",
+      "expressionLimit": 1000000,
+      "sourceChars": {
+        "raw": 4445,
+        "significant": 3842,
+        "limit": 131072,
+        "rawLimit": 524288,
+        "utilizationPct": 2.93
+      },
+      "js": {
+        "output": "games/air-hockey/src/air-hockey-logic.generated.mjs",
+        "declarationOutput": "games/air-hockey/src/air-hockey-logic.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 8523,
+        "gzipBytes": 1835,
+        "exports": [
+          "trunc2",
+          "matchPath",
+          "initialFields",
+          "legalMoves",
+          "outcome",
+          "finishOps",
+          "forfeitOps",
+          "livePath",
+          "frameOf",
+          "startMetaOp",
+          "startLiveOp",
+          "frameOp",
+          "malletOp",
+          "presencePath",
+          "presenceOp",
+          "forfeitMetaOp",
+          "resignMetaOp",
+          "resultMatchesLive"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 28,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 24
+        }
+      },
+      "lowerings": []
+    },
+    {
+      "id": "air-hockey-create",
+      "source": "games/air-hockey/policies/air-hockey-create.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 598,
+        "significant": 532,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 1.62
+      },
+      "js": {
+        "output": "games/air-hockey/src/air-hockey-create.generated.mjs",
+        "declarationOutput": "games/air-hockey/src/air-hockey-create.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 4419,
+        "gzipBytes": 1256,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 1,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "policy",
+          "transitionName": "airHockeyCreateState",
+          "exportName": "airHockeyCreateState",
+          "nodeKey": null,
+          "params": [],
+          "mode": "complete",
+          "outFile": "games/air-hockey/airhockey-policy.generated.rules",
+          "emitted": true,
+          "total": 6,
+          "lowered": 6,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 14,
+          "rows": [
+            {
+              "requirement": "allowed_keys",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 14,
+              "targetUnits": 14,
+              "withinTargetBudget": true,
+              "predicateChars": 149
+            },
+            {
+              "requirement": "initial_turn",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 43
+            },
+            {
+              "requirement": "initial_winner",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 34
+            },
+            {
+              "requirement": "initial_move_count",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 36
+            },
+            {
+              "requirement": "initial_score",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 8,
+              "targetUnits": 8,
+              "withinTargetBudget": true,
+              "predicateChars": 54
+            },
+            {
+              "requirement": "initial_ended_by",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 35
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "air-hockey-finish",
+      "source": "games/air-hockey/policies/air-hockey-finish.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 797,
+        "significant": 725,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 2.21
+      },
+      "js": {
+        "output": "games/air-hockey/src/air-hockey-finish.generated.mjs",
+        "declarationOutput": "games/air-hockey/src/air-hockey-finish.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 5799,
+        "gzipBytes": 1475,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "policy",
+          "transitionName": "airHockeyFinishCore",
+          "exportName": "airHockeyFinishCore",
+          "nodeKey": null,
+          "params": [],
+          "mode": "complete",
+          "outFile": "games/air-hockey/airhockey-policy.generated.rules",
+          "emitted": true,
+          "total": 8,
+          "lowered": 8,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 38,
+          "rows": [
+            {
+              "requirement": "auth_present",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 20
+            },
+            {
+              "requirement": "match_playing",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 33
+            },
+            {
+              "requirement": "caller_is_host",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": true,
+              "predicateChars": 38
+            },
+            {
+              "requirement": "status_won",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 37
+            },
+            {
+              "requirement": "score_keys",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 7,
+              "targetUnits": 7,
+              "withinTargetBudget": true,
+              "predicateChars": 61
+            },
+            {
+              "requirement": "score_ints",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 12,
+              "targetUnits": 12,
+              "withinTargetBudget": true,
+              "predicateChars": 83
+            },
+            {
+              "requirement": "score_non_negative",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 12,
+              "targetUnits": 12,
+              "withinTargetBudget": true,
+              "predicateChars": 79
+            },
+            {
+              "requirement": "winner_score_seven",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 38,
+              "targetUnits": 38,
+              "withinTargetBudget": true,
+              "predicateChars": 247
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "air-hockey-forfeit",
+      "source": "games/air-hockey/policies/air-hockey-forfeit.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 783,
+        "significant": 711,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 2.17
+      },
+      "js": {
+        "output": "games/air-hockey/src/air-hockey-forfeit.generated.mjs",
+        "declarationOutput": "games/air-hockey/src/air-hockey-forfeit.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 5752,
+        "gzipBytes": 1455,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "firestore",
+          "kind": "policy",
+          "transitionName": "airHockeyForfeitCore",
+          "exportName": "airHockeyForfeitCore",
+          "nodeKey": null,
+          "params": [],
+          "mode": "complete",
+          "outFile": "games/air-hockey/airhockey-policy.generated.rules",
+          "emitted": true,
+          "total": 8,
+          "lowered": 8,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 26,
+          "rows": [
+            {
+              "requirement": "auth_present",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 20
+            },
+            {
+              "requirement": "match_playing",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 33
+            },
+            {
+              "requirement": "caller_is_player",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 12,
+              "targetUnits": 12,
+              "withinTargetBudget": true,
+              "predicateChars": 81
+            },
+            {
+              "requirement": "status_won",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": true,
+              "predicateChars": 37
+            },
+            {
+              "requirement": "winner_is_caller",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 13,
+              "targetUnits": 13,
+              "withinTargetBudget": true,
+              "predicateChars": 91
+            },
+            {
+              "requirement": "score_keys",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 7,
+              "targetUnits": 7,
+              "withinTargetBudget": true,
+              "predicateChars": 61
+            },
+            {
+              "requirement": "score_ints",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 12,
+              "targetUnits": 12,
+              "withinTargetBudget": true,
+              "predicateChars": 83
+            },
+            {
+              "requirement": "score_under_seven",
+              "enforcement": "standalone and database",
+              "lowered": true,
+              "included": true,
+              "reason": "All reads bound at this placement",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 26,
+              "targetUnits": 26,
+              "withinTargetBudget": true,
+              "predicateChars": 162
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "air-hockey-rtdb-read",
+      "source": "games/air-hockey/policies/air-hockey-rtdb-read.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 196,
+        "significant": 179,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 0.55
+      },
+      "js": {
+        "output": "games/air-hockey/src/air-hockey-rtdb-read.generated.mjs",
+        "declarationOutput": "games/air-hockey/src/air-hockey-rtdb-read.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 2422,
+        "gzipBytes": 986,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "rtdb",
+          "kind": "policy",
+          "transitionName": "airHockeyRtdbRead",
+          "exportName": "AIR_HOCKEY_RTDB_LOWERED",
+          "nodeKey": "read",
+          "params": [],
+          "mode": "complete",
+          "outFile": "games/air-hockey/src/air-hockey-rtdb-lowered.generated.ts",
+          "emitted": true,
+          "total": 2,
+          "lowered": 2,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 13,
+          "rows": [
+            {
+              "requirement": "auth_present",
+              "enforcement": "gateway and database",
+              "lowered": true,
+              "included": true,
+              "reason": "Mapped RTDB snapshot expression",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": null,
+              "predicateChars": 12
+            },
+            {
+              "requirement": "caller_is_player",
+              "enforcement": "gateway and database",
+              "lowered": true,
+              "included": true,
+              "reason": "Mapped RTDB snapshot expression",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 13,
+              "targetUnits": 13,
+              "withinTargetBudget": null,
+              "predicateChars": 142
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "air-hockey-rtdb-meta",
+      "source": "games/air-hockey/policies/air-hockey-rtdb-meta.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 1853,
+        "significant": 1569,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 4.79
+      },
+      "js": {
+        "output": "games/air-hockey/src/air-hockey-rtdb-meta.generated.mjs",
+        "declarationOutput": "games/air-hockey/src/air-hockey-rtdb-meta.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 8871,
+        "gzipBytes": 1863,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "rtdb",
+          "kind": "policy",
+          "transitionName": "airHockeyRtdbMeta",
+          "exportName": "AIR_HOCKEY_RTDB_LOWERED",
+          "nodeKey": "meta",
+          "params": [],
+          "mode": "mixed",
+          "outFile": "games/air-hockey/src/air-hockey-rtdb-lowered.generated.ts",
+          "emitted": true,
+          "total": 9,
+          "lowered": 8,
+          "residual": 1,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 178,
+          "rows": [
+            {
+              "requirement": "auth_present",
+              "enforcement": "gateway and database",
+              "lowered": true,
+              "included": true,
+              "reason": "Mapped RTDB snapshot expression",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": null,
+              "predicateChars": 12
+            },
+            {
+              "requirement": "no_delete",
+              "enforcement": "gateway and database",
+              "lowered": true,
+              "included": true,
+              "reason": "Mapped RTDB snapshot expression",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 3,
+              "targetUnits": 3,
+              "withinTargetBudget": null,
+              "predicateChars": 16
+            },
+            {
+              "requirement": "valid_transition",
+              "enforcement": "gateway and database",
+              "lowered": true,
+              "included": true,
+              "reason": "Mapped RTDB snapshot expression",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 178,
+              "targetUnits": 178,
+              "withinTargetBudget": null,
+              "predicateChars": 1157
+            },
+            {
+              "requirement": "required_fields",
+              "enforcement": "gateway and database",
+              "lowered": true,
+              "included": true,
+              "reason": "Mapped RTDB snapshot expression",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 7,
+              "targetUnits": 7,
+              "withinTargetBudget": null,
+              "predicateChars": 48
+            },
+            {
+              "requirement": "guest_non_empty",
+              "enforcement": "gateway and database",
+              "lowered": true,
+              "included": true,
+              "reason": "Mapped RTDB snapshot expression",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 10,
+              "targetUnits": 10,
+              "withinTargetBudget": null,
+              "predicateChars": 73
+            },
+            {
+              "requirement": "guest_not_host",
+              "enforcement": "gateway and database",
+              "lowered": true,
+              "included": true,
+              "reason": "Mapped RTDB snapshot expression",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 11,
+              "targetUnits": 11,
+              "withinTargetBudget": null,
+              "predicateChars": 76
+            },
+            {
+              "requirement": "status_enum",
+              "enforcement": "gateway and database",
+              "lowered": true,
+              "included": true,
+              "reason": "Mapped RTDB snapshot expression",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 22,
+              "targetUnits": 22,
+              "withinTargetBudget": null,
+              "predicateChars": 114
+            },
+            {
+              "requirement": "winner_enum",
+              "enforcement": "gateway and database",
+              "lowered": true,
+              "included": true,
+              "reason": "Mapped RTDB snapshot expression",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 16,
+              "targetUnits": 16,
+              "withinTargetBudget": null,
+              "predicateChars": 96
+            },
+            {
+              "requirement": "closed_keys",
+              "enforcement": "gateway only",
+              "lowered": false,
+              "included": true,
+              "reason": "Unsupported RTDB keys().hasOnly() requires companion $other: false rule at /",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "UNSUPPORTED_EXPRESSION"
+              ],
+              "sourceUnits": 7,
+              "targetUnits": null,
+              "withinTargetBudget": null,
+              "predicateChars": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "air-hockey-rtdb-frame",
+      "source": "games/air-hockey/policies/air-hockey-rtdb-frame.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 2215,
+        "significant": 1983,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 6.05
+      },
+      "js": {
+        "output": "games/air-hockey/src/air-hockey-rtdb-frame.generated.mjs",
+        "declarationOutput": "games/air-hockey/src/air-hockey-rtdb-frame.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 12865,
+        "gzipBytes": 2164,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "rtdb",
+          "kind": "policy",
+          "transitionName": "airHockeyRtdbFrame",
+          "exportName": "AIR_HOCKEY_RTDB_LOWERED",
+          "nodeKey": "frame",
+          "params": [],
+          "mode": "mixed",
+          "outFile": "games/air-hockey/src/air-hockey-rtdb-lowered.generated.ts",
+          "emitted": true,
+          "total": 19,
+          "lowered": 15,
+          "residual": 4,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 40,
+          "rows": [
+            {
+              "requirement": "auth_present",
+              "enforcement": "gateway and database",
+              "lowered": true,
+              "included": true,
+              "reason": "Mapped RTDB snapshot expression",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": null,
+              "predicateChars": 12
+            },
+            {
+              "requirement": "caller_is_host",
+              "enforcement": "gateway and database",
+              "lowered": true,
+              "included": true,
+              "reason": "Mapped RTDB snapshot expression",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": null,
+              "predicateChars": 55
+            },
+            {
+              "requirement": "no_delete",
+              "enforcement": "gateway and database",
+              "lowered": true,
+              "included": true,
+              "reason": "Mapped RTDB snapshot expression",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 3,
+              "targetUnits": 3,
+              "withinTargetBudget": null,
+              "predicateChars": 16
+            },
+            {
+              "requirement": "match_playing",
+              "enforcement": "gateway and database",
+              "lowered": true,
+              "included": true,
+              "reason": "Mapped RTDB snapshot expression",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": null,
+              "predicateChars": 53
+            },
+            {
+              "requirement": "puck_required",
+              "enforcement": "gateway and database",
+              "lowered": true,
+              "included": true,
+              "reason": "Mapped RTDB snapshot expression",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 17,
+              "targetUnits": 17,
+              "withinTargetBudget": null,
+              "predicateChars": 98
+            },
+            {
+              "requirement": "puck_x_bounds",
+              "enforcement": "gateway and database",
+              "lowered": true,
+              "included": true,
+              "reason": "Mapped RTDB snapshot expression",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 19,
+              "targetUnits": 19,
+              "withinTargetBudget": null,
+              "predicateChars": 113
+            },
+            {
+              "requirement": "puck_y_bounds",
+              "enforcement": "gateway and database",
+              "lowered": true,
+              "included": true,
+              "reason": "Mapped RTDB snapshot expression",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 19,
+              "targetUnits": 19,
+              "withinTargetBudget": null,
+              "predicateChars": 114
+            },
+            {
+              "requirement": "puck_vx_bounds",
+              "enforcement": "gateway and database",
+              "lowered": true,
+              "included": true,
+              "reason": "Mapped RTDB snapshot expression",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 20,
+              "targetUnits": 20,
+              "withinTargetBudget": null,
+              "predicateChars": 120
+            },
+            {
+              "requirement": "puck_vy_bounds",
+              "enforcement": "gateway and database",
+              "lowered": true,
+              "included": true,
+              "reason": "Mapped RTDB snapshot expression",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 20,
+              "targetUnits": 20,
+              "withinTargetBudget": null,
+              "predicateChars": 120
+            },
+            {
+              "requirement": "puck_speed_cap",
+              "enforcement": "gateway and database",
+              "lowered": true,
+              "included": true,
+              "reason": "Mapped RTDB snapshot expression",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 31,
+              "targetUnits": 31,
+              "withinTargetBudget": null,
+              "predicateChars": 568
+            },
+            {
+              "requirement": "puck_tick_monotonic",
+              "enforcement": "gateway and database",
+              "lowered": true,
+              "included": true,
+              "reason": "Mapped RTDB snapshot expression",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 26,
+              "targetUnits": 26,
+              "withinTargetBudget": null,
+              "predicateChars": 151
+            },
+            {
+              "requirement": "host_mallet_required",
+              "enforcement": "gateway and database",
+              "lowered": true,
+              "included": true,
+              "reason": "Mapped RTDB snapshot expression",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 7,
+              "targetUnits": 7,
+              "withinTargetBudget": null,
+              "predicateChars": 44
+            },
+            {
+              "requirement": "host_mallet_bounds",
+              "enforcement": "gateway and database",
+              "lowered": true,
+              "included": true,
+              "reason": "Mapped RTDB snapshot expression",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 40,
+              "targetUnits": 40,
+              "withinTargetBudget": null,
+              "predicateChars": 238
+            },
+            {
+              "requirement": "guest_mallet_required",
+              "enforcement": "gateway and database",
+              "lowered": true,
+              "included": true,
+              "reason": "Mapped RTDB snapshot expression",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 7,
+              "targetUnits": 7,
+              "withinTargetBudget": null,
+              "predicateChars": 45
+            },
+            {
+              "requirement": "guest_mallet_bounds",
+              "enforcement": "gateway and database",
+              "lowered": true,
+              "included": true,
+              "reason": "Mapped RTDB snapshot expression",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 40,
+              "targetUnits": 40,
+              "withinTargetBudget": null,
+              "predicateChars": 242
+            },
+            {
+              "requirement": "frame_closed_keys",
+              "enforcement": "gateway only",
+              "lowered": false,
+              "included": true,
+              "reason": "Unsupported RTDB keys().hasOnly() requires companion $other: false rule at /",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "UNSUPPORTED_EXPRESSION"
+              ],
+              "sourceUnits": 7,
+              "targetUnits": null,
+              "withinTargetBudget": null,
+              "predicateChars": 0
+            },
+            {
+              "requirement": "puck_closed_keys",
+              "enforcement": "gateway only",
+              "lowered": false,
+              "included": true,
+              "reason": "Unsupported RTDB keys().hasOnly() requires companion $other: false rule at /puck",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "UNSUPPORTED_EXPRESSION"
+              ],
+              "sourceUnits": 10,
+              "targetUnits": null,
+              "withinTargetBudget": null,
+              "predicateChars": 0
+            },
+            {
+              "requirement": "host_mallet_closed_keys",
+              "enforcement": "gateway only",
+              "lowered": false,
+              "included": true,
+              "reason": "Unsupported RTDB keys().hasOnly() requires companion $other: false rule at /host",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "UNSUPPORTED_EXPRESSION"
+              ],
+              "sourceUnits": 7,
+              "targetUnits": null,
+              "withinTargetBudget": null,
+              "predicateChars": 0
+            },
+            {
+              "requirement": "guest_mallet_closed_keys",
+              "enforcement": "gateway only",
+              "lowered": false,
+              "included": true,
+              "reason": "Unsupported RTDB keys().hasOnly() requires companion $other: false rule at /guest",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "UNSUPPORTED_EXPRESSION"
+              ],
+              "sourceUnits": 7,
+              "targetUnits": null,
+              "withinTargetBudget": null,
+              "predicateChars": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "air-hockey-rtdb-guest-mallet",
+      "source": "games/air-hockey/policies/air-hockey-rtdb-guest-mallet.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 655,
+        "significant": 567,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 1.73
+      },
+      "js": {
+        "output": "games/air-hockey/src/air-hockey-rtdb-guest-mallet.generated.mjs",
+        "declarationOutput": "games/air-hockey/src/air-hockey-rtdb-guest-mallet.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 5030,
+        "gzipBytes": 1356,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "rtdb",
+          "kind": "policy",
+          "transitionName": "airHockeyRtdbGuestMallet",
+          "exportName": "AIR_HOCKEY_RTDB_LOWERED",
+          "nodeKey": "guestMallet",
+          "params": [],
+          "mode": "mixed",
+          "outFile": "games/air-hockey/src/air-hockey-rtdb-lowered.generated.ts",
+          "emitted": true,
+          "total": 7,
+          "lowered": 6,
+          "residual": 1,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 34,
+          "rows": [
+            {
+              "requirement": "auth_present",
+              "enforcement": "gateway and database",
+              "lowered": true,
+              "included": true,
+              "reason": "Mapped RTDB snapshot expression",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": null,
+              "predicateChars": 12
+            },
+            {
+              "requirement": "caller_is_guest",
+              "enforcement": "gateway and database",
+              "lowered": true,
+              "included": true,
+              "reason": "Mapped RTDB snapshot expression",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": null,
+              "predicateChars": 137
+            },
+            {
+              "requirement": "no_delete",
+              "enforcement": "gateway and database",
+              "lowered": true,
+              "included": true,
+              "reason": "Mapped RTDB snapshot expression",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 3,
+              "targetUnits": 3,
+              "withinTargetBudget": null,
+              "predicateChars": 16
+            },
+            {
+              "requirement": "match_playing",
+              "enforcement": "gateway and database",
+              "lowered": true,
+              "included": true,
+              "reason": "Mapped RTDB snapshot expression",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": null,
+              "predicateChars": 53
+            },
+            {
+              "requirement": "mallet_required",
+              "enforcement": "gateway and database",
+              "lowered": true,
+              "included": true,
+              "reason": "Mapped RTDB snapshot expression",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 6,
+              "targetUnits": 6,
+              "withinTargetBudget": null,
+              "predicateChars": 30
+            },
+            {
+              "requirement": "mallet_bounds",
+              "enforcement": "gateway and database",
+              "lowered": true,
+              "included": true,
+              "reason": "Mapped RTDB snapshot expression",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 34,
+              "targetUnits": 34,
+              "withinTargetBudget": null,
+              "predicateChars": 206
+            },
+            {
+              "requirement": "closed_keys",
+              "enforcement": "gateway only",
+              "lowered": false,
+              "included": true,
+              "reason": "Unsupported RTDB keys().hasOnly() requires companion $other: false rule at /",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "UNSUPPORTED_EXPRESSION"
+              ],
+              "sourceUnits": 6,
+              "targetUnits": null,
+              "withinTargetBudget": null,
+              "predicateChars": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "air-hockey-rtdb-score",
+      "source": "games/air-hockey/policies/air-hockey-rtdb-score.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 1219,
+        "significant": 1061,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 3.24
+      },
+      "js": {
+        "output": "games/air-hockey/src/air-hockey-rtdb-score.generated.mjs",
+        "declarationOutput": "games/air-hockey/src/air-hockey-rtdb-score.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 7244,
+        "gzipBytes": 1674,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "rtdb",
+          "kind": "policy",
+          "transitionName": "airHockeyRtdbScore",
+          "exportName": "AIR_HOCKEY_RTDB_LOWERED",
+          "nodeKey": "score",
+          "params": [],
+          "mode": "mixed",
+          "outFile": "games/air-hockey/src/air-hockey-rtdb-lowered.generated.ts",
+          "emitted": true,
+          "total": 9,
+          "lowered": 8,
+          "residual": 1,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 71,
+          "rows": [
+            {
+              "requirement": "auth_present",
+              "enforcement": "gateway and database",
+              "lowered": true,
+              "included": true,
+              "reason": "Mapped RTDB snapshot expression",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": null,
+              "predicateChars": 12
+            },
+            {
+              "requirement": "caller_is_host",
+              "enforcement": "gateway and database",
+              "lowered": true,
+              "included": true,
+              "reason": "Mapped RTDB snapshot expression",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 5,
+              "targetUnits": 5,
+              "withinTargetBudget": null,
+              "predicateChars": 55
+            },
+            {
+              "requirement": "no_delete",
+              "enforcement": "gateway and database",
+              "lowered": true,
+              "included": true,
+              "reason": "Mapped RTDB snapshot expression",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 3,
+              "targetUnits": 3,
+              "withinTargetBudget": null,
+              "predicateChars": 16
+            },
+            {
+              "requirement": "match_playing",
+              "enforcement": "gateway and database",
+              "lowered": true,
+              "included": true,
+              "reason": "Mapped RTDB snapshot expression",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": null,
+              "predicateChars": 53
+            },
+            {
+              "requirement": "score_required",
+              "enforcement": "gateway and database",
+              "lowered": true,
+              "included": true,
+              "reason": "Mapped RTDB snapshot expression",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 6,
+              "targetUnits": 6,
+              "withinTargetBudget": null,
+              "predicateChars": 37
+            },
+            {
+              "requirement": "score_bounds",
+              "enforcement": "gateway and database",
+              "lowered": true,
+              "included": true,
+              "reason": "Mapped RTDB snapshot expression",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 34,
+              "targetUnits": 34,
+              "withinTargetBudget": null,
+              "predicateChars": 217
+            },
+            {
+              "requirement": "score_step",
+              "enforcement": "gateway and database",
+              "lowered": true,
+              "included": true,
+              "reason": "Mapped RTDB snapshot expression",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 71,
+              "targetUnits": 71,
+              "withinTargetBudget": null,
+              "predicateChars": 691
+            },
+            {
+              "requirement": "score_closes_at_win",
+              "enforcement": "gateway and database",
+              "lowered": true,
+              "included": true,
+              "reason": "Mapped RTDB snapshot expression",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 28,
+              "targetUnits": 28,
+              "withinTargetBudget": null,
+              "predicateChars": 199
+            },
+            {
+              "requirement": "closed_keys",
+              "enforcement": "gateway only",
+              "lowered": false,
+              "included": true,
+              "reason": "Unsupported RTDB keys().hasOnly() requires companion $other: false rule at /",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "UNSUPPORTED_EXPRESSION"
+              ],
+              "sourceUnits": 6,
+              "targetUnits": null,
+              "withinTargetBudget": null,
+              "predicateChars": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "air-hockey-rtdb-presence",
+      "source": "games/air-hockey/policies/air-hockey-rtdb-presence.policy",
+      "kind": "policy",
+      "irKind": "transition",
+      "expressionLimit": 32768,
+      "sourceChars": {
+        "raw": 424,
+        "significant": 385,
+        "limit": 32768,
+        "rawLimit": 131072,
+        "utilizationPct": 1.17
+      },
+      "js": {
+        "output": "games/air-hockey/src/air-hockey-rtdb-presence.generated.mjs",
+        "declarationOutput": "games/air-hockey/src/air-hockey-rtdb-presence.generated.d.mts",
+        "runtimeImport": "@games/turn-net/policy-runtime",
+        "traceMode": "full",
+        "rawBytes": 3630,
+        "gzipBytes": 1183,
+        "exports": [
+          "judge"
+        ],
+        "shapes": {
+          "shapeConstructors": 0,
+          "staticShapeAllocs": 0,
+          "fastRecordAllocs": 0,
+          "dynamicRecordFallbacks": 0,
+          "fallibleRecordWraps": 0
+        }
+      },
+      "lowerings": [
+        {
+          "target": "rtdb",
+          "kind": "policy",
+          "transitionName": "airHockeyRtdbPresence",
+          "exportName": "AIR_HOCKEY_RTDB_LOWERED",
+          "nodeKey": "presence",
+          "params": [],
+          "mode": "complete",
+          "outFile": "games/air-hockey/src/air-hockey-rtdb-lowered.generated.ts",
+          "emitted": true,
+          "total": 4,
+          "lowered": 4,
+          "residual": 0,
+          "incompleteDerive": 0,
+          "maxTargetUnits": 36,
+          "rows": [
+            {
+              "requirement": "no_delete",
+              "enforcement": "gateway and database",
+              "lowered": true,
+              "included": true,
+              "reason": "Mapped RTDB snapshot expression",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 3,
+              "targetUnits": 3,
+              "withinTargetBudget": null,
+              "predicateChars": 16
+            },
+            {
+              "requirement": "match_playing",
+              "enforcement": "gateway and database",
+              "lowered": true,
+              "included": true,
+              "reason": "Mapped RTDB snapshot expression",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 4,
+              "targetUnits": 4,
+              "withinTargetBudget": null,
+              "predicateChars": 62
+            },
+            {
+              "requirement": "caller_matches_side",
+              "enforcement": "gateway and database",
+              "lowered": true,
+              "included": true,
+              "reason": "Mapped RTDB snapshot expression",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 36,
+              "targetUnits": 36,
+              "withinTargetBudget": null,
+              "predicateChars": 251
+            },
+            {
+              "requirement": "value_is_bool",
+              "enforcement": "gateway and database",
+              "lowered": true,
+              "included": true,
+              "reason": "Mapped RTDB snapshot expression",
+              "completeReason": null,
+              "diagnosticCodes": [
+                "LOWERED"
+              ],
+              "sourceUnits": 3,
+              "targetUnits": 3,
+              "withinTargetBudget": null,
+              "predicateChars": 19
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

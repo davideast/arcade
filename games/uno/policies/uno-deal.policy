@@ -1,0 +1,42 @@
+use extension methods;
+
+// Match-level deal transition (`status_dealing` first for static factsOf pruning).
+// `string(k)`, `existsAfter(.../played/$(topId))`, and `get(.../deck/$(topId))` feed stay in `uno.rules`.
+transition unoDealCore {
+  require status_dealing {
+    return before.status == 'dealing';
+  }
+  require caller_is_host {
+    return input.uid == before.host;
+  }
+  require status_playing {
+    return after.status == 'playing';
+  }
+  require draw_index_after_deal {
+    return after.drawIndex == before.players.size() * 7 + 1;
+  }
+  require last_card_is_opening {
+    return after.lastCard == before.players.size() * 7;
+  }
+  require counts_match_players {
+    return after.counts.size() == before.players.size();
+  }
+  require every_seat_dealt_seven {
+    return after.counts.toSet() == [7].toSet();
+  }
+  require opening_turn_zero {
+    return after.turn == 0;
+  }
+  require opening_direction_forward {
+    return after.direction == 1;
+  }
+  require opening_pending_zero {
+    return after.pending == 0;
+  }
+  require deal_fields_only {
+    return after.diff(before).affectedKeys().hasOnly([
+      'status', 'counts', 'turn', 'direction',
+      'color', 'value', 'pending', 'drawIndex', 'lastCard', 'lastAction'
+    ]);
+  }
+}
