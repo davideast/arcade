@@ -13,8 +13,13 @@ const budget = issues.filter((i) => i.code === 'EXPRESSION_BUDGET');
 const others = issues.filter((i) => i.code !== 'EXPRESSION_BUDGET');
 
 for (const i of others) console.log(`${i.severity} ${i.code}${i.line ? ` line ${i.line}` : ''}: ${i.message}`);
-const estimates = budget.map((i) => Number(/~(\d+) expression nodes/.exec(i.message)?.[1] ?? 0));
-const largest = Math.max(0, ...estimates);
+const parsed = budget.map((i) => {
+  const m = /~(\d+) expression(?:s| nodes)\b/.exec(i.message);
+  if (!m) console.log(`warning EXPRESSION_BUDGET (unparsed): ${i.message}`);
+  return m ? Number(m[1]) : Number.NaN;
+});
+const unparsed = parsed.some(Number.isNaN);
+const largest = Math.max(0, ...parsed.filter(Number.isFinite));
 console.log(`EXPRESSION_BUDGET: ${budget.length} rules warned, largest estimate ~${largest} of 1000`);
 
 const storagePath = 'app/storage.rules';
@@ -28,4 +33,4 @@ try {
 }
 
 const errors = others.filter((i) => i.severity === 'error');
-if (errors.length > 0 || largest >= 1000 || storageError) process.exit(1);
+if (errors.length > 0 || largest >= 1000 || unparsed || storageError) process.exit(1);
