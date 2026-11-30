@@ -53,6 +53,8 @@ describe('Air Hockey Realtime Database rules (TypeScript definition)', () => {
       write('the guest writes a frame', 'DENY', 'guest-uid', '/frame', next),
       write('a frame at the stored tick', 'DENY', 'host-uid', '/frame', frame),
       write('a frame with the puck off the table', 'DENY', 'host-uid', '/frame', { ...next, puck: { ...next.puck, x: 97 } }),
+      write('a frame with puck vx past MAX_SPEED', 'DENY', 'host-uid', '/frame', { ...next, puck: { ...next.puck, vx: 181, vy: 0 } }),
+      write('a frame with diagonal puck speed past MAX_SPEED', 'DENY', 'host-uid', '/frame', { ...next, puck: { ...next.puck, vx: 140, vy: 140 } }),
       write('a frame with the host mallet in the guest half', 'DENY', 'host-uid', '/frame', { ...next, host: { x: 48, y: 60 } }),
       write('the host moves the puck without a new tick', 'DENY', 'host-uid', '/frame/puck/x', 50),
       write('the host moves the puck off the table', 'DENY', 'host-uid', '/frame/puck/x', 100),

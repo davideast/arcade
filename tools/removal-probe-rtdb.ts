@@ -18,7 +18,13 @@ if (first < 0) throw new Error(`Text not found in ${sourcePath}: ${snippet}`);
 if (original.indexOf(snippet, first + 1) >= 0) throw new Error(`Text is not unique in ${sourcePath}: ${snippet}`);
 
 async function fails(): Promise<boolean> {
-  if (fast && (await $`bun test ${testPath} -t ${fast}`.nothrow().quiet()).exitCode !== 0) return true;
+  if (fast) {
+    const quick = await $`bun test ${testPath} -t ${fast}`.nothrow().quiet();
+    if (/matched 0 tests/.test(`${quick.stdout}${quick.stderr}`)) {
+      throw new Error(`PROBE_FAST pattern ${JSON.stringify(fast)} matches no test in ${testPath}`);
+    }
+    if (quick.exitCode !== 0) return true;
+  }
   return (await $`bun test ${testPath}`.nothrow().quiet()).exitCode !== 0;
 }
 
